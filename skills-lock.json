@@ -1,0 +1,37 @@
+{
+  "skills": {
+    "frontend-accessibility": {
+      "commit": "b3d96ca1a1c18f3e669203546b1b03bc6b455e00",
+      "computedHash": "ca86618c82a37fa295542d5ccab82fc4c763e46d523c282f5c981be8816ed357",
+      "ref": "main",
+      "skillPath": "skills/frontend-accessibility/SKILL.md",
+      "source": "Domenico-Tenace-Open-Labs/web-dev-agent",
+      "sourceType": "github"
+    },
+    "performance-optimizer": {
+      "commit": "b3d96ca1a1c18f3e669203546b1b03bc6b455e00",
+      "computedHash": "5f395535126d7a52c64d616de3736a24dfd58dc8542776b84f01b4c3130ee8d1",
+      "ref": "main",
+      "skillPath": "skills/performance-optimizer/SKILL.md",
+      "source": "Domenico-Tenace-Open-Labs/web-dev-agent",
+      "sourceType": "github"
+    },
+    "seo-audit": {
+      "commit": "b3d96ca1a1c18f3e669203546b1b03bc6b455e00",
+      "computedHash": "d6ae05bb846fadb2804f70fd1fe758c6e5d9a4c109fb93d1a557490eaf5e24ca",
+      "ref": "main",
+      "skillPath": "skills/seo-audit/SKILL.md",
+      "source": "Domenico-Tenace-Open-Labs/web-dev-agent",
+      "sourceType": "github"
+    },
+    "systematic-debugging": {
+      "commit": "b3d96ca1a1c18f3e669203546b1b03bc6b455e00",
+      "computedHash": "55a43749e284ab47deb9eeb27fab83e595d3f29707ea3a56230837dbde0f05ad",
+      "ref": "main",
+      "skillPath": "skills/systematic-debugging/SKILL.md",
+      "source": "Domenico-Tenace-Open-Labs/web-dev-agent",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

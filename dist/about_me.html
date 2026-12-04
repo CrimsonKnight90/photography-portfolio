@@ -5,37 +5,85 @@
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sophia Williams - About Me</title>
+  <meta name="theme-color" content="#0A0A0A" />
+  <title>About Viviana Sosa Jaén | San Francisco Photographer</title>
   <meta name="description"
-    content="Hello there, I'm Sophia Williams – an intrepid explorer through the lens, on a relentless quest to capture the world's boundless wonders. Join me in unraveling the extraordinary through my lens as I embark on a visual journey like no other.">
+    content="Meet Viviana Sosa Jaén, a San Francisco-based photographer with over six years of experience capturing striking, emotionally impactful images.">
+  <meta name="author" content="Viviana Sosa Jaén">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://photography-portfolio-joaofranco03.netlify.app/about_me.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Viviana Sosa Jaén Photography">
+  <meta property="og:title" content="About Viviana Sosa Jaén | San Francisco Photographer">
+  <meta property="og:description"
+    content="Meet Viviana Sosa Jaén, a San Francisco-based photographer with over six years of experience capturing striking, emotionally impactful images.">
+  <meta property="og:url" content="https://photography-portfolio-joaofranco03.netlify.app/about_me.html">
+  <meta property="og:image"
+    content="https://images.unsplash.com/photo-1675789203977-70070dae0799?auto=format&fit=crop&w=1200&h=630&q=80">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A lone figure standing before a towering rock formation at dusk">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About Viviana Sosa Jaén | San Francisco Photographer">
+  <meta name="twitter:description"
+    content="Meet Viviana Sosa Jaén, a San Francisco-based photographer with over six years of experience capturing striking, emotionally impactful images.">
+  <meta name="twitter:image"
+    content="https://images.unsplash.com/photo-1675789203977-70070dae0799?auto=format&fit=crop&w=1200&h=630&q=80">
+  <meta name="twitter:image:alt" content="A lone figure standing before a towering rock formation at dusk">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      "name": "About Viviana Sosa Jaén",
+      "url": "https://photography-portfolio-joaofranco03.netlify.app/about_me.html",
+      "mainEntity": {
+        "@type": "Person",
+        "name": "Viviana Sosa Jaén",
+        "jobTitle": "Photographer",
+        "url": "https://photography-portfolio-joaofranco03.netlify.app/",
+        "image": "https://images.unsplash.com/photo-1675789203977-70070dae0799?auto=format&fit=crop&w=1200&h=630&q=80",
+        "telephone": "(415) 208-2116",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "San Francisco",
+          "addressRegion": "CA",
+          "addressCountry": "US"
+        },
+        "knowsAbout": ["Photography", "Portrait Photography", "Landscape Photography"]
+      }
+    }
+  </script>
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="./assets/favicon.ico" />
   <link rel="stylesheet" href="output.css" />
-  <link rel="stylesheet" href="styles.css" />
   <!-- Alpine.js -->
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
   <!-- Start - Fonts -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Signika:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <!-- End - Fonts -->
 </head>
 
 <body
-  class="dark:bg-black bg-white h-screen text-black dark:text-white px-5 md:px-20 opacity-0 animate-fade-in transition duration-500">
+  class="bg-brand-white text-brand-black dark:bg-brand-black dark:text-brand-white min-h-dvh px-5 md:px-20 opacity-0 animate-fade-in transition duration-500">
   <!-- Navbar -->
   <header class="flex w-full overflow-hidden pt-10 pb-1">
     <nav id="nav" x-data="{ open: false }" role="navigation" class="w-full">
       <div class="container mx-auto flex flex-wrap items-center md:flex-no-wrap">
         <div class="mr-4 md:mr-8">
-          <a href="../index.html" class="text-2xl font-signika font-bold">SOPHIA WILLIAMS</a>
+          <a href="index.html" class="font-display text-xl font-medium tracking-[0.08em] text-brand-black dark:text-brand-white md:text-2xl">VIVIANA SOSA JAÉN</a>
         </div>
         <div class="ml-auto md:hidden flex items-center justify-start">
-          <button onclick="menuToggle()" @click="open = !open"
-            class="tap-highlight-transparent text-black dark:text-white w-5 h-5 relative focus:outline-none"
-            @click="open = !open">
-            <span class="sr-only">Open main menu</span>
+          <button @click="open = !open" :aria-expanded="open" aria-controls="menu"
+            class="tap-highlight-transparent text-black dark:text-white w-11 h-11 relative rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
+            <span class="sr-only" x-text="open ? 'Close main menu' : 'Open main menu'">Open main menu</span>
             <div class="block w-5 absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
               <span aria-hidden="true"
                 class="block absolute h-0.5 w-5 bg-current transform transition duration-500 ease-in-out"
@@ -49,26 +97,26 @@
             </div>
           </button>
         </div>
-        <div id="menu"
-          class="w-full h-0 transition-all ease-out duration-500 md:transition-none md:w-auto md:flex-grow md:flex md:items-center">
+        <div id="menu" :class="open && 'max-h-96'"
+          class="w-full max-h-0 overflow-hidden transition-all ease-out duration-500 motion-reduce:transition-none md:max-h-none md:overflow-visible md:transition-none md:w-auto md:flex-grow md:flex md:items-center">
           <ul id="ulMenu"
             class="flex flex-col duration-300 ease-out md:space-x-5 sm:transition-none mt-5 md:flex-row md:items-center md:ml-auto md:mt-0 md:pt-0 md:border-0">
             <li class="group transition duration-300">
-              <a href="../index.html" class="font-signika text-2xl">PORTFOLIO
+              <a href="index.html" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm">PORTFOLIO
                 <span
-                  class="hidden md:block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-black dark:bg-white">
+                  class="hidden md:block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-brand-gold">
                 </span>
               </a>
             </li>
             <li class="group transition duration-300">
-              <a href="about_me.html" class="font-signika text-2xl">ABOUT ME
-                <span class="hidden md:block h-0.5 bg-black dark:bg-white"></span>
+              <a href="about_me.html" aria-current="page" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm">ABOUT ME
+                <span class="hidden md:block h-0.5 bg-brand-gold"></span>
               </a>
             </li>
             <li class="group transition duration-300">
-              <a href="contact.html" class="font-signika text-2xl">CONTACT
+              <a href="contact.html" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm">CONTACT
                 <span
-                  class="hidden md:block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-black dark:bg-white">
+                  class="hidden md:block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-brand-gold">
                 </span>
               </a>
             </li>
@@ -78,63 +126,93 @@
     </nav>
   </header>
   <!-- Content -->
-  <div class="container mx-auto">
-    <h1 class="text-4xl pt-10 pb-8"><b>ABOUT ME</b></h1>
-    <div class="grid grid-cols-2 gap-14 md:gap-20">
-      <div class="col-span-2 md:col-span-1">
-        <div
-          class="bg-white dark:bg-neutral-900 p-5 pb-28 m-6 md:m-12 shadow-lg border border-gray-100 dark:border-neutral-800 hover:rotate-0 transition duration-500 -rotate-6 relative">
-          <img src="./assets/Avatar.png" alt=""
-            class="smooth-edges flex flex-col w-full aspect-square object-cover h-auto" />
-          <div class="absolute bottom-0 left-0 right-0 text-center">
-            <p class="text-gray-800 dark:text-slate-200 pb-7 h-full text-6xl font-nothingyoucoulddo">me</p>
-          </div>
+  <main class="container mx-auto">
+    <!-- Section intro -->
+    <div class="pt-10 pb-10 md:pb-14">
+      <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+        01 — About
+      </p>
+      <h1 class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-6xl">
+        About Viviana
+      </h1>
+    </div>
+
+    <div class="grid grid-cols-1 items-center gap-12 md:grid-cols-12 md:gap-20">
+      <!-- Portrait -->
+      <figure class="md:col-span-5">
+        <div class="overflow-hidden border border-neutral-200 bg-brand-white dark:border-neutral-800 dark:bg-neutral-900">
+          <img
+            src="./assets/Avatar.png"
+            alt="Portrait of Viviana Sosa Jaén, photographer"
+            class="aspect-[4/5] w-full object-cover"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="mt-4 flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.28em] text-neutral-500 dark:text-neutral-400">
+          <span>Viviana Sosa Jaén</span>
+          <span>San Francisco</span>
+        </figcaption>
+      </figure>
+
+      <!-- Copy -->
+      <section class="md:col-span-7 md:pl-4 lg:pl-8">
+        <p class="font-display text-3xl font-light leading-[1.15] text-balance md:text-4xl">
+          Hello there, I'm Viviana
+          <span class="inline-block animate-wave motion-reduce:animate-none">👋</span>
+        </p>
+
+        <div class="mt-8 max-w-[58ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
+          <p>
+            I'm a San Francisco-based photographer with over 6 years of
+            experience in capturing unforgettable moments. I specialize in
+            creating images that are both visually striking and emotionally
+            impactful, and I have developed a signature style that blends
+            natural beauty with vibrant colors and bold compositions.
+          </p>
+          <p>
+            When I'm not behind the camera, you can find me exploring the city's
+            diverse neighborhoods, trying out new restaurants, or spending time
+            with my family and friends. I believe that every moment is an
+            opportunity to experience something new and to create memories that
+            will last a lifetime.
+          </p>
+          <p>
+            Thank you for taking the time to learn a little bit about me and my
+            work. If you're interested in collaborating or would like to see
+            more of my portfolio, please don't hesitate to get in touch. Let's
+            work together to bring your vision to life!
+          </p>
         </div>
 
-      </div>
-      <section class="font-normal text-center text-base md:text-start mx-3 col-span-2 md:col-span-1 my-auto">
-        <div class="block md:hidden">
-          <p class="text-3xl font-serif font-bold mb-1">Hello there,</p>
-          <p class="text-3xl font-serif font-bold mb-6">I'm Sophia <span class="animate-wave">👋</span></p>
+        <div class="mt-10 h-px w-14 bg-brand-gold"></div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <p class="font-display text-3xl italic text-brand-gold-dark dark:text-brand-gold">
+            Viviana
+          </p>
+          <a
+            href="contact.html"
+            class="group inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-neutral-900 transition-colors duration-200 hover:text-brand-gold-dark dark:text-neutral-100 dark:hover:text-brand-gold"
+          >
+            Let's work together
+            <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+          </a>
         </div>
-        <p class="hidden md:block text-3xl font-serif font-bold mb-6">Hello there, I'm Sophia
-          <span class="animate-wave">👋</span>
-        </p>
-        <p class="mb-4">
-          I'm a San Francisco-based photographer with over 6 years of
-          experience in capturing unforgettable moments. I specialize in
-          creating images that are both visually striking and emotionally
-          impactful, and I have developed a signature style that blends
-          natural beauty with vibrant colors and bold compositions.
-        </p>
-        <p class="mb-4">
-          When I'm not behind the camera, you can find me exploring the city's
-          diverse neighborhoods, trying out new restaurants, or spending time
-          with my family and friends. I believe that every moment is an
-          opportunity to experience something new and to create memories that
-          will last a lifetime.
-        </p>
-        <p>
-          Thank you for taking the time to learn a little bit about me and my
-          work. If you're interested in collaborating or would like to see
-          more of my portfolio, please don't hesitate to get in touch. Let's
-          work together to bring your vision to life!
-        </p>
       </section>
     </div>
-  </div>
+  </main>
   <!-- Footer -->
   <footer>
     <div class="max-w-screen-xl py-16 mx-auto">
       <div class="grid grid-cols-1 gap-8 text-center mx-auto">
         <div>
-          <p class="font-signika"><b>SOPHIA WILLIAMS</b></p>
+          <p class="font-display text-xl font-medium tracking-[0.08em]">VIVIANA SOSA JAÉN</p>
           <p class="mt-4 text-sm text-gray-600 dark:text-gray-300">
-            929 Sycamore Street San Francisco CA<br />(415) 208- 2116
+            929 Sycamore Street San Francisco CA<br />(415) 208-2116
           </p>
           <div class="flex mx-auto">
             <div class="mx-auto space-x-6 flex mt-8 text-gray-600 dark:text-gray-300">
-              <a class="transition duration-300 hover:opacity-75" href="https://www.facebook.com" target="_blank"
+              <a class="transition-colors duration-200 hover:text-brand-gold-dark dark:hover:text-brand-gold" href="https://www.facebook.com" target="_blank"
                 rel="noreferrer">
                 <span class="sr-only"> Facebook </span>
                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -143,7 +221,7 @@
                     clipRule="evenodd" />
                 </svg>
               </a>
-              <a class="transition duration-300 hover:opacity-75" href="https://www.instagram.com" target="_blank"
+              <a class="transition-colors duration-200 hover:text-brand-gold-dark dark:hover:text-brand-gold" href="https://www.instagram.com" target="_blank"
                 rel="noreferrer">
                 <span class="sr-only"> Instagram </span>
                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -152,7 +230,7 @@
                     clipRule="evenodd" />
                 </svg>
               </a>
-              <a class="transition duration-300 hover:opacity-75" href="https://twitter.com" target="_blank"
+              <a class="transition-colors duration-200 hover:text-brand-gold-dark dark:hover:text-brand-gold" href="https://twitter.com" target="_blank"
                 rel="noreferrer">
                 <span class="sr-only"> Twitter </span>
                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -160,7 +238,7 @@
                     d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
                 </svg>
               </a>
-              <a class="transition duration-300 hover:opacity-75" href="https://www.linkedin.com" target="_blank"
+              <a class="transition-colors duration-200 hover:text-brand-gold-dark dark:hover:text-brand-gold" href="https://www.linkedin.com" target="_blank"
                 rel="noreferrer">
                 <span class="sr-only">LinkedIn</span>
                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -173,8 +251,8 @@
         </div>
       </div>
       <p class="mt-8 text-xs text-gray-600 dark:text-gray-300 text-center">
-        © 2023 Developed and Designed by
-        <a href="https://www.linkedin.com/in/joão-franco-452161195/" class="underline">João Franco</a>
+        © 2026 Developed and Designed by
+        <a href="https://www.linkedin.com/in/joao-franco-452161195/" class="underline transition-colors duration-200 hover:text-brand-gold-dark dark:hover:text-brand-gold">João Franco</a>
       </p>
     </div>
   </footer>
