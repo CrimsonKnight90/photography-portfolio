@@ -1,6 +1,6 @@
 # Portafolio de Viviana Sosa Jaén
 
-Sitio web oficial del portafolio fotográfico de Viviana Sosa Jaén, fotógrafa principal de Áurea, especializada en retratos de bodas y familias en Matanzas, Cuba.
+Sitio web oficial del portafolio fotográfico de Viviana Sosa Jaén, especializada en retratos de bodas y familias en Matanzas, Cuba.
 
 ## 🛠️ Tecnologías
 - HTML5, CSS3 y JavaScript (vanilla).

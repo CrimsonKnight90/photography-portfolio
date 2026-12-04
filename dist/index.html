@@ -1,39 +1,40 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="es" class="scroll-smooth">
 
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
   <meta name="theme-color" content="#0A0A0A" />
-  <title>Viviana Sosa Jaén | San Francisco Photographer</title>
+  <title>Viviana Sosa Jaén | Fotógrafa en Matanzas, Cuba</title>
   <meta name="description"
-    content="San Francisco photographer Viviana Sosa Jaén captures landscapes, cities, and quiet moments with a vivid, editorial eye. Explore her portfolio.">
+    content="Viviana Sosa Jaén, fotógrafa de bodas y familias en Matanzas, Cuba. Retratos naturales, elegantes y atemporales que cuentan tu historia.">
   <meta name="author" content="Viviana Sosa Jaén">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://photography-portfolio-joaofranco03.netlify.app/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Viviana Sosa Jaén Photography">
-  <meta property="og:title" content="Viviana Sosa Jaén | San Francisco Photographer">
+  <meta property="og:site_name" content="Viviana Sosa Jaén Fotografía">
+  <meta property="og:title" content="Viviana Sosa Jaén | Fotógrafa en Matanzas, Cuba">
   <meta property="og:description"
-    content="San Francisco photographer Viviana Sosa Jaén captures landscapes, cities, and quiet moments with a vivid, editorial eye. Explore her portfolio.">
+    content="Viviana Sosa Jaén, fotógrafa de bodas y familias en Matanzas, Cuba. Retratos naturales, elegantes y atemporales que cuentan tu historia.">
   <meta property="og:url" content="https://photography-portfolio-joaofranco03.netlify.app/">
   <meta property="og:image"
-    content="https://images.unsplash.com/photo-1675789203977-70070dae0799?auto=format&fit=crop&w=1200&h=630&q=80">
+    content="https://photography-portfolio-joaofranco03.netlify.app/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A lone figure standing before a towering rock formation at dusk">
+  <meta property="og:image:alt" content="Primer plano de una mujer recostada sobre tela rosa, fotografiado por Viviana Sosa Jaén">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Viviana Sosa Jaén | San Francisco Photographer">
+  <meta name="twitter:title" content="Viviana Sosa Jaén | Fotógrafa en Matanzas, Cuba">
   <meta name="twitter:description"
-    content="San Francisco photographer Viviana Sosa Jaén captures landscapes, cities, and quiet moments with a vivid, editorial eye. Explore her portfolio.">
+    content="Viviana Sosa Jaén, fotógrafa de bodas y familias en Matanzas, Cuba. Retratos naturales, elegantes y atemporales que cuentan tu historia.">
   <meta name="twitter:image"
-    content="https://images.unsplash.com/photo-1675789203977-70070dae0799?auto=format&fit=crop&w=1200&h=630&q=80">
-  <meta name="twitter:image:alt" content="A lone figure standing before a towering rock formation at dusk">
+    content="https://photography-portfolio-joaofranco03.netlify.app/assets/og-image.jpg">
+  <meta name="twitter:image:alt" content="Primer plano de una mujer recostada sobre tela rosa, fotografiado por Viviana Sosa Jaén">
 
   <!-- Structured data -->
   <script type="application/ld+json">
@@ -41,17 +42,21 @@
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Viviana Sosa Jaén",
-      "jobTitle": "Photographer",
+      "jobTitle": "Fotógrafa",
       "url": "https://photography-portfolio-joaofranco03.netlify.app/",
-      "image": "https://images.unsplash.com/photo-1675789203977-70070dae0799?auto=format&fit=crop&w=1200&h=630&q=80",
-      "telephone": "(415) 208-2116",
+      "image": "https://photography-portfolio-joaofranco03.netlify.app/assets/og-image.jpg",
+      "telephone": "+53 5243 3818",
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "San Francisco",
-        "addressRegion": "CA",
-        "addressCountry": "US"
+        "addressLocality": "Matanzas",
+        "addressRegion": "Matanzas",
+        "addressCountry": "CU"
       },
-      "knowsAbout": ["Photography", "Portrait Photography", "Landscape Photography"]
+      "sameAs": [
+        "https://instagram.com/vivianasosa1409",
+        "https://wa.me/5352433818"
+      ],
+      "knowsAbout": ["Fotografía", "Fotografía de bodas", "Fotografía de familia", "Retrato"]
     }
   </script>
   <!-- Favicon -->
@@ -113,12 +118,14 @@
     <nav id="nav" x-data="{ open: false }" role="navigation" class="w-full">
       <div class="container mx-auto flex flex-wrap items-center md:flex-no-wrap">
         <div class="mr-4 md:mr-8">
-          <a href="index.html" class="font-display text-xl font-medium tracking-[0.08em] text-brand-black dark:text-brand-white md:text-2xl">VIVIANA SOSA JAÉN</a>
+          <a href="index.html" class="inline-flex items-center">
+            <img src="./assets/Logo.png" alt="Viviana Sosa Jaén — Logotipo" class="h-10 w-auto md:h-12" />
+          </a>
         </div>
         <div class="ml-auto md:hidden flex items-center justify-start">
           <button @click="open = !open" :aria-expanded="open" aria-controls="menu"
             class="tap-highlight-transparent text-black dark:text-white w-11 h-11 relative rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
-            <span class="sr-only" x-text="open ? 'Close main menu' : 'Open main menu'">Open main menu</span>
+            <span class="sr-only" x-text="open ? 'Cerrar menú principal' : 'Abrir menú principal'">Abrir menú principal</span>
             <div class="block w-5 absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
               <span aria-hidden="true"
                 class="block absolute h-0.5 w-5 bg-current transform transition duration-500 ease-in-out"
@@ -137,18 +144,18 @@
           <ul id="ulMenu"
             class="flex flex-col duration-300 ease-out md:space-x-5 sm:transition-none mt-5 md:flex-row md:items-center md:ml-auto md:mt-0 md:pt-0 md:border-0">
             <li class="group transition duration-300">
-              <a href="index.html" aria-current="page" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm tap-highlight-transparent">PORTFOLIO
+              <a href="index.html" aria-current="page" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm tap-highlight-transparent">PORTAFOLIO
                 <span class="hidden md:block h-0.5 bg-brand-gold"></span>
               </a>
             </li>
             <li class="group transition duration-300">
-              <a href="about_me.html" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm tap-highlight-transparent">ABOUT ME
+              <a href="about_me.html" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm tap-highlight-transparent">SOBRE MÍ
                 <span
                   class="hidden md:block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-brand-gold"></span>
               </a>
             </li>
             <li class="group transition duration-300">
-              <a href="contact.html" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm tap-highlight-transparent">CONTACT
+              <a href="contact.html" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm tap-highlight-transparent">CONTACTO
                 <span
                   class="hidden md:block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-brand-gold"></span>
               </a>
@@ -163,13 +170,13 @@
     <!-- Hero -->
     <section class="pt-10 pb-12 md:pb-16">
       <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
-        Photography — San Francisco
+        Fotografía — Matanzas, Cuba
       </p>
       <h1 class="mt-4 max-w-4xl font-display text-5xl font-light leading-[0.95] tracking-tight text-balance md:text-7xl lg:text-8xl">
         Viviana Sosa Jaén
       </h1>
-      <p class="mt-6 max-w-[54ch] font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
-        A visual journey through landscapes, cities, and quiet moments — photographed in San Francisco and beyond.
+      <p lang="es" class="mt-6 max-w-[54ch] font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
+        Capturando momentos reales con una estética limpia, natural y atemporal. Una mirada minimalista donde la luz, la composición y la conexión genuina se unen para crear imágenes auténticas.
       </p>
     </section>
 
@@ -177,185 +184,151 @@
     <section aria-labelledby="selected-work" class="text-neutral-700">
       <div class="mb-6 flex flex-wrap items-end justify-between gap-3 border-t border-brand-gold/40 pt-6 dark:border-brand-gold/40">
         <h2 id="selected-work" class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
-          Selected Work
+          Trabajo Seleccionado
         </h2>
         <p class="font-body text-[11px] uppercase tracking-[0.28em] text-neutral-500 dark:text-neutral-400">
-          16 Photographs
+          23 Fotografías
         </p>
       </div>
-      <div class="w-full">
-        <div class="flex flex-wrap w-full">
-          <div class="flex w-full md:w-1/2 flex-wrap">
-            <div class="w-full md:w-1/2 p-2">
-              <div class="overflow-hidden h-full w-full">
-                <a href="https://images.unsplash.com/photo-1675789203977-70070dae0799?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80"
-                  data-fancybox="gallery">
-                  <img alt="A lone figure standing before a towering rock formation at dusk"
-                    loading="eager" fetchpriority="high" decoding="async" class="block h-full w-full object-cover object-center transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none"
-                    src="https://images.unsplash.com/photo-1675789203977-70070dae0799?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" />
-                </a>
-              </div>
-            </div>
-            <div class="w-full md:w-1/2 p-2">
-              <div class="overflow-hidden h-full w-full">
-                <a href="https://images.unsplash.com/photo-1674985594089-eab270e843c5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1963&q=80"
-                  data-fancybox="gallery">
-                  <img alt="A cat resting on a sidewalk beside the ocean"
-                    loading="lazy" decoding="async" class="block h-full w-full object-cover object-center transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none"
-                    src="https://images.unsplash.com/photo-1674985594089-eab270e843c5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1963&q=80" />
-                </a>
-              </div>
-            </div>
-            <div class="w-full p-2">
-              <div class="overflow-hidden h-full w-full">
-                <a href="https://images.unsplash.com/photo-1667093060577-02f07eb01585?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1750&q=80"
-                  data-fancybox="gallery">
-                  <img alt="A man standing on a beach beside the ocean"
-                    loading="lazy" decoding="async" class="block h-full w-full object-cover object-center transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none"
-                    src="https://images.unsplash.com/photo-1667093060577-02f07eb01585?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1750&q=80" />
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="flex w-full md:w-1/2 flex-wrap">
-            <div class="w-full p-2">
-              <div class="overflow-hidden h-full w-full">
-                <a href="https://images.unsplash.com/photo-1676978647680-0e60a584c5fa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1740&q=80"
-                  data-fancybox="gallery">
-                  <img alt="A snow-covered mountain with trees on its slopes"
-                    loading="lazy" decoding="async" class="block h-full w-full object-cover object-center transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none"
-                    src="https://images.unsplash.com/photo-1676978647680-0e60a584c5fa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1740&q=80" />
-                </a>
-              </div>
-            </div>
-            <div class="w-full md:w-1/2 p-2">
-              <div class="overflow-hidden h-full w-full">
-                <a href="https://images.unsplash.com/photo-1675910568522-c187fd74d5b9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1740&q=80"
-                  data-fancybox="gallery">
-                  <img alt="A leafy branch floating on the surface of calm water"
-                    loading="lazy" decoding="async" class="block h-full w-full object-cover object-center transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none"
-                    src="https://images.unsplash.com/photo-1675910568522-c187fd74d5b9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1740&q=80" />
-                </a>
-              </div>
-            </div>
-            <div class="w-full md:w-1/2 p-2">
-              <div class="overflow-hidden h-full w-full">
-                <a href="https://images.unsplash.com/photo-1675971074488-351394caf6aa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1740&q=80"
-                  data-fancybox="gallery">
-                  <img alt="Dramatic red and orange clouds across a blue sky at sunset"
-                    loading="lazy" decoding="async" class="block h-full w-full object-cover object-center transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none"
-                    src="https://images.unsplash.com/photo-1675971074488-351394caf6aa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1740&q=80" />
-                </a>
-              </div>
-            </div>
-            <div class="w-full md:w-1/2 p-2">
-              <div class="overflow-hidden h-full w-full">
-                <a href="https://images.unsplash.com/photo-1655908932015-7650b401e2f9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1740&q=80"
-                  data-fancybox="gallery">
-                  <img alt="A sweeping view of the ocean from the top of a hill"
-                    loading="lazy" decoding="async" class="block h-full w-full object-cover object-center transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none"
-                    src="https://images.unsplash.com/photo-1655908932015-7650b401e2f9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1740&q=80" />
-                </a>
-              </div>
-            </div>
-            <div class="w-full md:w-1/2 p-2">
-              <div class="overflow-hidden h-full w-full">
-                <a href="https://images.unsplash.com/photo-1675189729507-b90d7cb6c592?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1816&q=80"
-                  data-fancybox="gallery">
-                  <img alt="A pheasant in flight with its wings spread against the sky"
-                    loading="lazy" decoding="async" class="block h-full w-full object-cover object-center transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none"
-                    src="https://images.unsplash.com/photo-1675189729507-b90d7cb6c592?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1816&q=80" />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex w-full md:w-1/2 flex-wrap">
-            <div class="w-full p-2">
-              <div class="overflow-hidden h-full w-full">
-                <a href="https://images.unsplash.com/photo-1654018869756-d08407972836?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2918&q=80"
-                  data-fancybox="gallery">
-                  <img alt="Two classical statues of a man and a woman"
-                    loading="lazy" decoding="async" class="block h-full w-full object-cover object-center transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none"
-                    src="https://images.unsplash.com/photo-1654018869756-d08407972836?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2918&q=80" />
-                </a>
-              </div>
-            </div>
-            <div class="w-full md:w-1/2 p-2">
-              <div class="overflow-hidden h-full w-full">
-                <a href="https://images.unsplash.com/photo-1677075610184-57d21d023e5b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1742&q=80"
-                  data-fancybox="gallery">
-                  <img alt="A city street lined with tall buildings"
-                    loading="lazy" decoding="async" class="block h-full w-full object-cover object-center transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none"
-                    src="https://images.unsplash.com/photo-1677075610184-57d21d023e5b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1742&q=80" />
-                </a>
-              </div>
-            </div>
-            <div class="w-full md:w-1/2 p-2">
-              <div class="overflow-hidden h-full w-full">
-                <a href="https://images.unsplash.com/photo-1558102400-72da9fdbecae?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1592&q=80"
-                  data-fancybox="gallery">
-                  <img alt="The 25 de Abril Bridge spanning the Tagus River in Lisbon"
-                    loading="lazy" decoding="async" class="block h-full w-full object-cover object-center transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none"
-                    src="https://images.unsplash.com/photo-1558102400-72da9fdbecae?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1592&q=80" />
-                </a>
-              </div>
-            </div>
-            <div class="w-full md:w-1/2 p-2">
-              <div class="overflow-hidden h-full w-full">
-                <a href="https://images.unsplash.com/photo-1510673825466-302bc330ab95?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1744&q=80"
-                  data-fancybox="gallery">
-                  <img alt="Hundreds of lanterns floating in the night sky"
-                    loading="lazy" decoding="async" class="block h-full w-full object-cover object-center transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none"
-                    src="https://images.unsplash.com/photo-1510673825466-302bc330ab95?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1744&q=80" />
-                </a>
-              </div>
-            </div>
-            <div class="w-full md:w-1/2 p-2">
-              <div class="overflow-hidden h-full w-full">
-                <a href="https://images.unsplash.com/photo-1675620705848-bcab2d4d98a4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80"
-                  data-fancybox="gallery">
-                  <img alt="A flock of seagulls flying over the water"
-                    loading="lazy" decoding="async" class="block h-full w-full object-cover object-center transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none"
-                    src="https://images.unsplash.com/photo-1675620705848-bcab2d4d98a4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" />
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="flex w-full md:w-1/2 flex-wrap">
-            <div class="w-full md:w-1/2 p-2">
-              <div class="overflow-hidden h-full w-full">
-                <a href="https://images.unsplash.com/photo-1642415390616-2ac6727ac550?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=774&q=80"
-                  data-fancybox="gallery">
-                  <img alt="A classical statue of a headless angel"
-                    loading="lazy" decoding="async" class="block h-full w-full object-cover object-center transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none"
-                    src="https://images.unsplash.com/photo-1642415390616-2ac6727ac550?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=774&q=80" />
-                </a>
-              </div>
-            </div>
-            <div class="w-full md:w-1/2 p-2">
-              <div class="overflow-hidden h-full w-full">
-                <a href="https://images.unsplash.com/photo-1551346072-8ba2706b0f36?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2052&q=80"
-                  data-fancybox="gallery">
-                  <img alt="The Monument to the Discoveries in Lisbon, viewed from above"
-                    loading="lazy" decoding="async" class="block h-full w-full object-cover object-center transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none"
-                    src="https://images.unsplash.com/photo-1551346072-8ba2706b0f36?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2052&q=80" />
-                </a>
-              </div>
-            </div>
-            <div class="w-full p-2">
-              <div class="overflow-hidden h-full w-full">
-                <a href="https://images.unsplash.com/photo-1624385690664-38a3af477cd9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1740&q=80"
-                  data-fancybox="gallery">
-                  <img
-                    alt="People walking along the Museum of Art, Architecture and Technology in Lisbon beside the Tagus River"
-                    loading="lazy" decoding="async" class="block h-full w-full object-cover object-center transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none"
-                    src="https://images.unsplash.com/photo-1624385690664-38a3af477cd9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1740&q=80" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="columns-1 gap-4 sm:columns-2 lg:columns-3">
+        <a href="./assets/foto-1.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-1.jpg" alt="Retrato de una mujer con corona floral sosteniendo una flor naranja" width="1080" height="1210"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-2.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-2.jpg" alt="Retrato de maternidad de una mujer embarazada con vestido blanco de encaje" width="1080" height="1080"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-3.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-3.jpg" alt="Sesión de maternidad de una mujer con vestido azul celeste" width="3071" height="4096"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-4.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-4.jpg" alt="Fotografía minimalista de unas piernas estiradas sobre fondo blanco" width="4096" height="2736"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-5.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-5.jpg" alt="Retrato de estudio de una mujer con blazer negro y cabello largo" width="3071" height="4096"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-6.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-6.jpg" alt="Retrato editorial de una mujer en negro con la mano junto al rostro" width="3071" height="4096"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-7.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-7.jpg" alt="Retrato de dos niños abrazados en un estudio fotográfico" width="1440" height="1800"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-8.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-8.jpg" alt="Retrato de tres mujeres juntas mirando a la cámara" width="1440" height="1800"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-9.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-9.jpg" alt="Retrato de boda de una pareja elegante en un salón oscuro" width="1440" height="1800"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-10.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-10.jpg" alt="Retrato navideño de una niña junto a un árbol decorado" width="1440" height="1920"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-11.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-11.jpg" alt="Sesión navideña de una niña sentada junto al árbol" width="1440" height="1920"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-12.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-12.jpg" alt="Retrato de madre e hija con fondo rosa" width="1440" height="1920"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-13.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-13.jpg" alt="Retrato de una niña con vestido rosa de volantes" width="1376" height="1720"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-14.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-14.jpg" alt="Retrato familiar en blanco y negro con iluminación dramática" width="1440" height="1920"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-15.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-15.jpg" alt="Detalle de dos manos sosteniendo un lente fotográfico" width="1440" height="960"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-16.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-16.jpg" alt="Retrato de una niña pelirroja con tulipanes rojos" width="1440" height="1920"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-17.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-17.jpg" alt="Primer plano de una mujer recostada sobre tela rosa" width="4096" height="2730"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-18.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-18.jpg" alt="Retrato de un padre abrazando a su hija con luz tenue" width="1440" height="1800"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-19.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-19.jpg" alt="Retrato de una niña con corona de flores junto a un arreglo floral" width="1440" height="1800"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-20.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-20.jpg" alt="Retrato de novia con velo en luz cálida" width="1440" height="1800"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-21.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-21.jpg" alt="Retrato de un hombre con traje blanco y gafas de sol" width="1440" height="1800"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-22.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-22.jpg" alt="Retrato en blanco y negro de una madre y su hija sonriendo, vestidas de blanco sobre fondo oscuro" width="1365" height="1706"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/foto-23.webp" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/foto-23.webp" alt="Retrato de maternidad de una mujer embarazada con vestido rojo y corona de flores sobre fondo verde oscuro" width="1440" height="1440"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
       </div>
     </section>
   </main>
@@ -364,50 +337,26 @@
     <div class="max-w-screen-xl py-16 mx-auto">
       <div class="grid grid-cols-1 gap-8 text-center mx-auto">
         <div>
-          <p class="font-display text-xl font-medium tracking-[0.08em]">VIVIANA SOSA JAÉN</p>
+          <img src="./assets/Logo.png" alt="Viviana Sosa Jaén — Logotipo" class="h-16 md:h-20 mx-auto mb-6" />
           <p class="mt-4 text-sm text-gray-600 dark:text-gray-300">
-            929 Sycamore Street San Francisco CA<br />(415) 208-2116
+            Matanzas, Cuba<br />+53 5243 3818
           </p>
           <div class="flex mx-auto">
             <div class="mx-auto space-x-6 flex mt-8 text-gray-600 dark:text-gray-300">
-              <a class="transition-colors duration-200 hover:text-brand-gold-dark dark:hover:text-brand-gold" href="https://www.facebook.com" target="_blank"
+              <a class="transition-colors duration-200 hover:text-brand-gold-dark dark:hover:text-brand-gold" href="https://instagram.com/vivianasosa1409" target="_blank"
                 rel="noreferrer">
-                <span class="sr-only"> Facebook </span>
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
-                  <path
-                    d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z" />
+                <span class="sr-only">Instagram</span>
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd"
+                    d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"
+                    clip-rule="evenodd" />
                 </svg>
               </a>
-              <a class="transition-colors duration-200 hover:text-brand-gold-dark dark:hover:text-brand-gold" href="https://www.instagram.com" target="_blank"
+              <a class="transition-colors duration-200 hover:text-brand-gold-dark dark:hover:text-brand-gold" href="https://wa.me/5352433818" target="_blank"
                 rel="noreferrer">
-                <span class="sr-only"> Instagram </span>
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
-                  <path
-                    d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z" />
-                </svg>
-              </a>
-              <a class="transition-colors duration-200 hover:text-brand-gold-dark dark:hover:text-brand-gold" href="https://twitter.com" target="_blank"
-                rel="noreferrer">
-                <span class="sr-only"> Twitter </span>
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
-                  <path
-                    d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" />
-                </svg>
-              </a>
-              <a class="transition-colors duration-200 hover:text-brand-gold-dark dark:hover:text-brand-gold" href="https://www.linkedin.com" target="_blank"
-                rel="noreferrer">
-                <span class="sr-only">LinkedIn</span>
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
-                  <path
-                    d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z" />
-                </svg>
-              </a>
-              <a class="transition-colors duration-200 hover:text-brand-gold-dark dark:hover:text-brand-gold" href="https://www.behance.net" target="_blank"
-                rel="noreferrer">
-                <span class="sr-only">Behance</span>
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
-                  <path
-                    d="M4.654 3c.461 0 .887.035 1.278.14.39.07.711.216.996.391.286.176.497.426.641.747.14.32.216.711.216 1.137 0 .496-.106.922-.356 1.242-.215.32-.566.606-.997.817.606.176 1.067.496 1.348.922.281.426.461.957.461 1.563 0 .496-.105.922-.285 1.278a2.317 2.317 0 0 1-.782.887c-.32.215-.711.39-1.137.496a5.329 5.329 0 0 1-1.278.176L0 12.803V3h4.654zm-.285 3.978c.39 0 .71-.105.957-.285.246-.18.355-.497.355-.887 0-.216-.035-.426-.105-.567a.981.981 0 0 0-.32-.355 1.84 1.84 0 0 0-.461-.176c-.176-.035-.356-.035-.567-.035H2.17v2.31c0-.005 2.2-.005 2.2-.005zm.105 4.193c.215 0 .426-.035.606-.07.176-.035.356-.106.496-.216s.25-.215.356-.39c.07-.176.14-.391.14-.641 0-.496-.14-.852-.426-1.102-.285-.215-.676-.32-1.137-.32H2.17v2.734h2.305v.005zm6.858-.035c.286.285.711.426 1.278.426.39 0 .746-.106 1.032-.286.285-.215.46-.426.53-.64h1.74c-.286.851-.712 1.457-1.278 1.848-.566.355-1.243.566-2.06.566a4.135 4.135 0 0 1-1.527-.285 2.827 2.827 0 0 1-1.137-.782 2.851 2.851 0 0 1-.712-1.172c-.175-.461-.25-.957-.25-1.528 0-.531.07-1.032.25-1.493.18-.46.426-.852.747-1.207.32-.32.711-.606 1.137-.782a4.018 4.018 0 0 1 1.493-.285c.606 0 1.137.105 1.598.355.46.25.817.532 1.102.958.285.39.496.851.641 1.348.07.496.105.996.07 1.563h-5.15c0 .58.21 1.11.496 1.396zm2.24-3.732c-.25-.25-.642-.391-1.103-.391-.32 0-.566.07-.781.176-.215.105-.356.25-.496.39a.957.957 0 0 0-.25.497c-.036.175-.07.32-.07.46h3.196c-.07-.526-.25-.882-.497-1.132zm-3.127-3.728h3.978v.957h-3.978v-.957z" />
+                <span class="sr-only">WhatsApp</span>
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
                 </svg>
               </a>
             </div>
@@ -415,14 +364,27 @@
         </div>
       </div>
       <p class="mt-8 text-xs text-gray-600 dark:text-gray-300 text-center">
-        © 2026 Developed and Designed by
-        <a href="https://www.linkedin.com/in/joao-franco-452161195/" class="underline transition-colors duration-200 hover:text-brand-gold-dark dark:hover:text-brand-gold">João Franco</a>
+        © 2026 Diseñado por Vangelys Hernandez Jaen
       </p>
     </div>
   </footer>
   <!-- Script for the LightBox -->
   <script>
-    Fancybox.bind("[data-fancybox]", {});
+    Fancybox.bind("[data-fancybox]", {
+      Carousel: {
+        preload: 3,
+      },
+    });
+
+    // Precarga cada foto al pasar el cursor o enfocar su miniatura.
+    document.querySelectorAll('[data-fancybox="gallery"]').forEach((link) => {
+      const prefetch = () => {
+        const image = new Image();
+        image.src = link.getAttribute("href");
+      };
+      link.addEventListener("pointerenter", prefetch, { once: true });
+      link.addEventListener("focus", prefetch, { once: true });
+    });
   </script>
   <script src="fade_in.js"></script>
   <script src="menu.js"></script>
