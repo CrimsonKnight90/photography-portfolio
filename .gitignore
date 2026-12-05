@@ -11,3 +11,9 @@ node_modules
 # Archivos de registro
 .log
 npm-debug.log
+
+# Archivos de Inteligencia Artificial (OpenCode)
+.opencode
+.agents/
+opencode.json
+skills-lock.json
