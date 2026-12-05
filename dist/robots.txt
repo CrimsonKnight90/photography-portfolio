@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://photography-portfolio-joaofranco03.netlify.app/sitemap.xml
+Sitemap: https://vivianasosajaen.netlify.app/sitemap.xml
