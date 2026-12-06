@@ -43,12 +43,16 @@
   "@type": "AboutPage",
   "name": "Sobre Viviana Sosa Jaén",
   "url": "https://vivianasosajaen.pages.dev/about_me.html",
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://vivianasosajaen.pages.dev/assets/Avatar.jpg"
+  },
   "mainEntity": {
     "@type": "Person",
     "name": "Viviana Sosa Jaén",
     "jobTitle": "Fotógrafa",
     "url": "https://vivianasosajaen.pages.dev/",
-    "image": "https://vivianasosajaen.pages.dev/assets/og-image.jpg",
+    "image": "https://vivianasosajaen.pages.dev/assets/Avatar.jpg",
     "telephone": "+53 5243 3818",
     "address": {
       "@type": "PostalAddress",
@@ -70,6 +74,48 @@
   }
 }
 </script>
+
+  <!-- FAQ structured data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Quién es Viviana Sosa Jaén?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es una fotógrafa profesional cubana especializada en bodas, familias y retratos, con más de 5 años de experiencia. Su estudio se basa en Matanzas, Cuba."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué tipo de fotografía realiza?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Se especializa en fotografía de bodas, maternidad, retratos familiares y sesiones infantiles, destacando por un estilo natural, minimalista y atemporal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Dónde ofrece sus servicios?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Viviana realiza sesiones en locaciones de Matanzas y sus alrededores, incluyendo Varadero y La Habana (previa coordinación)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo puedo reservar una sesión?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Puedes contactarla directamente a través del formulario de la página de contacto, por WhatsApp o mediante un mensaje directo en su perfil de Instagram."
+      }
+    }
+  ]
+}
+</script>
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="./assets/favicon.ico" />
   <link rel="stylesheet" href="output.css" />
@@ -78,7 +124,7 @@
   <!-- Start - Fonts -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
   <!-- End - Fonts -->
 </head>
 
@@ -206,6 +252,164 @@
         </div>
       </section>
     </div>
+
+    <!-- FAQ -->
+    <section aria-labelledby="faq-title" class="mt-16 border-t border-brand-gold pt-10 md:mt-24 md:pt-14">
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-20">
+        <div class="md:col-span-4">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+            02 — Preguntas frecuentes
+          </p>
+          <h2 id="faq-title" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
+            Preguntas Frecuentes
+          </h2>
+        </div>
+
+        <div class="md:col-span-8" x-data="{ openItem: null }" @keydown.escape="openItem = null">
+          <div class="border-t border-neutral-200 dark:border-neutral-800">
+            <div class="border-b border-neutral-200 dark:border-neutral-800">
+              <h3>
+                <button
+                  type="button"
+                  id="faq-question-1"
+                  aria-expanded="false"
+                  aria-controls="faq-answer-1"
+                  @click="openItem = openItem === 1 ? null : 1"
+                  :aria-expanded="openItem === 1 ? 'true' : 'false'"
+                  class="group flex w-full items-center justify-between gap-6 py-5 text-left font-body text-base text-neutral-900 transition-colors duration-200 hover:text-brand-gold-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:text-neutral-100 dark:hover:text-brand-gold dark:focus-visible:ring-offset-brand-black md:text-lg"
+                >
+                  <span>¿Quién es Viviana Sosa Jaén?</span>
+                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-brand-gold-dark dark:text-brand-gold">
+                    <span class="absolute left-1/2 top-1/2 h-px w-4 -translate-x-1/2 -translate-y-1/2 bg-current"></span>
+                    <span
+                      class="absolute left-1/2 top-1/2 h-4 w-px -translate-x-1/2 -translate-y-1/2 bg-current transition-transform duration-300 motion-reduce:transition-none"
+                      :class="{ 'rotate-90': openItem === 1 }"
+                    ></span>
+                  </span>
+                </button>
+              </h3>
+              <div
+                id="faq-answer-1"
+                role="region"
+                aria-labelledby="faq-question-1"
+                x-show="openItem === 1"
+                x-cloak
+                class="pb-6 pr-8 md:pr-12"
+              >
+                <p class="max-w-[65ch] font-body text-[15px] leading-8 text-neutral-600 dark:text-neutral-300">
+                  Es una fotógrafa profesional cubana especializada en bodas, familias y retratos, con más de 5 años de experiencia. Su estudio se basa en Matanzas, Cuba.
+                </p>
+              </div>
+            </div>
+
+            <div class="border-b border-neutral-200 dark:border-neutral-800">
+              <h3>
+                <button
+                  type="button"
+                  id="faq-question-2"
+                  aria-expanded="false"
+                  aria-controls="faq-answer-2"
+                  @click="openItem = openItem === 2 ? null : 2"
+                  :aria-expanded="openItem === 2 ? 'true' : 'false'"
+                  class="group flex w-full items-center justify-between gap-6 py-5 text-left font-body text-base text-neutral-900 transition-colors duration-200 hover:text-brand-gold-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:text-neutral-100 dark:hover:text-brand-gold dark:focus-visible:ring-offset-brand-black md:text-lg"
+                >
+                  <span>¿Qué tipo de fotografía realiza?</span>
+                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-brand-gold-dark dark:text-brand-gold">
+                    <span class="absolute left-1/2 top-1/2 h-px w-4 -translate-x-1/2 -translate-y-1/2 bg-current"></span>
+                    <span
+                      class="absolute left-1/2 top-1/2 h-4 w-px -translate-x-1/2 -translate-y-1/2 bg-current transition-transform duration-300 motion-reduce:transition-none"
+                      :class="{ 'rotate-90': openItem === 2 }"
+                    ></span>
+                  </span>
+                </button>
+              </h3>
+              <div
+                id="faq-answer-2"
+                role="region"
+                aria-labelledby="faq-question-2"
+                x-show="openItem === 2"
+                x-cloak
+                class="pb-6 pr-8 md:pr-12"
+              >
+                <p class="max-w-[65ch] font-body text-[15px] leading-8 text-neutral-600 dark:text-neutral-300">
+                  Se especializa en fotografía de bodas, maternidad, retratos familiares y sesiones infantiles, destacando por un estilo natural, minimalista y atemporal.
+                </p>
+              </div>
+            </div>
+
+            <div class="border-b border-neutral-200 dark:border-neutral-800">
+              <h3>
+                <button
+                  type="button"
+                  id="faq-question-3"
+                  aria-expanded="false"
+                  aria-controls="faq-answer-3"
+                  @click="openItem = openItem === 3 ? null : 3"
+                  :aria-expanded="openItem === 3 ? 'true' : 'false'"
+                  class="group flex w-full items-center justify-between gap-6 py-5 text-left font-body text-base text-neutral-900 transition-colors duration-200 hover:text-brand-gold-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:text-neutral-100 dark:hover:text-brand-gold dark:focus-visible:ring-offset-brand-black md:text-lg"
+                >
+                  <span>¿Dónde ofrece sus servicios?</span>
+                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-brand-gold-dark dark:text-brand-gold">
+                    <span class="absolute left-1/2 top-1/2 h-px w-4 -translate-x-1/2 -translate-y-1/2 bg-current"></span>
+                    <span
+                      class="absolute left-1/2 top-1/2 h-4 w-px -translate-x-1/2 -translate-y-1/2 bg-current transition-transform duration-300 motion-reduce:transition-none"
+                      :class="{ 'rotate-90': openItem === 3 }"
+                    ></span>
+                  </span>
+                </button>
+              </h3>
+              <div
+                id="faq-answer-3"
+                role="region"
+                aria-labelledby="faq-question-3"
+                x-show="openItem === 3"
+                x-cloak
+                class="pb-6 pr-8 md:pr-12"
+              >
+                <p class="max-w-[65ch] font-body text-[15px] leading-8 text-neutral-600 dark:text-neutral-300">
+                  Viviana realiza sesiones en locaciones de Matanzas y sus alrededores, incluyendo Varadero y La Habana (previa coordinación).
+                </p>
+              </div>
+            </div>
+
+            <div class="border-b border-neutral-200 dark:border-neutral-800">
+              <h3>
+                <button
+                  type="button"
+                  id="faq-question-4"
+                  aria-expanded="false"
+                  aria-controls="faq-answer-4"
+                  @click="openItem = openItem === 4 ? null : 4"
+                  :aria-expanded="openItem === 4 ? 'true' : 'false'"
+                  class="group flex w-full items-center justify-between gap-6 py-5 text-left font-body text-base text-neutral-900 transition-colors duration-200 hover:text-brand-gold-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:text-neutral-100 dark:hover:text-brand-gold dark:focus-visible:ring-offset-brand-black md:text-lg"
+                >
+                  <span>¿Cómo puedo reservar una sesión?</span>
+                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-brand-gold-dark dark:text-brand-gold">
+                    <span class="absolute left-1/2 top-1/2 h-px w-4 -translate-x-1/2 -translate-y-1/2 bg-current"></span>
+                    <span
+                      class="absolute left-1/2 top-1/2 h-4 w-px -translate-x-1/2 -translate-y-1/2 bg-current transition-transform duration-300 motion-reduce:transition-none"
+                      :class="{ 'rotate-90': openItem === 4 }"
+                    ></span>
+                  </span>
+                </button>
+              </h3>
+              <div
+                id="faq-answer-4"
+                role="region"
+                aria-labelledby="faq-question-4"
+                x-show="openItem === 4"
+                x-cloak
+                class="pb-6 pr-8 md:pr-12"
+              >
+                <p class="max-w-[65ch] font-body text-[15px] leading-8 text-neutral-600 dark:text-neutral-300">
+                  Puedes contactarla directamente a través del formulario de la página de contacto, por WhatsApp o mediante un mensaje directo en su perfil de Instagram.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
   <!-- Footer -->
   <footer>

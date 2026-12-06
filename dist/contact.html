@@ -48,7 +48,7 @@
     "name": "Viviana Sosa Jaén",
     "jobTitle": "Fotógrafa",
     "url": "https://vivianasosajaen.pages.dev/",
-    "image": "https://vivianasosajaen.pages.dev/assets/og-image.jpg",
+    "image": "https://vivianasosajaen.pages.dev/assets/Avatar.jpg",
     "telephone": "+53 5243 3818",
     "address": {
       "@type": "PostalAddress",
@@ -72,7 +72,7 @@
   <!-- Start - Fonts -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
   <!-- End - Fonts -->
 </head>
 
@@ -155,38 +155,47 @@
           Envía un mensaje
         </h2>
 
-        <form class="mt-6 space-y-6" action="mailto:contacto@vivianasosa.com" method="post" enctype="text/plain">
+        <form id="contact-form" class="mt-6 space-y-6">
           <div>
-            <label for="email" class="block font-body text-[11px] uppercase tracking-[0.28em] text-neutral-600 dark:text-neutral-300">
-              Correo
+            <label for="nombre" class="block font-body text-[11px] uppercase tracking-[0.28em] text-neutral-600 dark:text-neutral-300">
+              Nombre
             </label>
-            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required
+            <input type="text" id="nombre" name="nombre" autocomplete="name" required
+              oninvalid="this.setCustomValidity('Por favor, rellena este campo')"
+              oninput="this.setCustomValidity('')"
               class="mt-2 block w-full border-b border-neutral-300 bg-transparent px-0 py-3 font-body text-[17px] text-brand-black placeholder:text-neutral-600 placeholder:opacity-100 focus:border-brand-gold focus:outline-none focus:ring-0 focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black dark:border-neutral-700 dark:text-brand-white dark:placeholder:text-neutral-400 dark:focus:border-brand-gold"
-              placeholder="tu@correo.com" />
+              placeholder="Tu nombre" />
           </div>
 
           <div>
-            <label for="subject" class="block font-body text-[11px] uppercase tracking-[0.28em] text-neutral-600 dark:text-neutral-300">
+            <label for="asunto" class="block font-body text-[11px] uppercase tracking-[0.28em] text-neutral-600 dark:text-neutral-300">
               Asunto
             </label>
-            <input type="text" id="subject" name="subject" autocomplete="off" required
+            <input type="text" id="asunto" name="asunto" autocomplete="off" required
+              oninvalid="this.setCustomValidity('Por favor, rellena este campo')"
+              oninput="this.setCustomValidity('')"
               class="mt-2 block w-full border-b border-neutral-300 bg-transparent px-0 py-3 font-body text-[17px] text-brand-black placeholder:text-neutral-600 placeholder:opacity-100 focus:border-brand-gold focus:outline-none focus:ring-0 focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black dark:border-neutral-700 dark:text-brand-white dark:placeholder:text-neutral-400 dark:focus:border-brand-gold"
-              placeholder="¿Qué te gustaría crear?" />
+              placeholder="Ej: Sesión de boda, retrato familiar..." />
           </div>
 
           <div>
-            <label for="message" class="block font-body text-[11px] uppercase tracking-[0.28em] text-neutral-600 dark:text-neutral-300">
+            <label for="mensaje" class="block font-body text-[11px] uppercase tracking-[0.28em] text-neutral-600 dark:text-neutral-300">
               Mensaje
             </label>
-            <textarea id="message" name="message" rows="6" required
+            <textarea id="mensaje" name="mensaje" rows="6" required
+              oninvalid="this.setCustomValidity('Por favor, rellena este campo')"
+              oninput="this.setCustomValidity('')"
               class="mt-2 block w-full resize-y border-b border-neutral-300 bg-transparent px-0 py-3 font-body text-[17px] text-brand-black placeholder:text-neutral-600 placeholder:opacity-100 focus:border-brand-gold focus:outline-none focus:ring-0 focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black dark:border-neutral-700 dark:text-brand-white dark:placeholder:text-neutral-400 dark:focus:border-brand-gold"
-              placeholder="Cuéntame sobre tu proyecto, los plazos y tu visión."></textarea>
+              placeholder="Cuéntame sobre tu proyecto, fechas y visión..."></textarea>
           </div>
 
-          <button type="submit"
+          <button type="submit" aria-describedby="whatsapp-hint"
             class="inline-flex min-h-[44px] items-center justify-center bg-brand-gold px-6 py-3 font-body text-[11px] uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:bg-brand-gold-dark hover:text-brand-white focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
-            Enviar mensaje
+            Enviar por WhatsApp
           </button>
+          <p id="whatsapp-hint" class="sr-only">
+            Se abrirá WhatsApp en una nueva pestaña con tu mensaje ya escrito.
+          </p>
         </form>
       </section>
 
@@ -244,7 +253,7 @@
                   <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" fill-rule="evenodd"/>
                 </svg>
               </a>
-</div>
+            </div>
           </div>
         </div>
       </div>
@@ -253,6 +262,21 @@
       </p>
     </div>
   </footer>
+
+  <!-- Envío del formulario a WhatsApp -->
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value;
+      const asunto = document.getElementById('asunto').value;
+      const mensaje = document.getElementById('mensaje').value;
+
+      const texto = `Hola Viviana, soy ${nombre}. Te escribo desde tu página web.\n\n*Asunto:* ${asunto}\n\n*Mensaje:* ${mensaje}`;
+      const url = `https://wa.me/5352433818?text=${encodeURIComponent(texto)}`;
+
+      window.open(url, '_blank');
+    });
+  </script>
 </body>
 
 </html>

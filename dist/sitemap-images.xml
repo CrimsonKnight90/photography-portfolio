@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://vivianasosajaen.pages.dev/about_me.html</loc>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/Avatar.jpg</image:loc>
+      <image:title>Retrato de Viviana Sosa Jaén</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vivianasosajaen.pages.dev/</loc>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/foto-1.jpg</image:loc>
+      <image:title>Retrato de una mujer con corona floral sosteniendo una flor naranja</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/foto-2.jpg</image:loc>
+      <image:title>Retrato de maternidad de una mujer embarazada con vestido blanco de encaje</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/foto-9.jpg</image:loc>
+      <image:title>Retrato de boda de una pareja elegante en un salón oscuro</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/foto-23.webp</image:loc>
+      <image:title>Retrato de maternidad de una mujer embarazada con vestido rojo y corona de flores sobre fondo verde oscuro</image:title>
+    </image:image>
+  </url>
+</urlset>
