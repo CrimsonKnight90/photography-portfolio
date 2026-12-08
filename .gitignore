@@ -12,6 +12,11 @@ node_modules
 .log
 npm-debug.log
 
+# Python (scripts de tools/)
+__pycache__/
+*.pyc
+.venv/
+
 # Archivos de Inteligencia Artificial (OpenCode)
 .opencode
 .agents/
