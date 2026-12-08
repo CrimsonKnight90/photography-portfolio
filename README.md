@@ -55,7 +55,7 @@ photography-portfolio/
 │   ├── sitemap.xml                      # 9 URLs
 │   ├── sitemap-images.xml               # imágenes para Google Imágenes
 │   ├── googleb65f6f87e1be8597.html      # verificación de Search Console (no borrar)
-│   └── assets/                          # 138 archivos, ~17.9 MB
+│   └── assets/                          # 162 archivos, ~21.3 MB
 ├── src/input.css                        # directivas de Tailwind + estilos base
 ├── tools/                               # scripts de ayuda (Python)
 ├── tailwind.config.js
@@ -310,12 +310,12 @@ El `image:title` es el **mismo** texto del `alt` (escapa `&`, `<`, `>` si aparec
 
 ### 7. ¿La foto también va en una landing temática?
 
-Solo si aporta a esa página: quinceañeras, bodas, maternidad, familiar o retratos profesionales. Las galerías de quinceañeras, bodas, familiar y retratos profesionales están pensadas para **5 fotos**; la de maternidad tiene **4** (dos de embarazo y dos de bebé). Lo normal es **reemplazar** una existente:
+Solo si aporta a esa página: quinceañeras, bodas, maternidad, familiar o retratos profesionales. Las galerías tienen **quinceañeras 9, bodas 6, maternidad 5, familiar 5 y retratos profesionales 5 fotos**. Lo normal es **reemplazar** una existente:
 
 1. Usa el mismo `slug` de la foto que sale (así no hay que tocar el HTML: sobrescribe los tres archivos).
 2. Si el nombre cambia, reemplaza el bloque `<a>` completo en la landing correspondiente (`dist/fotografia-quinceaneras-matanzas.html`, `dist/fotografia-bodas-matanzas.html`, `dist/fotografia-maternidad-matanzas.html`, `dist/fotografia-familiar-matanzas.html` o `dist/retratos-profesionales-matanzas.html`).
 3. Mantén el `alt` idéntico al de `index.html` y al de `sitemap-images.xml`.
-4. Si el número cambia, actualiza el contador ("5 Fotografías" o "4 Fotografías").
+4. Si el número cambia, actualiza el contador ("9 Fotografías", "6 Fotografías", "5 Fotografías").
 
 ### 8. ¿Cambia la imagen Open Graph?
 
@@ -435,7 +435,7 @@ Composición: lienzo `#0A0A0A` de 1200×630, tres recortes de 380×570, 15 px de
 - **Open Graph + Twitter** `summary_large_image` con imagen 1200×630 y `alt` descriptivo.
 - **Un solo `<h1>` por página**; jerarquía `h1 → h2 → h3` sin saltos.
 - **JSON-LD** por página según la tabla de [Mapa del sitio](#mapa-del-sitio). El `FAQPage` debe reflejar exactamente el texto visible del acordeón.
-- **Sitemaps:** `sitemap.xml` (9 URLs, `lastmod` en `YYYY-MM-DD`) y `sitemap-images.xml` (67 imágenes con `image:title`). `robots.txt` declara ambos.
+- **Sitemaps:** `sitemap.xml` (9 URLs, `lastmod` en `YYYY-MM-DD`) y `sitemap-images.xml` (73 imágenes con `image:title`). `robots.txt` declara ambos.
 - **`googleb65f6f87e1be8597.html`** verifica el dominio en Search Console: no borrar.
 - Enlaces internos con texto descriptivo ("Ver galería completa"), sin "clic aquí".
 

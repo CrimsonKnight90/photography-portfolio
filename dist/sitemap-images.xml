@@ -203,6 +203,22 @@
       <image:loc>https://vivianasosajaen.pages.dev/assets/fotografia-quinceanera-vestido-azul-tela-al-viento.jpg</image:loc>
       <image:title>Joven quinceañera con vestido azul cielo y corona de flores, con una larga tela de su vestido ondeando en el aire.</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-quinceanera-vestido-rojo-corona-sonrisa.jpg</image:loc>
+      <image:title>Retrato de una quinceañera sonriente con un vestido rojo de terciopelo y una corona dorada sobre un fondo gris oscuro.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/fotografia-quinceanera-acostada-vestido-lila-flores.jpg</image:loc>
+      <image:title>Joven quinceañera acostada sobre tela lila, con vestido lila y rodeada de flores y mariposas artificiales.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-quinceanera-vestido-rojo-biblioteca-antigua.jpg</image:loc>
+      <image:title>Quinceañera con vestido rojo brillante y gran corona de plata, posando frente a una estantería de libros antiguos y un reloj.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-quinceanera-vestido-negro-volantes-corona-estudio.jpg</image:loc>
+      <image:title>Joven quinceañera con un espectacular vestido negro de pedrería y volantes de tul, usando corona y posando descalza en un estudio con paneles blancos.</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://vivianasosajaen.pages.dev/fotografia-bodas-matanzas</loc>
@@ -226,6 +242,10 @@
       <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-elegante-mujer-vestido-blanco-piano.jpg</image:loc>
       <image:title>Retrato elegante de una joven con vestido blanco de satén y joyas, apoyada en un piano de madera con iluminación cálida.</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/sesion-pareja-novios-vestido-saten-tirantes-clasico.jpg</image:loc>
+      <image:title>Pareja elegante en un entorno de madera; ella con un vestido blanco de satén con abertura y él sentado con tirantes, pajarita y zapatos marrones.</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://vivianasosajaen.pages.dev/fotografia-maternidad-matanzas</loc>
@@ -238,12 +258,16 @@
       <image:title>Fotografía de estudio de una pareja en su sesión de maternidad; la mujer lleva un vestido verde menta y el hombre una camisa blanca, ambos tocando el vientre.</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://vivianasosajaen.pages.dev/assets/sesion-infantil-bebe-limones-corona-flores-jardin.jpg</image:loc>
-      <image:title>Fotografía de una bebé al aire libre con corona de flores, vestido rosa y sosteniendo limones amarillos junto a una cesta de mimbre.</image:title>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/sesion-maternidad-vestido-azul-volumen-estudio.jpg</image:loc>
+      <image:title>Mujer embarazada de perfil con un vestido azul claro de tul con volantes que se extiende dramáticamente por el suelo.</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://vivianasosajaen.pages.dev/assets/fotografia-familiar-primer-cumpleanos-bebe-neon-one.jpg</image:loc>
-      <image:title>Sesión familiar en estudio por el primer cumpleaños de un bebé, destacando un letrero de neón que dice 'One' y un fondo de arco con flores secas.</image:title>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/detalle-maternidad-pancita-rosas-zapatitos-bebe.jpg</image:loc>
+      <image:title>Primer plano de una pancita de embarazo con zapatitos de bebé rosas, un ramo de rosas rojas y pantalones de mezclilla abiertos.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/sesion-maternidad-pareja-blanco-negro-minimalista.jpg</image:loc>
+      <image:title>Fotografía en blanco y negro de una pareja embarazada, ambos con ropa negra y descalzos, sonriendo sobre un fondo blanco.</image:title>
     </image:image>
   </url>
   <url>
