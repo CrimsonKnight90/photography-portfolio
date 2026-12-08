@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0A0A0A" />
   <title>Viviana Sosa Jaén | Fotógrafa en Matanzas, Cuba</title>
   <meta name="description"
-    content="Viviana Sosa Jaén, fotógrafa de bodas y familias en Matanzas, Cuba. Retratos naturales, elegantes y atemporales que cuentan tu historia.">
+    content="Viviana Sosa Jaén, fotógrafa de bodas, quinceañeras y familias en Matanzas, Cuba. Retratos naturales, elegantes y atemporales que cuentan tu historia.">
   <meta name="author" content="Viviana Sosa Jaén">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://vivianasosajaen.pages.dev/">
@@ -19,28 +19,28 @@
   <meta property="og:site_name" content="Viviana Sosa Jaén Fotografía">
   <meta property="og:title" content="Viviana Sosa Jaén | Fotógrafa en Matanzas, Cuba">
   <meta property="og:description"
-    content="Viviana Sosa Jaén, fotógrafa de bodas y familias en Matanzas, Cuba. Retratos naturales, elegantes y atemporales que cuentan tu historia.">
+    content="Viviana Sosa Jaén, fotógrafa de bodas, quinceañeras y familias en Matanzas, Cuba. Retratos naturales, elegantes y atemporales que cuentan tu historia.">
   <meta property="og:url" content="https://vivianasosajaen.pages.dev/">
   <meta property="og:image"
     content="https://vivianasosajaen.pages.dev/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Primer plano de una mujer recostada sobre tela rosa, fotografiado por Viviana Sosa Jaén">
+  <meta property="og:image:alt" content="Tríptico de Viviana Sosa Jaén: novios en la playa, quinceañera con corona y retrato familiar en estudio">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Viviana Sosa Jaén | Fotógrafa en Matanzas, Cuba">
   <meta name="twitter:description"
-    content="Viviana Sosa Jaén, fotógrafa de bodas y familias en Matanzas, Cuba. Retratos naturales, elegantes y atemporales que cuentan tu historia.">
+    content="Viviana Sosa Jaén, fotógrafa de bodas, quinceañeras y familias en Matanzas, Cuba. Retratos naturales, elegantes y atemporales que cuentan tu historia.">
   <meta name="twitter:image"
     content="https://vivianasosajaen.pages.dev/assets/og-image.jpg">
-  <meta name="twitter:image:alt" content="Primer plano de una mujer recostada sobre tela rosa, fotografiado por Viviana Sosa Jaén">
+  <meta name="twitter:image:alt" content="Tríptico de Viviana Sosa Jaén: novios en la playa, quinceañera con corona y retrato familiar en estudio">
 
   <!-- Structured data -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
+  "@type": ["Person", "ProfessionalService"],
   "name": "Viviana Sosa Jaén",
   "jobTitle": "Fotógrafa",
   "url": "https://vivianasosajaen.pages.dev/",
@@ -61,7 +61,20 @@
     "Fotografía",
     "Fotografía de bodas",
     "Fotografía de familia",
+    "Fotografía de quinceañeras",
     "Retrato"
+  ],
+  "priceRange": "$$",
+  "areaServed": [
+    "Matanzas",
+    "Varadero",
+    "La Habana"
+  ],
+  "serviceType": [
+    "Fotografía de bodas",
+    "Fotografía de maternidad",
+    "Fotografía de quinceañeras",
+    "Retratos"
   ]
 }
 </script>
@@ -90,7 +103,7 @@
     <nav id="nav" x-data="{ open: false }" @keydown.escape.window="if (open && window.innerWidth < 768) { open = false; $refs.menuButton.focus() }" role="navigation" aria-label="Navegación principal" class="w-full">
       <div class="container mx-auto flex flex-wrap items-center md:flex-no-wrap">
         <div class="mr-4 md:mr-8">
-          <a href="index.html" class="inline-flex items-center">
+          <a href="/" class="inline-flex items-center">
             <img src="./assets/Logo.png" alt="Viviana Sosa Jaén — Logotipo" class="h-10 w-auto md:h-12" />
           </a>
         </div>
@@ -116,18 +129,24 @@
           <ul id="ulMenu"
             class="flex flex-col duration-300 ease-out md:space-x-5 sm:transition-none mt-5 md:flex-row md:items-center md:ml-auto md:mt-0 md:pt-0 md:border-0">
             <li class="group transition duration-300">
-              <a href="index.html" aria-current="page" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm tap-highlight-transparent">PORTAFOLIO
+              <a href="/" aria-current="page" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm tap-highlight-transparent">PORTAFOLIO
                 <span class="hidden md:block h-0.5 bg-brand-gold"></span>
               </a>
             </li>
             <li class="group transition duration-300">
-              <a href="about_me.html" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm tap-highlight-transparent">SOBRE MÍ
+              <a href="/about_me" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm tap-highlight-transparent">SOBRE MÍ
                 <span
                   class="hidden md:block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-brand-gold"></span>
               </a>
             </li>
             <li class="group transition duration-300">
-              <a href="contact.html" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm tap-highlight-transparent">CONTACTO
+              <a href="/servicios" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm tap-highlight-transparent">SERVICIOS
+                <span
+                  class="hidden md:block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-brand-gold"></span>
+              </a>
+            </li>
+            <li class="group transition duration-300">
+              <a href="/contact" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm tap-highlight-transparent">CONTACTO
                 <span
                   class="hidden md:block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-brand-gold"></span>
               </a>
@@ -159,145 +178,335 @@
           Trabajo Seleccionado
         </h2>
         <p class="font-body text-[11px] uppercase tracking-[0.28em] text-neutral-500 dark:text-neutral-400">
-          23 Fotografías
+          41 Fotografías
         </p>
       </div>
       <div class="columns-1 gap-4 sm:columns-2 lg:columns-3">
-        <a href="./assets/foto-1.jpg" data-fancybox="gallery"
+        <a href="./assets/boda-playa-abrazo-romantico-novios-cielo-azul.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-1.jpg" alt="Retrato de una mujer con corona floral sosteniendo una flor naranja" width="1080" height="1210"
+          <img src="./assets/boda-playa-abrazo-romantico-novios-cielo-azul.jpg"
+            srcset="./assets/boda-playa-abrazo-romantico-novios-cielo-azul-400w.jpg 400w, ./assets/boda-playa-abrazo-romantico-novios-cielo-azul-800w.jpg 800w, ./assets/boda-playa-abrazo-romantico-novios-cielo-azul.jpg 1374w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Fotografía de una pareja de novios abrazados en la playa, con la novia apoyando su cabeza en el pecho del novio bajo un cielo azul." width="1374" height="2000"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-2.jpg" data-fancybox="gallery"
+        <a href="./assets/retrato-quinceanera-vestido-rosa-corona-fondo-floral.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-2.jpg" alt="Retrato de maternidad de una mujer embarazada con vestido blanco de encaje" width="1080" height="1080"
+          <img src="./assets/retrato-quinceanera-vestido-rosa-corona-fondo-floral.jpg"
+            srcset="./assets/retrato-quinceanera-vestido-rosa-corona-fondo-floral-400w.jpg 400w, ./assets/retrato-quinceanera-vestido-rosa-corona-fondo-floral-800w.jpg 800w, ./assets/retrato-quinceanera-vestido-rosa-corona-fondo-floral.jpg 1333w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato de una quinceañera con un vestido de pedrería color durazno y una corona, posando con las manos en su cabeza frente a un fondo de pétalos gigantes." width="1333" height="2000"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-3.jpg" data-fancybox="gallery"
+        <a href="./assets/detalle-manos-sosteniendo-camara-fotografica-nikon.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-3.jpg" alt="Sesión de maternidad de una mujer con vestido azul celeste" width="1500" height="2000"
+          <img src="./assets/detalle-manos-sosteniendo-camara-fotografica-nikon.jpg"
+            srcset="./assets/detalle-manos-sosteniendo-camara-fotografica-nikon-400w.jpg 400w, ./assets/detalle-manos-sosteniendo-camara-fotografica-nikon-800w.jpg 800w, ./assets/detalle-manos-sosteniendo-camara-fotografica-nikon.jpg 1440w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Detalle de dos manos de diferentes tonos de piel sosteniendo juntas una cámara fotográfica Nikon negra sobre fondo blanco." width="1440" height="960"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-4.jpg" data-fancybox="gallery"
+        <a href="./assets/retrato-belleza-mujer-pelo-rojo-ojos-verdes-flores.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-4.jpg" alt="Fotografía minimalista de unas piernas estiradas sobre fondo blanco" width="2000" height="1336"
+          <img src="./assets/retrato-belleza-mujer-pelo-rojo-ojos-verdes-flores.jpg"
+            srcset="./assets/retrato-belleza-mujer-pelo-rojo-ojos-verdes-flores-400w.jpg 400w, ./assets/retrato-belleza-mujer-pelo-rojo-ojos-verdes-flores-800w.jpg 800w, ./assets/retrato-belleza-mujer-pelo-rojo-ojos-verdes-flores.jpg 1000w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Primer plano de una mujer de cabello rojizo y ojos verdes intensos, sosteniendo unas pequeñas flores blancas cerca de su rostro." width="1000" height="1250"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-5.jpg" data-fancybox="gallery"
+        <a href="./assets/fotografia-quinceanera-vestido-azul-tela-al-viento.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-5.jpg" alt="Retrato de estudio de una mujer con blazer negro y cabello largo" width="1500" height="2000"
+          <img src="./assets/fotografia-quinceanera-vestido-azul-tela-al-viento.jpg"
+            srcset="./assets/fotografia-quinceanera-vestido-azul-tela-al-viento-400w.jpg 400w, ./assets/fotografia-quinceanera-vestido-azul-tela-al-viento-800w.jpg 800w, ./assets/fotografia-quinceanera-vestido-azul-tela-al-viento.jpg 1333w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Joven quinceañera con vestido azul cielo y corona de flores, con una larga tela de su vestido ondeando en el aire." width="1333" height="2000"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-6.jpg" data-fancybox="gallery"
+        <a href="./assets/retrato-familiar-estudio-vestimenta-blanca-unida.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-6.jpg" alt="Retrato editorial de una mujer en negro con la mano junto al rostro" width="1440" height="1800"
+          <img src="./assets/retrato-familiar-estudio-vestimenta-blanca-unida.jpg"
+            srcset="./assets/retrato-familiar-estudio-vestimenta-blanca-unida-400w.jpg 400w, ./assets/retrato-familiar-estudio-vestimenta-blanca-unida-800w.jpg 800w, ./assets/retrato-familiar-estudio-vestimenta-blanca-unida.jpg 1415w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato de estudio de una familia de cuatro miembros, todos vistiendo de blanco, sentados juntos sobre un fondo texturizado." width="1415" height="2000"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-7.jpg" data-fancybox="gallery"
+        <a href="./assets/fotografia-ballet-fine-art-bailarina-columnas-piedra.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-7.jpg" alt="Retrato de dos niños abrazados en un estudio fotográfico" width="1440" height="1800"
+          <img src="./assets/fotografia-ballet-fine-art-bailarina-columnas-piedra.jpg"
+            srcset="./assets/fotografia-ballet-fine-art-bailarina-columnas-piedra-400w.jpg 400w, ./assets/fotografia-ballet-fine-art-bailarina-columnas-piedra-800w.jpg 800w, ./assets/fotografia-ballet-fine-art-bailarina-columnas-piedra.jpg 1333w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Bailarina sentada en las escaleras de piedra de un edificio clásico, vistiendo un vestido negro y zapatillas de punta." width="1333" height="2000"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-8.jpg" data-fancybox="gallery"
+        <a href="./assets/retrato-elegante-mujer-vestido-blanco-piano.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-8.jpg" alt="Retrato de tres mujeres juntas mirando a la cámara" width="1440" height="1800"
+          <img src="./assets/retrato-elegante-mujer-vestido-blanco-piano.jpg"
+            srcset="./assets/retrato-elegante-mujer-vestido-blanco-piano-400w.jpg 400w, ./assets/retrato-elegante-mujer-vestido-blanco-piano-800w.jpg 800w, ./assets/retrato-elegante-mujer-vestido-blanco-piano.jpg 1451w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato elegante de una joven con vestido blanco de satén y joyas, apoyada en un piano de madera con iluminación cálida." width="1451" height="2000"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-9.jpg" data-fancybox="gallery"
+        <a href="./assets/fotografia-quinceanera-tematica-alicia-pais-maravillas.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-9.jpg" alt="Retrato de boda de una pareja elegante en un salón oscuro" width="1440" height="1800"
+          <img src="./assets/fotografia-quinceanera-tematica-alicia-pais-maravillas.jpg"
+            srcset="./assets/fotografia-quinceanera-tematica-alicia-pais-maravillas-400w.jpg 400w, ./assets/fotografia-quinceanera-tematica-alicia-pais-maravillas-800w.jpg 800w, ./assets/fotografia-quinceanera-tematica-alicia-pais-maravillas.jpg 1333w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Quinceañera con vestido azul celeste brillante posando en un set fotográfico inspirado en Alicia en el País de las Maravillas, con relojes y letreros." width="1333" height="2000"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-10.jpg" data-fancybox="gallery"
+        <a href="./assets/retrato-editorial-mujer-estilo-urbano-corbata.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-10.jpg" alt="Retrato navideño de una niña junto a un árbol decorado" width="1440" height="1920"
+          <img src="./assets/retrato-editorial-mujer-estilo-urbano-corbata.jpg"
+            srcset="./assets/retrato-editorial-mujer-estilo-urbano-corbata-400w.jpg 400w, ./assets/retrato-editorial-mujer-estilo-urbano-corbata-800w.jpg 800w, ./assets/retrato-editorial-mujer-estilo-urbano-corbata.jpg 1333w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato de una joven con estilo urbano, camisa blanca de hombros caídos, tirantes negros, corbata a rayas y maquillaje dramático, sentada en unas escaleras." width="1333" height="2000"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-11.jpg" data-fancybox="gallery"
+        <a href="./assets/sesion-infantil-bebe-limones-corona-flores-jardin.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-11.jpg" alt="Sesión navideña de una niña sentada junto al árbol" width="1440" height="1920"
+          <img src="./assets/sesion-infantil-bebe-limones-corona-flores-jardin.jpg"
+            srcset="./assets/sesion-infantil-bebe-limones-corona-flores-jardin-400w.jpg 400w, ./assets/sesion-infantil-bebe-limones-corona-flores-jardin-800w.jpg 800w, ./assets/sesion-infantil-bebe-limones-corona-flores-jardin.jpg 2000w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Fotografía de una bebé al aire libre con corona de flores, vestido rosa y sosteniendo limones amarillos junto a una cesta de mimbre." width="2000" height="1333"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-12.jpg" data-fancybox="gallery"
+        <a href="./assets/retrato-maternidad-mujer-vestido-verde-menta-estudio.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-12.jpg" alt="Retrato de madre e hija con fondo rosa" width="1440" height="1920"
+          <img src="./assets/retrato-maternidad-mujer-vestido-verde-menta-estudio.jpg"
+            srcset="./assets/retrato-maternidad-mujer-vestido-verde-menta-estudio-400w.jpg 400w, ./assets/retrato-maternidad-mujer-vestido-verde-menta-estudio-800w.jpg 800w, ./assets/retrato-maternidad-mujer-vestido-verde-menta-estudio.jpg 1500w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato individual de una mujer embarazada con un elegante vestido verde menta, mirando hacia abajo con una mano en su vientre." width="1500" height="2000"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-13.jpg" data-fancybox="gallery"
+        <a href="./assets/fotografia-blanco-negro-danza-mujer-flexibilidad.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-13.jpg" alt="Retrato de una niña con vestido rosa de volantes" width="1376" height="1720"
+          <img src="./assets/fotografia-blanco-negro-danza-mujer-flexibilidad.jpg"
+            srcset="./assets/fotografia-blanco-negro-danza-mujer-flexibilidad-400w.jpg 400w, ./assets/fotografia-blanco-negro-danza-mujer-flexibilidad-800w.jpg 800w, ./assets/fotografia-blanco-negro-danza-mujer-flexibilidad.jpg 2000w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Fotografía en blanco y negro de una mujer en malla negra realizando un arco hacia atrás en el suelo blanco." width="2000" height="1336"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-14.jpg" data-fancybox="gallery"
+        <a href="./assets/retrato-quinceanera-vestido-lila-corona-estudio.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-14.jpg" alt="Retrato familiar en blanco y negro con iluminación dramática" width="1440" height="1920"
+          <img src="./assets/retrato-quinceanera-vestido-lila-corona-estudio.jpg"
+            srcset="./assets/retrato-quinceanera-vestido-lila-corona-estudio-400w.jpg 400w, ./assets/retrato-quinceanera-vestido-lila-corona-estudio-800w.jpg 800w, ./assets/retrato-quinceanera-vestido-lila-corona-estudio.jpg 1333w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato de una joven con vestido lila brillante y corona de diamantes, posando con las manos cerca del rostro en un estudio con fondo floral." width="1333" height="2000"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-15.jpg" data-fancybox="gallery"
+        <a href="./assets/retrato-novia-vestido-encaje-luz-natural-columna.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-15.jpg" alt="Detalle de dos manos sosteniendo un lente fotográfico" width="1440" height="960"
+          <img src="./assets/retrato-novia-vestido-encaje-luz-natural-columna.jpg"
+            srcset="./assets/retrato-novia-vestido-encaje-luz-natural-columna-400w.jpg 400w, ./assets/retrato-novia-vestido-encaje-luz-natural-columna-800w.jpg 800w, ./assets/retrato-novia-vestido-encaje-luz-natural-columna.jpg 1440w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato de una novia sonriente con vestido de encaje y velo, apoyada en una columna de piedra con luz solar cálida." width="1440" height="1800"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-16.jpg" data-fancybox="gallery"
+        <a href="./assets/retrato-editorial-mujer-boina-roja-estilo-parisino.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-16.jpg" alt="Retrato de una niña pelirroja con tulipanes rojos" width="1440" height="1920"
+          <img src="./assets/retrato-editorial-mujer-boina-roja-estilo-parisino.jpg"
+            srcset="./assets/retrato-editorial-mujer-boina-roja-estilo-parisino-400w.jpg 400w, ./assets/retrato-editorial-mujer-boina-roja-estilo-parisino-800w.jpg 800w, ./assets/retrato-editorial-mujer-boina-roja-estilo-parisino.jpg 1333w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato de una joven con boina roja, chaleco blanco y chaqueta marrón, con una larga coleta lateral bajo una luz cálida de atardecer." width="1333" height="2000"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-17.jpg" data-fancybox="gallery"
+        <a href="./assets/retrato-infantil-primavera-sombrero-flores.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-17.jpg" alt="Primer plano de una mujer recostada sobre tela rosa" width="2000" height="1333"
+          <img src="./assets/retrato-infantil-primavera-sombrero-flores.jpg"
+            srcset="./assets/retrato-infantil-primavera-sombrero-flores-400w.jpg 400w, ./assets/retrato-infantil-primavera-sombrero-flores-800w.jpg 800w, ./assets/retrato-infantil-primavera-sombrero-flores.jpg 1333w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato de una niña con vestido blanco, sombrero de paja con flores y cabello largo ondulado, sosteniendo un jarrón con rosas." width="1333" height="2000"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-18.jpg" data-fancybox="gallery"
+        <a href="./assets/fotografia-boda-playa-novios-velo-viento.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-18.jpg" alt="Retrato de un padre abrazando a su hija con luz tenue" width="1440" height="1800"
+          <img src="./assets/fotografia-boda-playa-novios-velo-viento.jpg"
+            srcset="./assets/fotografia-boda-playa-novios-velo-viento-400w.jpg 400w, ./assets/fotografia-boda-playa-novios-velo-viento-800w.jpg 800w, ./assets/fotografia-boda-playa-novios-velo-viento.jpg 1374w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Fotografía de boda de una pareja abrazada en la playa, con un largo velo blanco ondeando al viento bajo un cielo azul despejado." width="1374" height="2000"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-19.jpg" data-fancybox="gallery"
+        <a href="./assets/retrato-quinceanera-traje-negro-sosteniendo-corona.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-19.jpg" alt="Retrato de una niña con corona de flores junto a un arreglo floral" width="1440" height="1800"
+          <img src="./assets/retrato-quinceanera-traje-negro-sosteniendo-corona.jpg"
+            srcset="./assets/retrato-quinceanera-traje-negro-sosteniendo-corona-400w.jpg 400w, ./assets/retrato-quinceanera-traje-negro-sosteniendo-corona-800w.jpg 800w, ./assets/retrato-quinceanera-traje-negro-sosteniendo-corona.jpg 1333w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato de estudio de una joven con un elegante traje sastre negro sosteniendo una gran corona de brillantes." width="1333" height="2000"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-20.jpg" data-fancybox="gallery"
+        <a href="./assets/retrato-creativo-mujer-corona-flores-fondo-turquesa.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-20.jpg" alt="Retrato de novia con velo en luz cálida" width="1440" height="1800"
+          <img src="./assets/retrato-creativo-mujer-corona-flores-fondo-turquesa.jpg"
+            srcset="./assets/retrato-creativo-mujer-corona-flores-fondo-turquesa-400w.jpg 400w, ./assets/retrato-creativo-mujer-corona-flores-fondo-turquesa-800w.jpg 800w, ./assets/retrato-creativo-mujer-corona-flores-fondo-turquesa.jpg 1080w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato de una joven con corona de flores de colores, vestido de encaje blanco y sosteniendo una flor naranja frente a un fondo turquesa." width="1080" height="1210"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-21.jpg" data-fancybox="gallery"
+        <a href="./assets/retrato-madre-hijo-sueteres-blancos-estudio.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-21.jpg" alt="Retrato de un hombre con traje blanco y gafas de sol" width="1440" height="1800"
+          <img src="./assets/retrato-madre-hijo-sueteres-blancos-estudio.jpg"
+            srcset="./assets/retrato-madre-hijo-sueteres-blancos-estudio-400w.jpg 400w, ./assets/retrato-madre-hijo-sueteres-blancos-estudio-800w.jpg 800w, ./assets/retrato-madre-hijo-sueteres-blancos-estudio.jpg 1440w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Fotografía de estudio de una madre y su hijo abrazados, vistiendo ambos suéteres blancos de cuello alto sobre un fondo gris oscuro." width="1440" height="1800"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-22.jpg" data-fancybox="gallery"
+        <a href="./assets/fotografia-quinceanera-vestido-rosa-volantes-sentada.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-22.jpg" alt="Retrato en blanco y negro de una madre y su hija sonriendo, vestidas de blanco sobre fondo oscuro" width="1365" height="1706"
+          <img src="./assets/fotografia-quinceanera-vestido-rosa-volantes-sentada.jpg"
+            srcset="./assets/fotografia-quinceanera-vestido-rosa-volantes-sentada-400w.jpg 400w, ./assets/fotografia-quinceanera-vestido-rosa-volantes-sentada-800w.jpg 800w, ./assets/fotografia-quinceanera-vestido-rosa-volantes-sentada.jpg 1376w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Joven quinceañera sentada en el suelo luciendo un vestido de tul rosa con volantes, con expresión sonriente y mirada hacia arriba." width="1376" height="1720"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/foto-23.webp" data-fancybox="gallery"
+        <a href="./assets/retrato-editorial-chica-camara-vintage-gafas.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
-          <img src="./assets/foto-23.webp" alt="Retrato de maternidad de una mujer embarazada con vestido rojo y corona de flores sobre fondo verde oscuro" width="1440" height="1440"
+          <img src="./assets/retrato-editorial-chica-camara-vintage-gafas.jpg"
+            srcset="./assets/retrato-editorial-chica-camara-vintage-gafas-400w.jpg 400w, ./assets/retrato-editorial-chica-camara-vintage-gafas-800w.jpg 800w, ./assets/retrato-editorial-chica-camara-vintage-gafas.jpg 1333w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Joven con estilo urbano (camisa blanca, tirantes, corbata) y gafas, sosteniendo una cámara analógica frente a su rostro." width="1333" height="2000"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/retrato-infantil-violin-rojo-partituras-estudio.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/retrato-infantil-violin-rojo-partituras-estudio.jpg"
+            srcset="./assets/retrato-infantil-violin-rojo-partituras-estudio-400w.jpg 400w, ./assets/retrato-infantil-violin-rojo-partituras-estudio-800w.jpg 800w, ./assets/retrato-infantil-violin-rojo-partituras-estudio.jpg 1333w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Niña con vestido negro abrazando un violín rojo con los ojos cerrados, con páginas de partituras flotando en el fondo." width="1333" height="2000"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/sesion-maternidad-pareja-vestido-verde-menta-estudio.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/sesion-maternidad-pareja-vestido-verde-menta-estudio.jpg"
+            srcset="./assets/sesion-maternidad-pareja-vestido-verde-menta-estudio-400w.jpg 400w, ./assets/sesion-maternidad-pareja-vestido-verde-menta-estudio-800w.jpg 800w, ./assets/sesion-maternidad-pareja-vestido-verde-menta-estudio.jpg 1333w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Fotografía de estudio de una pareja en su sesión de maternidad; la mujer lleva un vestido verde menta y el hombre una camisa blanca, ambos tocando el vientre." width="1333" height="2000"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/retrato-quinceanera-vestido-melocoton-pedreria-corona.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/retrato-quinceanera-vestido-melocoton-pedreria-corona.jpg"
+            srcset="./assets/retrato-quinceanera-vestido-melocoton-pedreria-corona-400w.jpg 400w, ./assets/retrato-quinceanera-vestido-melocoton-pedreria-corona-800w.jpg 800w, ./assets/retrato-quinceanera-vestido-melocoton-pedreria-corona.jpg 1333w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato de quinceañera con un vestido color durazno lleno de pedrería y una corona, con los ojos cerrados y tocando su cabello." width="1333" height="2000"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/retrato-mujer-ejecutiva-traje-negro-estudio.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/retrato-mujer-ejecutiva-traje-negro-estudio.jpg"
+            srcset="./assets/retrato-mujer-ejecutiva-traje-negro-estudio-400w.jpg 400w, ./assets/retrato-mujer-ejecutiva-traje-negro-estudio-800w.jpg 800w, ./assets/retrato-mujer-ejecutiva-traje-negro-estudio.jpg 1500w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato de estudio de una mujer elegante con cabello largo y liso, vistiendo un blazer negro y un top con detalles de encaje." width="1500" height="2000"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/fotografia-quinceanera-vestido-volantes-rosa-suelo.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/fotografia-quinceanera-vestido-volantes-rosa-suelo.jpg"
+            srcset="./assets/fotografia-quinceanera-vestido-volantes-rosa-suelo-400w.jpg 400w, ./assets/fotografia-quinceanera-vestido-volantes-rosa-suelo-800w.jpg 800w, ./assets/fotografia-quinceanera-vestido-volantes-rosa-suelo.jpg 1333w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Joven quinceañera sentada en el suelo con un enorme y voluminoso vestido de tul rosa de múltiples volantes, con los ojos cerrados." width="1333" height="2000"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/retrato-familiar-blanco-negro-estudio-elegancia.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/retrato-familiar-blanco-negro-estudio-elegancia.jpg"
+            srcset="./assets/retrato-familiar-blanco-negro-estudio-elegancia-400w.jpg 400w, ./assets/retrato-familiar-blanco-negro-estudio-elegancia-800w.jpg 800w, ./assets/retrato-familiar-blanco-negro-estudio-elegancia.jpg 1440w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato de estudio en blanco y negro de un hombre con dos mujeres, todos vestidos de negro, con expresión seria e intensa." width="1440" height="1920"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/retrato-quinceanera-vestido-lila-mirada-hombro.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/retrato-quinceanera-vestido-lila-mirada-hombro.jpg"
+            srcset="./assets/retrato-quinceanera-vestido-lila-mirada-hombro-400w.jpg 400w, ./assets/retrato-quinceanera-vestido-lila-mirada-hombro-800w.jpg 800w, ./assets/retrato-quinceanera-vestido-lila-mirada-hombro.jpg 1333w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato de una quinceañera de perfil, mirando sobre su hombro, con vestido lila, corona y fondo floral." width="1333" height="2000"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/retrato-urbano-chica-chaqueta-cuero-maleta-vintage.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/retrato-urbano-chica-chaqueta-cuero-maleta-vintage.jpg"
+            srcset="./assets/retrato-urbano-chica-chaqueta-cuero-maleta-vintage-400w.jpg 400w, ./assets/retrato-urbano-chica-chaqueta-cuero-maleta-vintage-800w.jpg 800w, ./assets/retrato-urbano-chica-chaqueta-cuero-maleta-vintage.jpg 1333w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Joven con chaqueta de cuero y botas negras sentada sobre una maleta vintage bebiendo un café helado." width="1333" height="2000"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/fotografia-familiar-primer-cumpleanos-bebe-neon-one.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/fotografia-familiar-primer-cumpleanos-bebe-neon-one.jpg"
+            srcset="./assets/fotografia-familiar-primer-cumpleanos-bebe-neon-one-400w.jpg 400w, ./assets/fotografia-familiar-primer-cumpleanos-bebe-neon-one-800w.jpg 800w, ./assets/fotografia-familiar-primer-cumpleanos-bebe-neon-one.jpg 1333w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Sesión familiar en estudio por el primer cumpleaños de un bebé, destacando un letrero de neón que dice &#x27;One&#x27; y un fondo de arco con flores secas." width="1333" height="2000"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/fotografia-ballet-fine-art-bailarina-puente-exterior.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/fotografia-ballet-fine-art-bailarina-puente-exterior.jpg"
+            srcset="./assets/fotografia-ballet-fine-art-bailarina-puente-exterior-400w.jpg 400w, ./assets/fotografia-ballet-fine-art-bailarina-puente-exterior-800w.jpg 800w, ./assets/fotografia-ballet-fine-art-bailarina-puente-exterior.jpg 1333w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Bailarina de puntas realizando una acrobacia con la pierna extendida en el aire sobre un puente, con su vestido negro ondeando." width="1333" height="2000"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/retrato-quinceanera-vestido-rojo-corona-estudio.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/retrato-quinceanera-vestido-rojo-corona-estudio.jpg"
+            srcset="./assets/retrato-quinceanera-vestido-rojo-corona-estudio-400w.jpg 400w, ./assets/retrato-quinceanera-vestido-rojo-corona-estudio-800w.jpg 800w, ./assets/retrato-quinceanera-vestido-rojo-corona-estudio.jpg 1333w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato de estudio de una joven con un elegante vestido rojo y una corona dorada, posando con la mirada baja." width="1333" height="2000"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/sesion-exterior-primavera-chica-sombrero-regadera-flores.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/sesion-exterior-primavera-chica-sombrero-regadera-flores.jpg"
+            srcset="./assets/sesion-exterior-primavera-chica-sombrero-regadera-flores-400w.jpg 400w, ./assets/sesion-exterior-primavera-chica-sombrero-regadera-flores-800w.jpg 800w, ./assets/sesion-exterior-primavera-chica-sombrero-regadera-flores.jpg 1333w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Joven al aire libre con sombrero de paja, pantalón amarillo y un top blanco, sosteniendo una regadera blanca llena de margaritas." width="1333" height="2000"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/retrato-editorial-belleza-tres-mujeres-primer-plano.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/retrato-editorial-belleza-tres-mujeres-primer-plano.jpg"
+            srcset="./assets/retrato-editorial-belleza-tres-mujeres-primer-plano-400w.jpg 400w, ./assets/retrato-editorial-belleza-tres-mujeres-primer-plano-800w.jpg 800w, ./assets/retrato-editorial-belleza-tres-mujeres-primer-plano.jpg 1440w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Fotografía de belleza en primer plano de los rostros de tres mujeres de diferentes tonos de cabello, acostadas una al lado de la otra." width="1440" height="1800"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/fotografia-danza-jazz-blanco-negro-minimalista.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/fotografia-danza-jazz-blanco-negro-minimalista.jpg"
+            srcset="./assets/fotografia-danza-jazz-blanco-negro-minimalista-400w.jpg 400w, ./assets/fotografia-danza-jazz-blanco-negro-minimalista-800w.jpg 800w, ./assets/fotografia-danza-jazz-blanco-negro-minimalista.jpg 1333w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Fotografía en blanco y negro de una bailarina con body negro y sombrero fedora, posando sobre una caja blanca en un entorno minimalista." width="1333" height="2000"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/retrato-infantil-nina-vestido-blanco-flores-estudio.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/retrato-infantil-nina-vestido-blanco-flores-estudio.jpg"
+            srcset="./assets/retrato-infantil-nina-vestido-blanco-flores-estudio-400w.jpg 400w, ./assets/retrato-infantil-nina-vestido-blanco-flores-estudio-800w.jpg 800w, ./assets/retrato-infantil-nina-vestido-blanco-flores-estudio.jpg 1374w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Fotografía de estudio de una niña sentada en una caja blanca, vistiendo un vestido blanco y sosteniendo un ramo de flores." width="1374" height="2000"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/retrato-padre-hijo-estudio-fondo-gris.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/retrato-padre-hijo-estudio-fondo-gris.jpg"
+            srcset="./assets/retrato-padre-hijo-estudio-fondo-gris-400w.jpg 400w, ./assets/retrato-padre-hijo-estudio-fondo-gris-800w.jpg 800w, ./assets/retrato-padre-hijo-estudio-fondo-gris.jpg 1331w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato de estudio de un padre tatuado con cabello plateado abrazando a su hijo, ambos vestidos de negro sobre fondo gris oscuro." width="1331" height="2000"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/sesion-pareja-vintage-sillon-rojo-madera-oscura.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/sesion-pareja-vintage-sillon-rojo-madera-oscura.jpg"
+            srcset="./assets/sesion-pareja-vintage-sillon-rojo-madera-oscura-400w.jpg 400w, ./assets/sesion-pareja-vintage-sillon-rojo-madera-oscura-800w.jpg 800w, ./assets/sesion-pareja-vintage-sillon-rojo-madera-oscura.jpg 1440w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Fotografía de una pareja elegante en un entorno clásico; ella sentada en un sillón rojo con vestido blanco y él de pie con tirantes y pajarita." width="1440" height="1800"
+            loading="lazy" decoding="async"
+            class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
+        </a>
+        <a href="./assets/sesion-fotografica-madre-e-hija-fondo-morado.jpg" data-fancybox="gallery"
+          class="mb-4 block break-inside-avoid overflow-hidden">
+          <img src="./assets/sesion-fotografica-madre-e-hija-fondo-morado.jpg"
+            srcset="./assets/sesion-fotografica-madre-e-hija-fondo-morado-400w.jpg 400w, ./assets/sesion-fotografica-madre-e-hija-fondo-morado-800w.jpg 800w, ./assets/sesion-fotografica-madre-e-hija-fondo-morado.jpg 1406w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Fotografía de estudio de una madre y su hija sentadas en un fondo morado, vistiendo elegantes vestidos y rodeadas de mariposas y flores." width="1406" height="2000"
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
@@ -309,7 +518,7 @@
     <div class="max-w-screen-xl py-16 mx-auto">
       <div class="grid grid-cols-1 gap-8 text-center mx-auto">
         <div>
-          <img src="./assets/Logo.png" alt="Viviana Sosa Jaén — Logotipo" class="h-16 md:h-20 mx-auto mb-6" />
+          <img src="./assets/Logo.png" alt="Viviana Sosa Jaén — Logotipo" class="h-16 w-auto md:h-20 mx-auto mb-6" />
           <p class="mt-4 text-sm text-gray-600 dark:text-gray-300">
             Matanzas, Cuba<br />+53 5243 3818
           </p>

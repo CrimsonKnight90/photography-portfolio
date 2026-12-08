@@ -1,29 +1,200 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://vivianasosajaen.pages.dev/about_me.html</loc>
+    <loc>https://vivianasosajaen.pages.dev/about_me</loc>
     <image:image>
       <image:loc>https://vivianasosajaen.pages.dev/assets/Avatar.jpg</image:loc>
-      <image:title>Retrato de Viviana Sosa Jaén</image:title>
+      <image:title>Retrato de Viviana Sosa Jaén, fotógrafa</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://vivianasosajaen.pages.dev/</loc>
     <image:image>
-      <image:loc>https://vivianasosajaen.pages.dev/assets/foto-1.jpg</image:loc>
-      <image:title>Retrato de una mujer con corona floral sosteniendo una flor naranja</image:title>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/boda-playa-abrazo-romantico-novios-cielo-azul.jpg</image:loc>
+      <image:title>Fotografía de una pareja de novios abrazados en la playa, con la novia apoyando su cabeza en el pecho del novio bajo un cielo azul.</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://vivianasosajaen.pages.dev/assets/foto-2.jpg</image:loc>
-      <image:title>Retrato de maternidad de una mujer embarazada con vestido blanco de encaje</image:title>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-quinceanera-vestido-rosa-corona-fondo-floral.jpg</image:loc>
+      <image:title>Retrato de una quinceañera con un vestido de pedrería color durazno y una corona, posando con las manos en su cabeza frente a un fondo de pétalos gigantes.</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://vivianasosajaen.pages.dev/assets/foto-9.jpg</image:loc>
-      <image:title>Retrato de boda de una pareja elegante en un salón oscuro</image:title>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/detalle-manos-sosteniendo-camara-fotografica-nikon.jpg</image:loc>
+      <image:title>Detalle de dos manos de diferentes tonos de piel sosteniendo juntas una cámara fotográfica Nikon negra sobre fondo blanco.</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://vivianasosajaen.pages.dev/assets/foto-23.webp</image:loc>
-      <image:title>Retrato de maternidad de una mujer embarazada con vestido rojo y corona de flores sobre fondo verde oscuro</image:title>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-belleza-mujer-pelo-rojo-ojos-verdes-flores.jpg</image:loc>
+      <image:title>Primer plano de una mujer de cabello rojizo y ojos verdes intensos, sosteniendo unas pequeñas flores blancas cerca de su rostro.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/fotografia-quinceanera-vestido-azul-tela-al-viento.jpg</image:loc>
+      <image:title>Joven quinceañera con vestido azul cielo y corona de flores, con una larga tela de su vestido ondeando en el aire.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-familiar-estudio-vestimenta-blanca-unida.jpg</image:loc>
+      <image:title>Retrato de estudio de una familia de cuatro miembros, todos vistiendo de blanco, sentados juntos sobre un fondo texturizado.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/fotografia-ballet-fine-art-bailarina-columnas-piedra.jpg</image:loc>
+      <image:title>Bailarina sentada en las escaleras de piedra de un edificio clásico, vistiendo un vestido negro y zapatillas de punta.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-elegante-mujer-vestido-blanco-piano.jpg</image:loc>
+      <image:title>Retrato elegante de una joven con vestido blanco de satén y joyas, apoyada en un piano de madera con iluminación cálida.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/fotografia-quinceanera-tematica-alicia-pais-maravillas.jpg</image:loc>
+      <image:title>Quinceañera con vestido azul celeste brillante posando en un set fotográfico inspirado en Alicia en el País de las Maravillas, con relojes y letreros.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-editorial-mujer-estilo-urbano-corbata.jpg</image:loc>
+      <image:title>Retrato de una joven con estilo urbano, camisa blanca de hombros caídos, tirantes negros, corbata a rayas y maquillaje dramático, sentada en unas escaleras.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/sesion-infantil-bebe-limones-corona-flores-jardin.jpg</image:loc>
+      <image:title>Fotografía de una bebé al aire libre con corona de flores, vestido rosa y sosteniendo limones amarillos junto a una cesta de mimbre.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-maternidad-mujer-vestido-verde-menta-estudio.jpg</image:loc>
+      <image:title>Retrato individual de una mujer embarazada con un elegante vestido verde menta, mirando hacia abajo con una mano en su vientre.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/fotografia-blanco-negro-danza-mujer-flexibilidad.jpg</image:loc>
+      <image:title>Fotografía en blanco y negro de una mujer en malla negra realizando un arco hacia atrás en el suelo blanco.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-quinceanera-vestido-lila-corona-estudio.jpg</image:loc>
+      <image:title>Retrato de una joven con vestido lila brillante y corona de diamantes, posando con las manos cerca del rostro en un estudio con fondo floral.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-novia-vestido-encaje-luz-natural-columna.jpg</image:loc>
+      <image:title>Retrato de una novia sonriente con vestido de encaje y velo, apoyada en una columna de piedra con luz solar cálida.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-editorial-mujer-boina-roja-estilo-parisino.jpg</image:loc>
+      <image:title>Retrato de una joven con boina roja, chaleco blanco y chaqueta marrón, con una larga coleta lateral bajo una luz cálida de atardecer.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-infantil-primavera-sombrero-flores.jpg</image:loc>
+      <image:title>Retrato de una niña con vestido blanco, sombrero de paja con flores y cabello largo ondulado, sosteniendo un jarrón con rosas.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/fotografia-boda-playa-novios-velo-viento.jpg</image:loc>
+      <image:title>Fotografía de boda de una pareja abrazada en la playa, con un largo velo blanco ondeando al viento bajo un cielo azul despejado.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-quinceanera-traje-negro-sosteniendo-corona.jpg</image:loc>
+      <image:title>Retrato de estudio de una joven con un elegante traje sastre negro sosteniendo una gran corona de brillantes.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-creativo-mujer-corona-flores-fondo-turquesa.jpg</image:loc>
+      <image:title>Retrato de una joven con corona de flores de colores, vestido de encaje blanco y sosteniendo una flor naranja frente a un fondo turquesa.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-madre-hijo-sueteres-blancos-estudio.jpg</image:loc>
+      <image:title>Fotografía de estudio de una madre y su hijo abrazados, vistiendo ambos suéteres blancos de cuello alto sobre un fondo gris oscuro.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/fotografia-quinceanera-vestido-rosa-volantes-sentada.jpg</image:loc>
+      <image:title>Joven quinceañera sentada en el suelo luciendo un vestido de tul rosa con volantes, con expresión sonriente y mirada hacia arriba.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-editorial-chica-camara-vintage-gafas.jpg</image:loc>
+      <image:title>Joven con estilo urbano (camisa blanca, tirantes, corbata) y gafas, sosteniendo una cámara analógica frente a su rostro.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-infantil-violin-rojo-partituras-estudio.jpg</image:loc>
+      <image:title>Niña con vestido negro abrazando un violín rojo con los ojos cerrados, con páginas de partituras flotando en el fondo.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/sesion-maternidad-pareja-vestido-verde-menta-estudio.jpg</image:loc>
+      <image:title>Fotografía de estudio de una pareja en su sesión de maternidad; la mujer lleva un vestido verde menta y el hombre una camisa blanca, ambos tocando el vientre.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-quinceanera-vestido-melocoton-pedreria-corona.jpg</image:loc>
+      <image:title>Retrato de quinceañera con un vestido color durazno lleno de pedrería y una corona, con los ojos cerrados y tocando su cabello.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-mujer-ejecutiva-traje-negro-estudio.jpg</image:loc>
+      <image:title>Retrato de estudio de una mujer elegante con cabello largo y liso, vistiendo un blazer negro y un top con detalles de encaje.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/fotografia-quinceanera-vestido-volantes-rosa-suelo.jpg</image:loc>
+      <image:title>Joven quinceañera sentada en el suelo con un enorme y voluminoso vestido de tul rosa de múltiples volantes, con los ojos cerrados.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-familiar-blanco-negro-estudio-elegancia.jpg</image:loc>
+      <image:title>Retrato de estudio en blanco y negro de un hombre con dos mujeres, todos vestidos de negro, con expresión seria e intensa.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-quinceanera-vestido-lila-mirada-hombro.jpg</image:loc>
+      <image:title>Retrato de una quinceañera de perfil, mirando sobre su hombro, con vestido lila, corona y fondo floral.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-urbano-chica-chaqueta-cuero-maleta-vintage.jpg</image:loc>
+      <image:title>Joven con chaqueta de cuero y botas negras sentada sobre una maleta vintage bebiendo un café helado.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/fotografia-familiar-primer-cumpleanos-bebe-neon-one.jpg</image:loc>
+      <image:title>Sesión familiar en estudio por el primer cumpleaños de un bebé, destacando un letrero de neón que dice 'One' y un fondo de arco con flores secas.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/fotografia-ballet-fine-art-bailarina-puente-exterior.jpg</image:loc>
+      <image:title>Bailarina de puntas realizando una acrobacia con la pierna extendida en el aire sobre un puente, con su vestido negro ondeando.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-quinceanera-vestido-rojo-corona-estudio.jpg</image:loc>
+      <image:title>Retrato de estudio de una joven con un elegante vestido rojo y una corona dorada, posando con la mirada baja.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/sesion-exterior-primavera-chica-sombrero-regadera-flores.jpg</image:loc>
+      <image:title>Joven al aire libre con sombrero de paja, pantalón amarillo y un top blanco, sosteniendo una regadera blanca llena de margaritas.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-editorial-belleza-tres-mujeres-primer-plano.jpg</image:loc>
+      <image:title>Fotografía de belleza en primer plano de los rostros de tres mujeres de diferentes tonos de cabello, acostadas una al lado de la otra.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/fotografia-danza-jazz-blanco-negro-minimalista.jpg</image:loc>
+      <image:title>Fotografía en blanco y negro de una bailarina con body negro y sombrero fedora, posando sobre una caja blanca en un entorno minimalista.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-infantil-nina-vestido-blanco-flores-estudio.jpg</image:loc>
+      <image:title>Fotografía de estudio de una niña sentada en una caja blanca, vistiendo un vestido blanco y sosteniendo un ramo de flores.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-padre-hijo-estudio-fondo-gris.jpg</image:loc>
+      <image:title>Retrato de estudio de un padre tatuado con cabello plateado abrazando a su hijo, ambos vestidos de negro sobre fondo gris oscuro.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/sesion-pareja-vintage-sillon-rojo-madera-oscura.jpg</image:loc>
+      <image:title>Fotografía de una pareja elegante en un entorno clásico; ella sentada en un sillón rojo con vestido blanco y él de pie con tirantes y pajarita.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/sesion-fotografica-madre-e-hija-fondo-morado.jpg</image:loc>
+      <image:title>Fotografía de estudio de una madre y su hija sentadas en un fondo morado, vistiendo elegantes vestidos y rodeadas de mariposas y flores.</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vivianasosajaen.pages.dev/fotografia-quinceaneras-matanzas</loc>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-quinceanera-vestido-lila-corona-estudio.jpg</image:loc>
+      <image:title>Retrato de una joven con vestido lila brillante y corona de diamantes, posando con las manos cerca del rostro en un estudio con fondo floral.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/fotografia-quinceanera-tematica-alicia-pais-maravillas.jpg</image:loc>
+      <image:title>Quinceañera con vestido azul celeste brillante posando en un set fotográfico inspirado en Alicia en el País de las Maravillas, con relojes y letreros.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-quinceanera-vestido-rojo-corona-estudio.jpg</image:loc>
+      <image:title>Retrato de estudio de una joven con un elegante vestido rojo y una corona dorada, posando con la mirada baja.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/retrato-quinceanera-vestido-melocoton-pedreria-corona.jpg</image:loc>
+      <image:title>Retrato de quinceañera con un vestido color durazno lleno de pedrería y una corona, con los ojos cerrados y tocando su cabello.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivianasosajaen.pages.dev/assets/fotografia-quinceanera-vestido-azul-tela-al-viento.jpg</image:loc>
+      <image:title>Joven quinceañera con vestido azul cielo y corona de flores, con una larga tela de su vestido ondeando en el aire.</image:title>
     </image:image>
   </url>
 </urlset>
