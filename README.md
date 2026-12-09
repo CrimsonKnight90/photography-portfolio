@@ -227,6 +227,24 @@ Reglas que no se negocian:
 - `data-fancybox="gallery"` en el `<a>`: así entra al lightbox y a la precarga.
 - La clase de zoom ya incluye `motion-reduce:transform-none`.
 
+### Marca de agua y protección de galerías
+
+Las fotos de las galerías llevan una marca discreta **«© Viviana Sosa Jaén»** en la esquina inferior derecha, al **30 % de opacidad**. El color se adapta a la luminancia de la zona (texto claro sobre fondos oscuros y oscuro sobre fondos claros) para no perder legibilidad.
+
+```bash
+python tools/watermark.py --backup                              # 49 fotos únicas / 147 archivos
+python tools/watermark.py --force                               # vuelve a marcar aunque ya lo esté
+python tools/watermark.py --out-dir C:\temp\preview --limit 1   # prueba sin sobrescribir
+npm run build:css
+```
+
+- Detecta automáticamente las fotos de las seis páginas con `data-fancybox="gallery"`.
+- No toca logotipos, avatar, Open Graph ni favicons.
+- Guarda JPEG calidad 85, progresivo y optimizado; `--backup` copia los originales a una carpeta temporal.
+- Evita remarcar dos veces: guarda un comentario JPEG `watermark-v1`. Usa `--force` para repetir.
+
+El bloqueo de clic derecho y arrastre (`contextmenu` / `dragstart`) es solo una **disuasión**: no impide capturas de pantalla ni el acceso directo al archivo. La protección real es la marca de agua. El script no intercepta eventos de teclado y los `alt` permanecen intactos para SEO e indexación en Google Imágenes. La regla `a[data-fancybox="gallery"] img { -webkit-user-drag: none; user-select: none; }` vive en `src/input.css` y se compila en `dist/output.css`.
+
 ---
 
 ## Cómo agregar una foto nueva
@@ -464,6 +482,7 @@ Requieren Python 3 con Pillow (`python -m pip install Pillow`).
 | --- | --- |
 | `tools/add-photo.py` | Optimiza una foto, crea `-400w`/`-800w` e imprime los snippets HTML y XML. |
 | `tools/make-og-image.py` | Genera la imagen Open Graph 1200×630 (tríptico). |
+| `tools/watermark.py` | Añade la marca de agua al 30 % a las fotos de galería y sus variantes; detecta las páginas y permite copia de seguridad. |
 | `tools/check-site.py` | Revisa assets, ids duplicados, `alt`, `width/height`, JSON-LD, `h1`, title/description, canonical, contador de la galería, variantes y sitemaps. |
 
 ```bash

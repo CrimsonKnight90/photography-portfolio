@@ -574,6 +574,18 @@
       link.addEventListener("focus", prefetch, { once: true });
     });
   </script>
+
+  <script>
+    // Disuasión básica: sin menú contextual ni arrastre en las miniaturas de galería.
+    // No se interceptan eventos de teclado ni se altera el HTML semántico.
+    (() => {
+      const images = document.querySelectorAll('a[data-fancybox="gallery"] img');
+      images.forEach((img) => {
+        img.addEventListener('contextmenu', (event) => event.preventDefault());
+        img.addEventListener('dragstart', (event) => event.preventDefault());
+      });
+    })();
+  </script>
 </body>
 
 </html>
