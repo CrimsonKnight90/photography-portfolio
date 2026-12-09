@@ -245,6 +245,8 @@ npm run build:css
 
 El bloqueo de clic derecho y arrastre (`contextmenu` / `dragstart`) es solo una **disuasión**: no impide capturas de pantalla ni el acceso directo al archivo. La protección real es la marca de agua. El script no intercepta eventos de teclado y los `alt` permanecen intactos para SEO e indexación en Google Imágenes. La regla `a[data-fancybox="gallery"] img { -webkit-user-drag: none; user-select: none; }` vive en `src/input.css` y se compila en `dist/output.css`.
 
+Dentro del visor, Fancybox 5 añade su propia capa `.fancybox-protected` con `Images.protected: true`, que bloquea el clic derecho sobre la foto ampliada. El botón de descarga se oculta con CSS (`.fancybox__toolbar__button--download, [data-fancybox-download]`) y no se muestra por defecto en la barra de herramientas. La navegación por teclado (flechas, Escape y retorno del foco a la miniatura) sigue funcionando con normalidad.
+
 ---
 
 ## Cómo agregar una foto nueva
@@ -426,7 +428,7 @@ El sitio usa una arquitectura de silo: **portada → servicios → landing temá
 5. Añade JSON-LD: `Service` (con `areaServed`), `BreadcrumbList` y, si hay preguntas frecuentes visibles, `FAQPage` con las respuestas idénticas.
 6. Migas de pan visibles (`Inicio / Servicios / …`) y enlaces de vuelta a `/servicios` y `/contact`.
 7. Galería: idealmente 5 fotos con variantes `-400w` / `-800w`, `srcset`, `sizes`, `alt` y `data-fancybox="gallery"` (requiere Fancybox en el `<head>` y el script de `Fancybox.bind` antes de `</body>`).
-8. CTA final a WhatsApp (`wa.me/5352433818`) con `target="_blank"`, `rel="noopener noreferrer"` y la nota `sr-only` de pestaña nueva.
+8. CTA final a WhatsApp (`wa.me/5352433818?text=…`) con mensaje precargado y urlencoded, `target="_blank"`, `rel="noopener noreferrer"` y la nota `sr-only` de pestaña nueva.
 9. Añade la URL a `dist/sitemap.xml` (con `<lastmod>`, `changefreq` y `priority` 0.9) y las imágenes a `dist/sitemap-images.xml`.
 10. Enlázala desde `/servicios` con el enlace inline «Ver galería completa →» bajo el botón de WhatsApp de su sección (patrón ya usado para quinceañeras, bodas, maternidad y retratos editoriales).
 11. Ejecuta `npm run build:css`, `python tools/check-site.py` y una revisión de accesibilidad con axe (0 violaciones en claro y oscuro).

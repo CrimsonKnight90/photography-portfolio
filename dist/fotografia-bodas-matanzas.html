@@ -126,6 +126,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
   <!-- End - Fonts -->
+  <style>
+    /* Oculta el botón de descarga del visor (Fancybox 5 y v6) */
+    .fancybox__toolbar__button--download,
+    [data-fancybox-download] {
+      display: none !important;
+    }
+  </style>
 </head>
 
 <body
@@ -559,6 +566,9 @@
     Fancybox.bind("[data-fancybox]", {
       Carousel: {
         preload: 3,
+      },
+      Images: {
+        protected: true,
       },
     });
 
