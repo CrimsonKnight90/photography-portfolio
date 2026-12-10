@@ -182,7 +182,7 @@ Todo vive en `dist/assets/`. No hay CDN de imágenes.
 | `nombre-400w.jpg` | 400 px | ~20–40 KB | móviles (`srcset` 400w) |
 | `nombre-800w.jpg` | 800 px | ~80–130 KB | tablets / columnas (`srcset` 800w) |
 
-Además hay archivos especiales: `Avatar.jpg` (retrato de Viviana), `Logo.png` (logotipo, 128×121 natural), `og-image.jpg`, `og-quinceaneras.jpg`, `og-bodas.jpg`, `og-maternidad.jpg`, `og-familiar.jpg` y `og-profesionales.jpg` (Open Graph 1200×630), `favicon.ico` y los dos `aurea-logo-*.png`.
+Además hay archivos especiales: `Avatar.jpg` (retrato de Viviana), `Logo.svg` (logotipo vectorial, escalado por CSS con `h-10`/`h-16` y `w-auto`), `og-image.jpg`, `og-quinceaneras.jpg`, `og-bodas.jpg`, `og-maternidad.jpg`, `og-familiar.jpg` y `og-profesionales.jpg` (Open Graph 1200×630), `favicon.ico` y los dos `aurea-logo-*.png`.
 
 Los retratos de página (`Avatar.jpg` en *Sobre mí* y `retrato-profesional-viviana-sosa-jaen-fotografa.jpg` en *Contacto*) siguen la misma regla y usan `sizes` ajustado a su columna real, no al de la galería.
 
