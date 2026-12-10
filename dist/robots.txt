@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://vivianasosajaen.pages.dev/sitemap.xml
 Sitemap: https://vivianasosajaen.pages.dev/sitemap-images.xml
+Agentmap: https://vivianasosajaen.pages.dev/.well-known/ard.json

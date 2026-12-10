@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:vivianasosajaen.pages.dev:resources:llms-txt",
+      "displayName": "Viviana Sosa Jaén — llms.txt",
+      "type": "text/markdown",
+      "url": "https://vivianasosajaen.pages.dev/llms.txt",
+      "representativeQueries": [
+        "¿Qué servicios de fotografía ofrece Viviana Sosa Jaén en Matanzas?",
+        "¿Cómo contacto a la fotógrafa Viviana Sosa Jaén por WhatsApp?"
+      ],
+      "capabilities": [
+        "PhotographyPortfolio",
+        "BookingInformation"
+      ]
+    }
+  ]
+}
