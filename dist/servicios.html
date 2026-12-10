@@ -2,6 +2,7 @@
 <html lang="es" class="scroll-smooth">
 
 <head>
+  <script>document.documentElement.classList.add('js');</script>
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -139,9 +140,9 @@
 
 <body
   class="bg-brand-white text-brand-black dark:bg-brand-black dark:text-brand-white min-h-dvh px-5 md:px-20 transition duration-500">
-  <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-brand-black focus:px-4 focus:py-3 focus:font-body focus:text-xs focus:uppercase focus:tracking-[0.2em] focus:text-brand-white focus:ring-2 focus:ring-brand-gold focus:ring-offset-2 focus:ring-offset-brand-white dark:focus:ring-offset-brand-black">Saltar al contenido</a>
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-sm focus:bg-brand-black focus:px-4 focus:py-3 focus:font-body focus:text-xs focus:uppercase focus:tracking-[0.2em] focus:text-brand-white focus:ring-2 focus:ring-brand-gold focus:ring-offset-2 focus:ring-offset-brand-white dark:focus:ring-offset-brand-black">Saltar al contenido</a>
   <!-- Navbar -->
-  <header class="flex w-full overflow-hidden pt-10 pb-1">
+  <header class="flex w-full overflow-hidden pt-10 pb-1 md:sticky md:top-0 md:z-50 md:bg-brand-white/95 md:backdrop-blur dark:md:bg-brand-black/95">
     <nav id="nav" x-data="{ open: false }" @keydown.escape.window="if (open && window.innerWidth < 768) { open = false; $refs.menuButton.focus() }" role="navigation" aria-label="Navegación principal" class="w-full">
       <div class="container mx-auto flex flex-wrap items-center md:flex-no-wrap">
         <div class="mr-4 md:mr-8">
@@ -211,7 +212,7 @@
       <h1 class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-6xl">
         Servicios de Fotografía
       </h1>
-      <p class="mt-6 max-w-[52ch] font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
+      <p data-reveal class="mt-6 max-w-[52ch] font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
         Sesiones pensadas para contar tu historia con luz natural, calma y atención a los detalles. Bodas, quinceañeras, maternidad, familia y retratos editoriales y profesionales en Matanzas, Varadero y La Habana.
       </p>
     </div>
@@ -225,13 +226,13 @@
           <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
             01 — Quinceañeras
           </p>
-          <h2 id="servicio-quinceaneras" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
+          <h2 data-reveal id="servicio-quinceaneras" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
             Fotografía de Quinceañeras
           </h2>
         </div>
 
         <div class="md:col-span-8">
-          <div class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
+          <div data-reveal class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
             <p>
               Los quince años se viven una sola vez. Diseño sesiones que combinan
               elegancia, luz natural y un ritmo relajado, con la posibilidad de
@@ -246,7 +247,7 @@
           </div>
 
           <a href="https://wa.me/5352433818?text=Hola%20Viviana%2C%20quiero%20informaci%C3%B3n%20para%20una%20sesi%C3%B3n%20de%20quincea%C3%B1era." target="_blank" rel="noopener noreferrer"
-            class="mt-8 inline-flex min-h-[52px] items-center justify-center gap-3 bg-brand-gold px-8 py-4 font-body text-[11px] uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:bg-brand-gold-dark hover:text-brand-white focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
+            class="mt-8 inline-flex min-h-[52px] items-center justify-center gap-3 bg-brand-gold shadow-sm px-8 py-4 font-body text-[11px] uppercase tracking-[0.28em] text-brand-black transition duration-200 hover:shadow-md hover:bg-brand-gold-dark hover:text-brand-white focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
             Reservar por WhatsApp
             <span class="sr-only"> para tu sesión de quinceañera (se abre en una nueva pestaña)</span>
             <span aria-hidden="true">→</span>
@@ -268,13 +269,13 @@
           <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
             02 — Bodas
           </p>
-          <h2 id="servicio-bodas" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
+          <h2 data-reveal id="servicio-bodas" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
             Fotografía de Bodas
           </h2>
         </div>
 
         <div class="md:col-span-8">
-          <div class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
+          <div data-reveal class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
             <p>
               Tu boda es un día que merece recordarse tal como se sintió. Trabajo
               con un enfoque natural y documental: acompaño los momentos reales,
@@ -289,7 +290,7 @@
           </div>
 
           <a href="https://wa.me/5352433818?text=Hola%20Viviana%2C%20quiero%20informaci%C3%B3n%20para%20la%20fotograf%C3%ADa%20de%20mi%20boda." target="_blank" rel="noopener noreferrer"
-            class="mt-8 inline-flex min-h-[52px] items-center justify-center gap-3 bg-brand-gold px-8 py-4 font-body text-[11px] uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:bg-brand-gold-dark hover:text-brand-white focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
+            class="mt-8 inline-flex min-h-[52px] items-center justify-center gap-3 bg-brand-gold shadow-sm px-8 py-4 font-body text-[11px] uppercase tracking-[0.28em] text-brand-black transition duration-200 hover:shadow-md hover:bg-brand-gold-dark hover:text-brand-white focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
             Reservar por WhatsApp
             <span class="sr-only"> para fotografía de bodas (se abre en una nueva pestaña)</span>
             <span aria-hidden="true">→</span>
@@ -311,13 +312,13 @@
           <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
             03 — Maternidad y familia
           </p>
-          <h2 id="servicio-maternidad" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
+          <h2 data-reveal id="servicio-maternidad" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
             Maternidad y Familia
           </h2>
         </div>
 
         <div class="md:col-span-8">
-          <div class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
+          <div data-reveal class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
             <p>
               La maternidad y la vida en familia están hechas de instantes
               pequeños: una mano que sostiene, una risa espontánea, el silencio
@@ -332,7 +333,7 @@
           </div>
 
           <a href="https://wa.me/5352433818?text=Hola%20Viviana%2C%20quiero%20informaci%C3%B3n%20para%20una%20sesi%C3%B3n%20de%20maternidad." target="_blank" rel="noopener noreferrer"
-            class="mt-8 inline-flex min-h-[52px] items-center justify-center gap-3 bg-brand-gold px-8 py-4 font-body text-[11px] uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:bg-brand-gold-dark hover:text-brand-white focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
+            class="mt-8 inline-flex min-h-[52px] items-center justify-center gap-3 bg-brand-gold shadow-sm px-8 py-4 font-body text-[11px] uppercase tracking-[0.28em] text-brand-black transition duration-200 hover:shadow-md hover:bg-brand-gold-dark hover:text-brand-white focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
             Reservar por WhatsApp
             <span class="sr-only"> para maternidad y familia (se abre en una nueva pestaña)</span>
             <span aria-hidden="true">→</span>
@@ -354,13 +355,13 @@
           <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
             04 — Familiar
           </p>
-          <h2 id="servicio-familiar" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
+          <h2 data-reveal id="servicio-familiar" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
             Fotografía Familiar
           </h2>
         </div>
 
         <div class="md:col-span-8">
-          <div class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
+          <div data-reveal class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
             <p>
               La vida en familia está hecha de instantes que no se repiten: los
               abuelos en el patio, los primos que solo se ven en verano, la risa
@@ -377,7 +378,7 @@
           </div>
 
           <a href="https://wa.me/5352433818?text=Hola%20Viviana%2C%20quiero%20informaci%C3%B3n%20para%20una%20sesi%C3%B3n%20familiar." target="_blank" rel="noopener noreferrer"
-            class="mt-8 inline-flex min-h-[52px] items-center justify-center gap-3 bg-brand-gold px-8 py-4 font-body text-[11px] uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:bg-brand-gold-dark hover:text-brand-white focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
+            class="mt-8 inline-flex min-h-[52px] items-center justify-center gap-3 bg-brand-gold shadow-sm px-8 py-4 font-body text-[11px] uppercase tracking-[0.28em] text-brand-black transition duration-200 hover:shadow-md hover:bg-brand-gold-dark hover:text-brand-white focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
             Reservar por WhatsApp
             <span class="sr-only"> para fotografía familiar (se abre en una nueva pestaña)</span>
             <span aria-hidden="true">→</span>
@@ -399,13 +400,13 @@
           <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
             05 — Retratos
           </p>
-          <h2 id="servicio-retratos" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
+          <h2 data-reveal id="servicio-retratos" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
             Retratos Editoriales
           </h2>
         </div>
 
         <div class="md:col-span-8">
-          <div class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
+          <div data-reveal class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
             <p>
               Un retrato no solo muestra cómo te ves: cuenta quién eres. Diseño
               sesiones de marca personal, retratos individuales y editoriales con
@@ -420,7 +421,7 @@
           </div>
 
           <a href="https://wa.me/5352433818?text=Hola%20Viviana%2C%20quiero%20informaci%C3%B3n%20para%20una%20sesi%C3%B3n%20de%20retratos%20editoriales." target="_blank" rel="noopener noreferrer"
-            class="mt-8 inline-flex min-h-[52px] items-center justify-center gap-3 bg-brand-gold px-8 py-4 font-body text-[11px] uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:bg-brand-gold-dark hover:text-brand-white focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
+            class="mt-8 inline-flex min-h-[52px] items-center justify-center gap-3 bg-brand-gold shadow-sm px-8 py-4 font-body text-[11px] uppercase tracking-[0.28em] text-brand-black transition duration-200 hover:shadow-md hover:bg-brand-gold-dark hover:text-brand-white focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
             Reservar por WhatsApp
             <span class="sr-only"> para retratos editoriales (se abre en una nueva pestaña)</span>
             <span aria-hidden="true">→</span>
@@ -442,13 +443,13 @@
           <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
             06 — Profesionales
           </p>
-          <h2 id="servicio-profesionales" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
+          <h2 data-reveal id="servicio-profesionales" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
             Retratos Profesionales
           </h2>
         </div>
 
         <div class="md:col-span-8">
-          <div class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
+          <div data-reveal class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
             <p>
               Tu imagen profesional habla antes que tú. Un retrato cuidado para tu
               perfil, tu currículum o la web de tu negocio transmite confianza,
@@ -465,7 +466,7 @@
           </div>
 
           <a href="https://wa.me/5352433818?text=Hola%20Viviana%2C%20quiero%20informaci%C3%B3n%20para%20retratos%20profesionales." target="_blank" rel="noopener noreferrer"
-            class="mt-8 inline-flex min-h-[52px] items-center justify-center gap-3 bg-brand-gold px-8 py-4 font-body text-[11px] uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:bg-brand-gold-dark hover:text-brand-white focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
+            class="mt-8 inline-flex min-h-[52px] items-center justify-center gap-3 bg-brand-gold shadow-sm px-8 py-4 font-body text-[11px] uppercase tracking-[0.28em] text-brand-black transition duration-200 hover:shadow-md hover:bg-brand-gold-dark hover:text-brand-white focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
             Reservar por WhatsApp
             <span class="sr-only"> para retratos profesionales (se abre en una nueva pestaña)</span>
             <span aria-hidden="true">→</span>
@@ -528,6 +529,16 @@
       </p>
     </div>
   </footer>
+  <!-- Volver arriba -->
+  <button type="button" id="back-to-top" aria-label="Volver arriba"
+    class="invisible fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 bg-brand-white text-brand-gold-dark opacity-0 shadow-sm transition-all duration-300 hover:bg-brand-gold hover:text-brand-black hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:border-neutral-700 dark:bg-neutral-900 dark:text-brand-gold dark:hover:bg-brand-gold dark:hover:text-brand-black dark:focus-visible:ring-offset-brand-black">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.7" class="h-5 w-5" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0-6 6m6-6 6 6" />
+    </svg>
+  </button>
+
+  <script src="./assets/site.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 
 </html>

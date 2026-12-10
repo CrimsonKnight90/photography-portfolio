@@ -2,6 +2,7 @@
 <html lang="es" class="scroll-smooth">
 
 <head>
+  <script>document.documentElement.classList.add('js');</script>
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -116,9 +117,10 @@
   <link rel="icon" type="image/x-icon" href="./assets/favicon.ico" />
   <link rel="stylesheet" href="output.css" />
   <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
   <!-- Start - Fancybox Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" onerror="window.__fancyboxFailed=true"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
   <!-- End - Fancybox Scripts -->
   <!-- Start - Fonts -->
@@ -137,9 +139,9 @@
 
 <body
   class="bg-brand-white text-brand-black dark:bg-brand-black dark:text-brand-white min-h-dvh px-5 md:px-20 transition duration-500">
-  <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-brand-black focus:px-4 focus:py-3 focus:font-body focus:text-xs focus:uppercase focus:tracking-[0.2em] focus:text-brand-white focus:ring-2 focus:ring-brand-gold focus:ring-offset-2 focus:ring-offset-brand-white dark:focus:ring-offset-brand-black">Saltar al contenido</a>
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-sm focus:bg-brand-black focus:px-4 focus:py-3 focus:font-body focus:text-xs focus:uppercase focus:tracking-[0.2em] focus:text-brand-white focus:ring-2 focus:ring-brand-gold focus:ring-offset-2 focus:ring-offset-brand-white dark:focus:ring-offset-brand-black">Saltar al contenido</a>
   <!-- Navbar -->
-  <header class="flex w-full overflow-hidden pt-10 pb-1">
+  <header class="flex w-full overflow-hidden pt-10 pb-1 md:sticky md:top-0 md:z-50 md:bg-brand-white/95 md:backdrop-blur dark:md:bg-brand-black/95">
     <nav id="nav" x-data="{ open: false }" @keydown.escape.window="if (open && window.innerWidth < 768) { open = false; $refs.menuButton.focus() }" role="navigation" aria-label="Navegación principal" class="w-full">
       <div class="container mx-auto flex flex-wrap items-center md:flex-no-wrap">
         <div class="mr-4 md:mr-8">
@@ -219,7 +221,7 @@
       <h1 class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-6xl">
         Fotografía de Quinceañeras en Matanzas
       </h1>
-      <p class="mt-6 max-w-[58ch] font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
+      <p data-reveal class="mt-6 max-w-[58ch] font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
         Cumplir quince años marca un antes y un después. Es el momento en que una niña se despide de su infancia y empieza a descubrir a la mujer que será. Mi trabajo es acompañarte en ese umbral con imágenes que conserven la emoción, la luz y la promesa de todo lo que viene.
       </p>
     </div>
@@ -233,13 +235,13 @@
           <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
             01 — La magia de los quince
           </p>
-          <h2 id="quince-magia" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
+          <h2 data-reveal id="quince-magia" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
             Una edad que merece detenerse
           </h2>
         </div>
 
         <div class="md:col-span-8">
-          <div class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
+          <div data-reveal class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
             <p>Hay una edad en la que todo se vuelve más intenso: las amistades, los sueños, la manera de mirar el mundo. Los quince años concentran esa energía en un solo día, y la sesión de fotos es la oportunidad de detenerla. No se trata solo de un vestido ni de una corona; se trata de la complicidad con mamá, de la risa nerviosa frente al espejo, del silencio antes de salir y de esa mirada que ya no es la misma que hace un año.</p>
             <p>Por eso trabajo con un ritmo tranquilo, sin prisa y sin poses que no te pertenecen. Prefiero observar, conversar y dejar que la sesión respire. Cuando bajas la guardia aparecen las imágenes que de verdad importan: las que reconoces al verlas y las que tu familia va a guardar durante décadas.</p>
           </div>
@@ -252,13 +254,13 @@
           <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
             02 — Sets temáticos
           </p>
-          <h2 id="quince-sets" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
+          <h2 data-reveal id="quince-sets" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
             Una historia solo tuya
           </h2>
         </div>
 
         <div class="md:col-span-8">
-          <div class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
+          <div data-reveal class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
             <p>Una sesión de quinceañera no tiene por qué parecerse a ninguna otra. Me gusta escuchar qué te emociona, qué película te marcó, qué época te fascina, y construir el escenario desde ahí. Hemos creado sets inspirados en Alicia en el País de las Maravillas, con relojes gigantes, letreros pintados a mano y una atmósfera de cuento que transforma por completo la sesión.</p>
             <p>También he montado fondos florales, escenarios de estudio con luz controlada y exteriores donde el mar y la vegetación hacen el trabajo. La idea es que cada imagen cuente algo de ti: tu manera de reír, tu estilo, el personaje que siempre quisiste interpretar. Tú eliges el concepto y el vestuario; yo me encargo de la luz, la dirección y los detalles para que todo se sienta coherente y elegante.</p>
           </div>
@@ -275,13 +277,13 @@
           <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
             03 — El cambio
           </p>
-          <h2 id="quince-cambio" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
+          <h2 data-reveal id="quince-cambio" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
             De niña a mujer
           </h2>
         </div>
 
         <div class="md:col-span-8">
-          <div class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
+          <div data-reveal class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
             <p>Las fotos de quince no son solo el recuerdo de un vestido. Son la prueba visual de un cambio que ocurre una sola vez. En pocos meses, la niña que jugaba en el patio se convierte en una joven con opiniones, proyectos y una forma propia de estar en el mundo. Documentar ese tránsito con respeto y sensibilidad es un privilegio.</p>
             <p>Por eso cuido cada detalle: la luz que suaviza, el encuadre que protege, el gesto que revela. Quiero que dentro de veinte años mires estas fotos y no solo veas una celebración, sino la valentía de una etapa que estabas empezando a habitar.</p>
           </div>
@@ -294,13 +296,13 @@
           <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
             04 — Locaciones
           </p>
-          <h2 id="quince-locaciones" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
+          <h2 data-reveal id="quince-locaciones" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
             Matanzas, Varadero y la luz del mar
           </h2>
         </div>
 
         <div class="md:col-span-8">
-          <div class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
+          <div data-reveal class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
             <p>Vivo y trabajo en Matanzas, y conozco sus rincones: las escalinatas de piedra, los portales de colores, la luz que entra por las ventanas a media tarde. La fotografía de quinceañeras en Matanzas tiene algo especial: la ciudad ofrece escenarios clásicos y naturales sin perder la calma de una sesión íntima. También realizo sesiones en Varadero, donde el mar y el cielo abierto ofrecen un escenario completamente distinto, y en La Habana previa coordinación.</p>
             <p>Si vives fuera de la ciudad o quieres una locación especial, lo conversamos: la idea es que el lugar tenga sentido para tu historia y que la sesión se sienta cómoda desde el primer minuto.</p>
           </div>
@@ -311,7 +313,7 @@
     <!-- Gallery -->
     <section aria-labelledby="galeria-quinceaneras" class="mt-16 border-t border-brand-gold pt-10 md:mt-24 md:pt-14">
       <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
-        <h2 id="galeria-quinceaneras" class="font-display text-3xl font-light tracking-tight md:text-4xl">
+        <h2 data-reveal id="galeria-quinceaneras" class="font-display text-3xl font-light tracking-tight md:text-4xl">
           Quinceañeras en imágenes
         </h2>
         <p class="font-body text-[11px] uppercase tracking-[0.28em] text-neutral-500 dark:text-neutral-400">
@@ -319,7 +321,7 @@
         </p>
       </div>
       <div class="columns-1 gap-4 sm:columns-2 lg:columns-3">
-        <a href="./assets/retrato-quinceanera-vestido-lila-corona-estudio.jpg" data-fancybox="gallery"
+        <a data-reveal href="./assets/retrato-quinceanera-vestido-lila-corona-estudio.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/retrato-quinceanera-vestido-lila-corona-estudio.jpg"
             srcset="./assets/retrato-quinceanera-vestido-lila-corona-estudio-400w.jpg 400w, ./assets/retrato-quinceanera-vestido-lila-corona-estudio-800w.jpg 800w, ./assets/retrato-quinceanera-vestido-lila-corona-estudio.jpg 1333w"
@@ -327,7 +329,7 @@
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/fotografia-quinceanera-tematica-alicia-pais-maravillas.jpg" data-fancybox="gallery"
+        <a data-reveal href="./assets/fotografia-quinceanera-tematica-alicia-pais-maravillas.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/fotografia-quinceanera-tematica-alicia-pais-maravillas.jpg"
             srcset="./assets/fotografia-quinceanera-tematica-alicia-pais-maravillas-400w.jpg 400w, ./assets/fotografia-quinceanera-tematica-alicia-pais-maravillas-800w.jpg 800w, ./assets/fotografia-quinceanera-tematica-alicia-pais-maravillas.jpg 1333w"
@@ -335,7 +337,7 @@
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/retrato-quinceanera-vestido-rojo-corona-estudio.jpg" data-fancybox="gallery"
+        <a data-reveal href="./assets/retrato-quinceanera-vestido-rojo-corona-estudio.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/retrato-quinceanera-vestido-rojo-corona-estudio.jpg"
             srcset="./assets/retrato-quinceanera-vestido-rojo-corona-estudio-400w.jpg 400w, ./assets/retrato-quinceanera-vestido-rojo-corona-estudio-800w.jpg 800w, ./assets/retrato-quinceanera-vestido-rojo-corona-estudio.jpg 1333w"
@@ -343,7 +345,7 @@
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/retrato-quinceanera-vestido-melocoton-pedreria-corona.jpg" data-fancybox="gallery"
+        <a data-reveal href="./assets/retrato-quinceanera-vestido-melocoton-pedreria-corona.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/retrato-quinceanera-vestido-melocoton-pedreria-corona.jpg"
             srcset="./assets/retrato-quinceanera-vestido-melocoton-pedreria-corona-400w.jpg 400w, ./assets/retrato-quinceanera-vestido-melocoton-pedreria-corona-800w.jpg 800w, ./assets/retrato-quinceanera-vestido-melocoton-pedreria-corona.jpg 1333w"
@@ -351,7 +353,7 @@
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/fotografia-quinceanera-vestido-azul-tela-al-viento.jpg" data-fancybox="gallery"
+        <a data-reveal href="./assets/fotografia-quinceanera-vestido-azul-tela-al-viento.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/fotografia-quinceanera-vestido-azul-tela-al-viento.jpg"
             srcset="./assets/fotografia-quinceanera-vestido-azul-tela-al-viento-400w.jpg 400w, ./assets/fotografia-quinceanera-vestido-azul-tela-al-viento-800w.jpg 800w, ./assets/fotografia-quinceanera-vestido-azul-tela-al-viento.jpg 1333w"
@@ -359,7 +361,7 @@
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/retrato-quinceanera-vestido-rojo-corona-sonrisa.jpg" data-fancybox="gallery"
+        <a data-reveal href="./assets/retrato-quinceanera-vestido-rojo-corona-sonrisa.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/retrato-quinceanera-vestido-rojo-corona-sonrisa.jpg"
             srcset="./assets/retrato-quinceanera-vestido-rojo-corona-sonrisa-400w.jpg 400w, ./assets/retrato-quinceanera-vestido-rojo-corona-sonrisa-800w.jpg 800w, ./assets/retrato-quinceanera-vestido-rojo-corona-sonrisa.jpg 1333w"
@@ -367,7 +369,7 @@
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/fotografia-quinceanera-acostada-vestido-lila-flores.jpg" data-fancybox="gallery"
+        <a data-reveal href="./assets/fotografia-quinceanera-acostada-vestido-lila-flores.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/fotografia-quinceanera-acostada-vestido-lila-flores.jpg"
             srcset="./assets/fotografia-quinceanera-acostada-vestido-lila-flores-400w.jpg 400w, ./assets/fotografia-quinceanera-acostada-vestido-lila-flores-800w.jpg 800w, ./assets/fotografia-quinceanera-acostada-vestido-lila-flores.jpg 2000w"
@@ -375,7 +377,7 @@
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/retrato-quinceanera-vestido-rojo-biblioteca-antigua.jpg" data-fancybox="gallery"
+        <a data-reveal href="./assets/retrato-quinceanera-vestido-rojo-biblioteca-antigua.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/retrato-quinceanera-vestido-rojo-biblioteca-antigua.jpg"
             srcset="./assets/retrato-quinceanera-vestido-rojo-biblioteca-antigua-400w.jpg 400w, ./assets/retrato-quinceanera-vestido-rojo-biblioteca-antigua-800w.jpg 800w, ./assets/retrato-quinceanera-vestido-rojo-biblioteca-antigua.jpg 1333w"
@@ -383,7 +385,7 @@
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/retrato-quinceanera-vestido-negro-volantes-corona-estudio.jpg" data-fancybox="gallery"
+        <a data-reveal href="./assets/retrato-quinceanera-vestido-negro-volantes-corona-estudio.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/retrato-quinceanera-vestido-negro-volantes-corona-estudio.jpg"
             srcset="./assets/retrato-quinceanera-vestido-negro-volantes-corona-estudio-400w.jpg 400w, ./assets/retrato-quinceanera-vestido-negro-volantes-corona-estudio-800w.jpg 800w, ./assets/retrato-quinceanera-vestido-negro-volantes-corona-estudio.jpg 1333w"
@@ -401,7 +403,7 @@
           <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
             05 — Preguntas frecuentes
           </p>
-          <h2 id="faq-title" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
+          <h2 data-reveal id="faq-title" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
             Preguntas Frecuentes
           </h2>
         </div>
@@ -434,6 +436,7 @@
                 role="region"
                 aria-labelledby="faq-question-1"
                 x-show="openItem === 1"
+                x-collapse
                 x-cloak
                 class="pb-6 pr-8 md:pr-12"
               >
@@ -468,6 +471,7 @@
                 role="region"
                 aria-labelledby="faq-question-2"
                 x-show="openItem === 2"
+                x-collapse
                 x-cloak
                 class="pb-6 pr-8 md:pr-12"
               >
@@ -502,6 +506,7 @@
                 role="region"
                 aria-labelledby="faq-question-3"
                 x-show="openItem === 3"
+                x-collapse
                 x-cloak
                 class="pb-6 pr-8 md:pr-12"
               >
@@ -520,15 +525,15 @@
       <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
         Reserva tu fecha
       </p>
-      <h2 id="cta-quinceaneras" class="mx-auto mt-4 max-w-[24ch] font-display text-3xl font-light tracking-tight text-balance md:text-5xl">
+      <h2 data-reveal id="cta-quinceaneras" class="mx-auto mt-4 max-w-[24ch] font-display text-3xl font-light tracking-tight text-balance md:text-5xl">
         Tu sesión de quince empieza con una conversación
       </h2>
-      <p class="mx-auto mt-5 max-w-[56ch] font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
+      <p data-reveal class="mx-auto mt-5 max-w-[56ch] font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
         Cuéntame qué imaginas: el vestido, el set, la playa al atardecer o un estudio con luz suave. Diseñamos juntas una sesión que se parezca a ti y reservamos la fecha con calma.
       </p>
       <a href="https://wa.me/5352433818?text=Hola%20Viviana%2C%20quiero%20reservar%20una%20sesi%C3%B3n%20de%20quincea%C3%B1era."
         target="_blank" rel="noopener noreferrer"
-        class="mt-8 inline-block bg-brand-gold px-6 py-5 text-center font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:bg-brand-gold-dark hover:text-brand-white focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black md:px-10">
+        class="mt-8 inline-block bg-brand-gold shadow-sm px-6 py-5 text-center font-body text-xs uppercase tracking-[0.28em] text-brand-black transition duration-200 hover:shadow-md hover:bg-brand-gold-dark hover:text-brand-white focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black md:px-10">
         Reservar sesión de Quinceañera por WhatsApp
         <span class="sr-only"> (se abre en una nueva pestaña)</span>
         <span aria-hidden="true">→</span>
@@ -584,25 +589,54 @@
       </p>
     </div>
   </footer>
+  <script>
+    // Con la librería diferida, un clic muy temprano no debe navegar a la imagen.
+    // Se retiene la miniatura y el bloque de inicialización la abre al estar lista.
+    document.addEventListener(
+      "click",
+      (event) => {
+        if (window.__fancyboxBound || window.__fancyboxFailed) return;
+        const link = event.target.closest("a[data-fancybox]");
+        if (!link) return;
+        event.preventDefault();
+        event.stopPropagation();
+        window.__fancyboxPending = link;
+      },
+      true
+    );
+  </script>
+
   <!-- Script for the LightBox -->
   <script>
-    Fancybox.bind("[data-fancybox]", {
-      Carousel: {
-        preload: 3,
-      },
-      Images: {
-        protected: true,
-      },
-    });
+    // Fancybox se carga con defer: se inicializa cuando el DOM está listo.
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!window.Fancybox) { window.__fancyboxFailed = true; return; }
+      Fancybox.bind("[data-fancybox]", {
+        Carousel: {
+          preload: 3,
+        },
+        Images: {
+          protected: true,
+        },
+      });
 
-    // Precarga cada foto al pasar el cursor o enfocar su miniatura.
-    document.querySelectorAll('[data-fancybox="gallery"]').forEach((link) => {
-      const prefetch = () => {
-        const image = new Image();
-        image.src = link.getAttribute("href");
-      };
-      link.addEventListener("pointerenter", prefetch, { once: true });
-      link.addEventListener("focus", prefetch, { once: true });
+      // Precarga cada foto al pasar el cursor o enfocar su miniatura.
+      document.querySelectorAll('[data-fancybox="gallery"]').forEach((link) => {
+        const prefetch = () => {
+          const image = new Image();
+          image.src = link.getAttribute("href");
+        };
+        link.addEventListener("pointerenter", prefetch, { once: true });
+        link.addEventListener("focus", prefetch, { once: true });
+      });
+      window.__fancyboxBound = true;
+
+      // Si se pulsó una miniatura mientras cargaba la librería, se abre ahora.
+      if (window.__fancyboxPending) {
+        const pending = window.__fancyboxPending;
+        window.__fancyboxPending = null;
+        pending.click();
+      }
     });
   </script>
 
@@ -617,6 +651,16 @@
       });
     })();
   </script>
+  <!-- Volver arriba -->
+  <button type="button" id="back-to-top" aria-label="Volver arriba"
+    class="invisible fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 bg-brand-white text-brand-gold-dark opacity-0 shadow-sm transition-all duration-300 hover:bg-brand-gold hover:text-brand-black hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:border-neutral-700 dark:bg-neutral-900 dark:text-brand-gold dark:hover:bg-brand-gold dark:hover:text-brand-black dark:focus-visible:ring-offset-brand-black">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.7" class="h-5 w-5" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0-6 6m6-6 6 6" />
+    </svg>
+  </button>
+
+  <script src="./assets/site.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 
 </html>

@@ -2,6 +2,7 @@
 <html lang="es" class="scroll-smooth">
 
 <head>
+  <script>document.documentElement.classList.add('js');</script>
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -116,9 +117,10 @@
   <link rel="icon" type="image/x-icon" href="./assets/favicon.ico" />
   <link rel="stylesheet" href="output.css" />
   <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
   <!-- Start - Fancybox Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" onerror="window.__fancyboxFailed=true"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
   <!-- End - Fancybox Scripts -->
   <!-- Start - Fonts -->
@@ -137,9 +139,9 @@
 
 <body
   class="bg-brand-white text-brand-black dark:bg-brand-black dark:text-brand-white min-h-dvh px-5 md:px-20 transition duration-500">
-  <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-brand-black focus:px-4 focus:py-3 focus:font-body focus:text-xs focus:uppercase focus:tracking-[0.2em] focus:text-brand-white focus:ring-2 focus:ring-brand-gold focus:ring-offset-2 focus:ring-offset-brand-white dark:focus:ring-offset-brand-black">Saltar al contenido</a>
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-sm focus:bg-brand-black focus:px-4 focus:py-3 focus:font-body focus:text-xs focus:uppercase focus:tracking-[0.2em] focus:text-brand-white focus:ring-2 focus:ring-brand-gold focus:ring-offset-2 focus:ring-offset-brand-white dark:focus:ring-offset-brand-black">Saltar al contenido</a>
   <!-- Navbar -->
-  <header class="flex w-full overflow-hidden pt-10 pb-1">
+  <header class="flex w-full overflow-hidden pt-10 pb-1 md:sticky md:top-0 md:z-50 md:bg-brand-white/95 md:backdrop-blur dark:md:bg-brand-black/95">
     <nav id="nav" x-data="{ open: false }" @keydown.escape.window="if (open && window.innerWidth < 768) { open = false; $refs.menuButton.focus() }" role="navigation" aria-label="Navegación principal" class="w-full">
       <div class="container mx-auto flex flex-wrap items-center md:flex-no-wrap">
         <div class="mr-4 md:mr-8">
@@ -219,7 +221,7 @@
       <h1 class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-6xl">
         Fotografía de Maternidad en Matanzas
       </h1>
-      <p class="mt-6 max-w-[58ch] font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
+      <p data-reveal class="mt-6 max-w-[58ch] font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
         La dulce espera tiene un tiempo propio. El cuerpo cambia, la casa se llena de pequeñas cosas y el futuro empieza a ocupar espacio en la conversación. Una sesión de maternidad es la oportunidad de mirar ese momento de frente, con calma, y guardarlo tal como se sintió.
       </p>
     </div>
@@ -233,13 +235,13 @@
           <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
             01 — La conexión
           </p>
-          <h2 id="maternidad-conexion" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
+          <h2 data-reveal id="maternidad-conexion" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
             La dulce espera, mirada de cerca
           </h2>
         </div>
 
         <div class="md:col-span-8">
-          <div class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
+          <div data-reveal class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
             <p>Hay una foto que casi todas las madres quieren: la mano sobre el vientre, la mirada baja, el silencio. Es un gesto sencillo y a la vez enorme, porque contiene todo lo que todavía no tiene palabras. Antes de empezar hablamos de cómo te sientes, de si te incomoda alguna parte del cuerpo, de qué quieres recordar dentro de unos años. La sesión se construye desde esa conversación y no desde un catálogo de poses.</p>
             <p>También me interesa la relación con tu pareja: cómo se miran, cómo se tocan, cómo se ríen cuando el bebé patea en el momento justo. Esas imágenes no son poses; son la prueba de que la espera se comparte. Y si hay hermanos mayores, los invito a participar con naturalidad: un beso al vientre, una mano pequeña sobre la tuya, una carrera por el pasillo que termina en abrazo.</p>
             <p>Mi papel es crear un espacio seguro y sin prisa. No hay una forma correcta de estar embarazada, y tampoco una sola manera de fotografiar la maternidad. Buscamos la tuya.</p>
@@ -253,13 +255,13 @@
           <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
             02 — La luz
           </p>
-          <h2 id="maternidad-luz" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
+          <h2 data-reveal id="maternidad-luz" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
             Una luz que acaricia
           </h2>
         </div>
 
         <div class="md:col-span-8">
-          <div class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
+          <div data-reveal class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
             <p>La maternidad pide una luz suave, envolvente, que no marque sombras duras. En estudio trabajo con una ventana grande, rebotes y una sola fuente principal, para que la piel se vea natural y el volumen del cuerpo se dibuje sin esfuerzo. En exteriores elijo la primera hora de la mañana o la última de la tarde, cuando el sol baja y todo se vuelve dorado.</p>
             <p>El color también importa: verdes menta, blancos rotos, tierras suaves. Son tonos que envejecen bien y que dejan que la protagonista sea la persona, no la ropa. Te ayudo a elegir el vestuario antes de la sesión, con fotos de referencia y sugerencias de telas que caen bien y se mueven con el cuerpo.</p>
             <p>Y hay un detalle que cuido especialmente: el encuadre. Busco ángulos que te hagan sentir cómoda, que respeten tu intimidad y que muestren la belleza real del embarazo sin artificios.</p>
@@ -273,13 +275,13 @@
           <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
             03 — Locaciones
           </p>
-          <h2 id="maternidad-locaciones" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
+          <h2 data-reveal id="maternidad-locaciones" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
             Estudio o exteriores
           </h2>
         </div>
 
         <div class="md:col-span-8">
-          <div class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
+          <div data-reveal class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
             <p>Algunas madres prefieren la intimidad de un estudio: temperatura agradable, música baja, todo a mano. Otras sueñan con el mar, un jardín o la casa donde crecieron. Ambas opciones son válidas y la decisión depende de tu historia. Si eliges exteriores, reviso la luz y el acceso unos días antes; si eliges estudio, preparo fondos y telas para que el resultado se sienta cálido y atemporal.</p>
             <p>En Matanzas tengo rincones favoritos: patios con vegetación, escalinatas de piedra, playas cercanas y espacios con luz de tarde. También viajo a Varadero y a otras localidades de la provincia cuando la sesión lo merece. Lo importante es que el lugar te haga sentir tranquila y que la sesión no se convierta en una carrera contra el reloj.</p>
             <p>Las sesiones de recién nacido y primera infancia siguen la misma idea: observar, esperar y dejar que la familia sea familia. Las mejores fotos suelen llegar cuando nadie está mirando a la cámara.</p>
@@ -297,13 +299,13 @@
           <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
             04 — El recuerdo
           </p>
-          <h2 id="maternidad-recuerdo" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
+          <h2 data-reveal id="maternidad-recuerdo" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
             El primer capítulo
           </h2>
         </div>
 
         <div class="md:col-span-8">
-          <div class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
+          <div data-reveal class="max-w-[62ch] space-y-5 font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
             <p>Las imágenes de maternidad se guardan de una manera distinta: se convierten en el primer capítulo de una historia que continúa con el nacimiento, los primeros pasos y los cumpleaños. Por eso cuido la coherencia del color y la entrega, para que puedas sumar fotos nuevas sin que el relato se rompa.</p>
             <p>Entrego una selección editada, lista para imprimir y compartir, y te acompaño si quieres un álbum o una pared con varias piezas. La dulce espera pasa rápido; las fotos hacen que dure. Y cuando el bebé llegue, esas imágenes ya forman parte de la memoria de la familia.</p>
           </div>
@@ -314,7 +316,7 @@
     <!-- Gallery -->
     <section aria-labelledby="galeria-maternidad" class="mt-16 border-t border-brand-gold pt-10 md:mt-24 md:pt-14">
       <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
-        <h2 id="galeria-maternidad" class="font-display text-3xl font-light tracking-tight md:text-4xl">
+        <h2 data-reveal id="galeria-maternidad" class="font-display text-3xl font-light tracking-tight md:text-4xl">
           Maternidad en imágenes
         </h2>
         <p class="font-body text-[11px] uppercase tracking-[0.28em] text-neutral-500 dark:text-neutral-400">
@@ -322,7 +324,7 @@
         </p>
       </div>
       <div class="columns-1 gap-4 sm:columns-2 lg:columns-3">
-        <a href="./assets/retrato-maternidad-mujer-vestido-verde-menta-estudio.jpg" data-fancybox="gallery"
+        <a data-reveal href="./assets/retrato-maternidad-mujer-vestido-verde-menta-estudio.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/retrato-maternidad-mujer-vestido-verde-menta-estudio.jpg"
             srcset="./assets/retrato-maternidad-mujer-vestido-verde-menta-estudio-400w.jpg 400w, ./assets/retrato-maternidad-mujer-vestido-verde-menta-estudio-800w.jpg 800w, ./assets/retrato-maternidad-mujer-vestido-verde-menta-estudio.jpg 1500w"
@@ -330,7 +332,7 @@
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/sesion-maternidad-pareja-vestido-verde-menta-estudio.jpg" data-fancybox="gallery"
+        <a data-reveal href="./assets/sesion-maternidad-pareja-vestido-verde-menta-estudio.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/sesion-maternidad-pareja-vestido-verde-menta-estudio.jpg"
             srcset="./assets/sesion-maternidad-pareja-vestido-verde-menta-estudio-400w.jpg 400w, ./assets/sesion-maternidad-pareja-vestido-verde-menta-estudio-800w.jpg 800w, ./assets/sesion-maternidad-pareja-vestido-verde-menta-estudio.jpg 1333w"
@@ -338,7 +340,7 @@
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/sesion-maternidad-vestido-azul-volumen-estudio.jpg" data-fancybox="gallery"
+        <a data-reveal href="./assets/sesion-maternidad-vestido-azul-volumen-estudio.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/sesion-maternidad-vestido-azul-volumen-estudio.jpg"
             srcset="./assets/sesion-maternidad-vestido-azul-volumen-estudio-400w.jpg 400w, ./assets/sesion-maternidad-vestido-azul-volumen-estudio-800w.jpg 800w, ./assets/sesion-maternidad-vestido-azul-volumen-estudio.jpg 1333w"
@@ -346,7 +348,7 @@
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/detalle-maternidad-pancita-rosas-zapatitos-bebe.jpg" data-fancybox="gallery"
+        <a data-reveal href="./assets/detalle-maternidad-pancita-rosas-zapatitos-bebe.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/detalle-maternidad-pancita-rosas-zapatitos-bebe.jpg"
             srcset="./assets/detalle-maternidad-pancita-rosas-zapatitos-bebe-400w.jpg 400w, ./assets/detalle-maternidad-pancita-rosas-zapatitos-bebe-800w.jpg 800w, ./assets/detalle-maternidad-pancita-rosas-zapatitos-bebe.jpg 1333w"
@@ -354,7 +356,7 @@
             loading="lazy" decoding="async"
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
-        <a href="./assets/sesion-maternidad-pareja-blanco-negro-minimalista.jpg" data-fancybox="gallery"
+        <a data-reveal href="./assets/sesion-maternidad-pareja-blanco-negro-minimalista.jpg" data-fancybox="gallery"
           class="mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/sesion-maternidad-pareja-blanco-negro-minimalista.jpg"
             srcset="./assets/sesion-maternidad-pareja-blanco-negro-minimalista-400w.jpg 400w, ./assets/sesion-maternidad-pareja-blanco-negro-minimalista-800w.jpg 800w, ./assets/sesion-maternidad-pareja-blanco-negro-minimalista.jpg 1333w"
@@ -372,7 +374,7 @@
           <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
             05 — Preguntas frecuentes
           </p>
-          <h2 id="faq-title" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
+          <h2 data-reveal id="faq-title" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
             Preguntas Frecuentes
           </h2>
         </div>
@@ -405,6 +407,7 @@
                 role="region"
                 aria-labelledby="faq-question-1"
                 x-show="openItem === 1"
+                x-collapse
                 x-cloak
                 class="pb-6 pr-8 md:pr-12"
               >
@@ -439,6 +442,7 @@
                 role="region"
                 aria-labelledby="faq-question-2"
                 x-show="openItem === 2"
+                x-collapse
                 x-cloak
                 class="pb-6 pr-8 md:pr-12"
               >
@@ -473,6 +477,7 @@
                 role="region"
                 aria-labelledby="faq-question-3"
                 x-show="openItem === 3"
+                x-collapse
                 x-cloak
                 class="pb-6 pr-8 md:pr-12"
               >
@@ -491,15 +496,15 @@
       <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
         Reserva tu fecha
       </p>
-      <h2 id="cta-maternidad" class="mx-auto mt-4 max-w-[24ch] font-display text-3xl font-light tracking-tight text-balance md:text-5xl">
+      <h2 data-reveal id="cta-maternidad" class="mx-auto mt-4 max-w-[24ch] font-display text-3xl font-light tracking-tight text-balance md:text-5xl">
         La dulce espera merece sus propias fotos
       </h2>
-      <p class="mx-auto mt-5 max-w-[56ch] font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
+      <p data-reveal class="mx-auto mt-5 max-w-[56ch] font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
         Cuéntame en qué semana estás y qué imaginas: un estudio con luz suave, la playa al atardecer o tu casa llena de familia. Buscamos la fecha y el lugar que te hagan sentir cómoda.
       </p>
       <a href="https://wa.me/5352433818?text=Hola%20Viviana%2C%20quiero%20reservar%20una%20sesi%C3%B3n%20de%20maternidad."
         target="_blank" rel="noopener noreferrer"
-        class="mt-8 inline-block bg-brand-gold px-6 py-5 text-center font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:bg-brand-gold-dark hover:text-brand-white focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black md:px-10">
+        class="mt-8 inline-block bg-brand-gold shadow-sm px-6 py-5 text-center font-body text-xs uppercase tracking-[0.28em] text-brand-black transition duration-200 hover:shadow-md hover:bg-brand-gold-dark hover:text-brand-white focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black md:px-10">
         Reservar sesión de Maternidad por WhatsApp
         <span class="sr-only"> (se abre en una nueva pestaña)</span>
         <span aria-hidden="true">→</span>
@@ -555,25 +560,54 @@
       </p>
     </div>
   </footer>
+  <script>
+    // Con la librería diferida, un clic muy temprano no debe navegar a la imagen.
+    // Se retiene la miniatura y el bloque de inicialización la abre al estar lista.
+    document.addEventListener(
+      "click",
+      (event) => {
+        if (window.__fancyboxBound || window.__fancyboxFailed) return;
+        const link = event.target.closest("a[data-fancybox]");
+        if (!link) return;
+        event.preventDefault();
+        event.stopPropagation();
+        window.__fancyboxPending = link;
+      },
+      true
+    );
+  </script>
+
   <!-- Script for the LightBox -->
   <script>
-    Fancybox.bind("[data-fancybox]", {
-      Carousel: {
-        preload: 3,
-      },
-      Images: {
-        protected: true,
-      },
-    });
+    // Fancybox se carga con defer: se inicializa cuando el DOM está listo.
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!window.Fancybox) { window.__fancyboxFailed = true; return; }
+      Fancybox.bind("[data-fancybox]", {
+        Carousel: {
+          preload: 3,
+        },
+        Images: {
+          protected: true,
+        },
+      });
 
-    // Precarga cada foto al pasar el cursor o enfocar su miniatura.
-    document.querySelectorAll('[data-fancybox="gallery"]').forEach((link) => {
-      const prefetch = () => {
-        const image = new Image();
-        image.src = link.getAttribute("href");
-      };
-      link.addEventListener("pointerenter", prefetch, { once: true });
-      link.addEventListener("focus", prefetch, { once: true });
+      // Precarga cada foto al pasar el cursor o enfocar su miniatura.
+      document.querySelectorAll('[data-fancybox="gallery"]').forEach((link) => {
+        const prefetch = () => {
+          const image = new Image();
+          image.src = link.getAttribute("href");
+        };
+        link.addEventListener("pointerenter", prefetch, { once: true });
+        link.addEventListener("focus", prefetch, { once: true });
+      });
+      window.__fancyboxBound = true;
+
+      // Si se pulsó una miniatura mientras cargaba la librería, se abre ahora.
+      if (window.__fancyboxPending) {
+        const pending = window.__fancyboxPending;
+        window.__fancyboxPending = null;
+        pending.click();
+      }
     });
   </script>
 
@@ -588,6 +622,16 @@
       });
     })();
   </script>
+  <!-- Volver arriba -->
+  <button type="button" id="back-to-top" aria-label="Volver arriba"
+    class="invisible fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 bg-brand-white text-brand-gold-dark opacity-0 shadow-sm transition-all duration-300 hover:bg-brand-gold hover:text-brand-black hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:border-neutral-700 dark:bg-neutral-900 dark:text-brand-gold dark:hover:bg-brand-gold dark:hover:text-brand-black dark:focus-visible:ring-offset-brand-black">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.7" class="h-5 w-5" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0-6 6m6-6 6 6" />
+    </svg>
+  </button>
+
+  <script src="./assets/site.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 
 </html>

@@ -22,3 +22,6 @@ __pycache__/
 .agents/
 opencode.json
 skills-lock.json
+
+# Investigación local (capturas, prototipos, no publicar)
+research/
