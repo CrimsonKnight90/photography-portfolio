@@ -30,6 +30,30 @@
     });
   }
 
+  /* --- Menú móvil: el Tab no sale del panel mientras está abierto --- */
+  const menuPanel = document.getElementById('menu');
+
+  if (menuPanel) {
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return;
+      if (getComputedStyle(menuPanel).display === 'none') return;
+
+      const focusables = [...menuPanel.querySelectorAll('a[href], button:not([disabled])')];
+      if (!focusables.length) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
   /* --- Botón volver arriba --- */
   const button = document.getElementById('back-to-top');
   if (!button) return;

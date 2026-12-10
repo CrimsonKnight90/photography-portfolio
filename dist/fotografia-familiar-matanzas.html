@@ -137,12 +137,12 @@
   </style>
 </head>
 
-<body
+<body x-data="{ open: false }"
   class="bg-brand-white text-brand-black dark:bg-brand-black dark:text-brand-white min-h-dvh px-5 md:px-20 transition duration-500">
-  <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-sm focus:bg-brand-black focus:px-4 focus:py-3 focus:font-body focus:text-xs focus:uppercase focus:tracking-[0.2em] focus:text-brand-white focus:ring-2 focus:ring-brand-gold focus:ring-offset-2 focus:ring-offset-brand-white dark:focus:ring-offset-brand-black">Saltar al contenido</a>
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:rounded-sm focus:bg-brand-black focus:px-4 focus:py-3 focus:font-body focus:text-xs focus:uppercase focus:tracking-[0.2em] focus:text-brand-white focus:ring-2 focus:ring-brand-gold focus:ring-offset-2 focus:ring-offset-brand-white dark:focus:ring-offset-brand-black">Saltar al contenido</a>
   <!-- Navbar -->
-  <header class="flex w-full overflow-hidden pt-10 pb-1 md:sticky md:top-0 md:z-50 md:bg-brand-white/95 md:backdrop-blur dark:md:bg-brand-black/95">
-    <nav id="nav" x-data="{ open: false }" @keydown.escape.window="if (open && window.innerWidth < 768) { open = false; $refs.menuButton.focus() }" role="navigation" aria-label="Navegación principal" class="w-full">
+  <header class="sticky top-0 z-50 flex w-full bg-brand-white/90 pt-10 pb-1 backdrop-blur-md dark:bg-brand-black/90">
+    <nav id="nav" @keydown.escape.window="if (open && window.innerWidth < 768) { open = false; $refs.menuButton.focus() }" @resize.window="if (open && window.innerWidth >= 768) open = false" role="navigation" aria-label="Navegación principal" class="w-full">
       <div class="container mx-auto flex flex-wrap items-center md:flex-no-wrap">
         <div class="mr-4 md:mr-8">
           <a href="/" class="inline-flex items-center">
@@ -166,10 +166,8 @@
             </div>
           </button>
         </div>
-        <div id="menu" :class="open && '!visible !max-h-96'"
-          class="w-full invisible max-h-0 overflow-hidden transition-all ease-out duration-500 motion-reduce:transition-none md:visible md:max-h-none md:overflow-visible md:transition-none md:w-auto md:flex-grow md:flex md:items-center">
-          <ul id="ulMenu"
-            class="flex flex-col duration-300 ease-out md:space-x-5 sm:transition-none mt-5 md:flex-row md:items-center md:ml-auto md:mt-0 md:pt-0 md:border-0">
+        <div id="menu-desktop" class="hidden w-auto flex-grow items-center md:flex">
+          <ul id="ulMenu" class="ml-auto flex flex-row items-center space-x-5">
             <li class="group transition duration-300">
               <a href="/" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm">PORTAFOLIO
                 <span
@@ -201,8 +199,72 @@
       </div>
     </nav>
   </header>
+  <!-- Menú móvil desplegable -->
+  <div id="menu-scrim" x-show="open" x-cloak aria-hidden="true" @click="open = false"
+    class="fixed inset-0 z-[60] bg-black/60 md:hidden"
+    x-transition:enter="transition duration-300 ease-out"
+    x-transition:enter-start="opacity-0"
+    x-transition:enter-end="opacity-100"
+    x-transition:leave="transition duration-300 ease-in"
+    x-transition:leave-start="opacity-100"
+    x-transition:leave-end="opacity-0"></div>
+
+  <div id="menu" x-show="open" x-cloak role="dialog" aria-modal="true" aria-label="Menú principal"
+    class="fixed right-0 top-0 z-[70] flex h-dvh w-[86%] max-w-sm flex-col overflow-y-auto bg-brand-white shadow-2xl dark:bg-brand-black md:hidden"
+    x-transition:enter="transition duration-300 ease-out"
+    x-transition:enter-start="translate-x-full"
+    x-transition:enter-end="translate-x-0"
+    x-transition:leave="transition duration-300 ease-in"
+    x-transition:leave-start="translate-x-0"
+    x-transition:leave-end="translate-x-full"
+    x-init="$watch('open', (value) => { if (value) { document.body.classList.add('overflow-hidden'); $nextTick(() => $refs.closeButton.focus()) } else { document.body.classList.remove('overflow-hidden') } })">
+    <div class="flex items-center justify-between px-6 pt-8">
+      <span class="font-body text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">Menú</span>
+      <button type="button" x-ref="closeButton" @click="open = false" aria-label="Cerrar menú principal"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 text-brand-black transition-colors duration-200 hover:bg-brand-gold hover:text-brand-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:border-neutral-700 dark:text-brand-white dark:hover:bg-brand-gold dark:hover:text-brand-black dark:focus-visible:ring-offset-brand-black">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.7" class="h-5 w-5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+    <ul class="flex flex-col px-6 py-6 [&>li>a]:py-4">
+
+        <li class="group transition duration-300">
+          <a @click="open = false" href="/" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm">PORTAFOLIO
+            <span
+              class="hidden md:block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-brand-gold">
+            </span>
+          </a>
+        </li>
+        <li class="group transition duration-300">
+          <a @click="open = false" href="/about_me" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm">SOBRE MÍ
+            <span
+              class="hidden md:block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-brand-gold">
+            </span>
+          </a>
+        </li>
+        <li class="group transition duration-300">
+          <a @click="open = false" href="/servicios" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm">SERVICIOS
+            <span class="hidden md:block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-brand-gold"></span>
+          </a>
+        </li>
+        <li class="group transition duration-300">
+          <a @click="open = false" href="/contact" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm">CONTACTO
+            <span
+              class="hidden md:block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-brand-gold">
+            </span>
+          </a>
+        </li>
+
+    </ul>
+    <p class="mt-auto border-t border-neutral-200 px-6 py-5 font-body text-[11px] uppercase tracking-[0.28em] text-neutral-500 dark:border-neutral-800 dark:text-neutral-400">
+      Matanzas, Cuba · +53 5243 3818
+    </p>
+  </div>
+
   <!-- Content -->
-  <main id="contenido" tabindex="-1" class="container mx-auto">
+  <main id="contenido" tabindex="-1" class="container mx-auto pt-10">
     <nav aria-label="Ruta de navegación" class="pt-8">
       <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-body text-[11px] uppercase tracking-[0.28em] text-neutral-500 dark:text-neutral-400">
         <li><a href="/" class="transition-colors duration-200 hover:text-brand-gold-dark dark:hover:text-brand-gold">Inicio</a></li>
@@ -405,11 +467,11 @@
                 role="region"
                 aria-labelledby="faq-question-1"
                 x-show="openItem === 1"
-                x-collapse
+                x-collapse.duration.300ms
                 x-cloak
-                class="pb-6 pr-8 md:pr-12"
+                class="pr-8 md:pr-12"
               >
-                <p class="max-w-[65ch] font-body text-[15px] leading-8 text-neutral-600 dark:text-neutral-300">
+                <p class="max-w-[65ch] font-body text-[15px] leading-8 pb-6 text-neutral-600 dark:text-neutral-300">
                   No hay un límite estricto. Lo habitual es entre tres y ocho personas, pero he fotografiado familias mucho más grandes. Si sois muchos, organizamos la sesión en bloques —grupo completo, ramas de la familia, niños— para que nadie se canse ni se quede fuera.
                 </p>
               </div>
@@ -440,11 +502,11 @@
                 role="region"
                 aria-labelledby="faq-question-2"
                 x-show="openItem === 2"
-                x-collapse
+                x-collapse.duration.300ms
                 x-cloak
-                class="pb-6 pr-8 md:pr-12"
+                class="pr-8 md:pr-12"
               >
-                <p class="max-w-[65ch] font-body text-[15px] leading-8 text-neutral-600 dark:text-neutral-300">
+                <p class="max-w-[65ch] font-body text-[15px] leading-8 pb-6 text-neutral-600 dark:text-neutral-300">
                   Sí, si la sesión se adapta a ellos. Trabajo con tiempos cortos, pausas y juegos, y no fuerzo sonrisas ni poses. Si un niño necesita comer, descansar o correr un rato, paramos: las mejores fotos suelen salir después de esa pausa.
                 </p>
               </div>
@@ -475,11 +537,11 @@
                 role="region"
                 aria-labelledby="faq-question-3"
                 x-show="openItem === 3"
-                x-collapse
+                x-collapse.duration.300ms
                 x-cloak
-                class="pb-6 pr-8 md:pr-12"
+                class="pr-8 md:pr-12"
               >
-                <p class="max-w-[65ch] font-body text-[15px] leading-8 text-neutral-600 dark:text-neutral-300">
+                <p class="max-w-[65ch] font-body text-[15px] leading-8 pb-6 text-neutral-600 dark:text-neutral-300">
                   Claro. La casa familiar, el patio de los abuelos o una playa cercana suelen dar imágenes más personales que un fondo genérico. Reviso la luz y el espacio unos días antes y te digo si conviene llevar algún reflector o cambiar la hora.
                 </p>
               </div>

@@ -28,11 +28,9 @@
     outline-offset: 2px;
   }
 
-  /* Compensa la cabecera fija al saltar a un ancla */
-  @media (min-width: 768px) {
-    html {
-      scroll-padding-top: 7rem;
-    }
+  /* Compensa la cabecera fija al saltar a un ancla (todos los tamaños) */
+  html {
+    scroll-padding-top: 7rem;
   }
 }
 
@@ -47,7 +45,7 @@
   .js [data-reveal] {
     opacity: 0;
     transform: translateY(20px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
   }
 
   .js [data-reveal].is-visible {
@@ -81,6 +79,11 @@
   }
 
   #back-to-top {
+    transition: none !important;
+  }
+
+  #menu,
+  #menu-scrim {
     transition: none !important;
   }
 }
