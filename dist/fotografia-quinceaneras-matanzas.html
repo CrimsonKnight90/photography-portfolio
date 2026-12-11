@@ -238,7 +238,7 @@
   <!-- Menú móvil a pantalla completa -->
   <div id="menu" x-show="open" x-cloak role="dialog" aria-modal="true" aria-label="Menú principal"
     class="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-y-auto bg-brand-white/95 backdrop-blur-md dark:bg-brand-black/95 md:hidden"
-    x-transition:enter="transition duration-300 ease-out"
+    x-transition:enter="transition duration-500 ease-out"
     x-transition:enter-start="opacity-0"
     x-transition:enter-end="opacity-100"
     x-transition:leave="transition duration-300 ease-in"
@@ -246,11 +246,11 @@
     x-transition:leave-end="opacity-0"
     x-init="$watch('open', (value) => { if (value) { document.body.classList.add('overflow-hidden'); $nextTick(() => $refs.closeButton.focus()) } else { document.body.classList.remove('overflow-hidden'); if (window.innerWidth < 768) $refs.menuButton.focus() } })">
     <a href="/" @click="open = false"
-      class="absolute left-6 top-6 inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
+      class="absolute left-5 top-10 inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
       <img src="./assets/Logo.svg" alt="Viviana Sosa Jaén — Logotipo" width="1024" height="968" class="h-10 w-auto" />
     </a>
     <button type="button" x-ref="closeButton" @click="open = false" aria-label="Cerrar menú principal"
-      class="absolute right-6 top-6 inline-flex h-11 w-11 items-center justify-center rounded-full border border-neutral-300 text-brand-black transition-colors duration-200 hover:bg-brand-gold hover:text-brand-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:border-neutral-600 dark:text-brand-white dark:hover:bg-brand-gold dark:hover:text-brand-black dark:focus-visible:ring-offset-brand-black">
+      class="absolute right-5 top-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-neutral-300 text-brand-black transition-colors duration-200 hover:bg-brand-gold hover:text-brand-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:border-neutral-600 dark:text-brand-white dark:hover:bg-brand-gold dark:hover:text-brand-black dark:focus-visible:ring-offset-brand-black">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
         stroke-width="1.7" class="h-5 w-5" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
@@ -646,7 +646,7 @@
         <div>
           <img src="./assets/Logo.svg" alt="Viviana Sosa Jaén — Logotipo" width="1024" height="968" class="h-16 w-auto md:h-20 mx-auto mb-6" />
           <p class="mt-4 text-sm text-gray-600 dark:text-gray-300">
-            Matanzas, Cuba<br />+53 5243 3818
+            <a href="https://www.google.com/maps/dir/?api=1&destination=23.031056,-81.531361" target="_blank" rel="noopener noreferrer" class="transition-colors duration-200 hover:text-brand-gold-dark dark:hover:text-brand-gold">Matanzas, Cuba<span class="sr-only"> (ver la ubicación del estudio en Google Maps, se abre en una nueva pestaña)</span></a><br />+53 5243 3818
           </p>
           <div class="flex mx-auto">
             <div class="mx-auto space-x-6 flex mt-8 text-gray-600 dark:text-gray-300">

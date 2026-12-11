@@ -177,7 +177,7 @@
   <!-- Menú móvil a pantalla completa -->
   <div id="menu" x-show="open" x-cloak role="dialog" aria-modal="true" aria-label="Menú principal"
     class="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-y-auto bg-brand-white/95 backdrop-blur-md dark:bg-brand-black/95 md:hidden"
-    x-transition:enter="transition duration-300 ease-out"
+    x-transition:enter="transition duration-500 ease-out"
     x-transition:enter-start="opacity-0"
     x-transition:enter-end="opacity-100"
     x-transition:leave="transition duration-300 ease-in"
@@ -185,11 +185,11 @@
     x-transition:leave-end="opacity-0"
     x-init="$watch('open', (value) => { if (value) { document.body.classList.add('overflow-hidden'); $nextTick(() => $refs.closeButton.focus()) } else { document.body.classList.remove('overflow-hidden'); if (window.innerWidth < 768) $refs.menuButton.focus() } })">
     <a href="/" @click="open = false"
-      class="absolute left-6 top-6 inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
+      class="absolute left-5 top-10 inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
       <img src="./assets/Logo.svg" alt="Viviana Sosa Jaén — Logotipo" width="1024" height="968" class="h-10 w-auto" />
     </a>
     <button type="button" x-ref="closeButton" @click="open = false" aria-label="Cerrar menú principal"
-      class="absolute right-6 top-6 inline-flex h-11 w-11 items-center justify-center rounded-full border border-neutral-300 text-brand-black transition-colors duration-200 hover:bg-brand-gold hover:text-brand-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:border-neutral-600 dark:text-brand-white dark:hover:bg-brand-gold dark:hover:text-brand-black dark:focus-visible:ring-offset-brand-black">
+      class="absolute right-5 top-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-neutral-300 text-brand-black transition-colors duration-200 hover:bg-brand-gold hover:text-brand-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:border-neutral-600 dark:text-brand-white dark:hover:bg-brand-gold dark:hover:text-brand-black dark:focus-visible:ring-offset-brand-black">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
         stroke-width="1.7" class="h-5 w-5" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
@@ -312,19 +312,22 @@
           </div>
         </div>
 
-        <!-- Acciones rápidas en móvil: en el propio teléfono no tiene sentido un QR -->
+        <!-- Añadir contacto en móvil: vCard descargable en lugar del QR -->
         <div class="mt-10 flex flex-col gap-4 border border-neutral-200 p-6 dark:border-neutral-800 md:hidden">
           <p class="font-display text-xl text-brand-gold-dark dark:text-brand-gold">Guarda mi contacto</p>
-          <p class="font-body text-sm text-neutral-600 dark:text-neutral-400">Estás desde tu teléfono: toca para llamar o escribir por WhatsApp.</p>
-          <a href="tel:+5352433818"
-            class="inline-flex min-h-[52px] items-center justify-center bg-brand-gold px-6 py-4 text-center font-body text-[11px] uppercase tracking-[0.28em] text-brand-black shadow-sm transition duration-200 hover:shadow-md hover:bg-brand-gold-dark hover:text-brand-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
-            Llamar al +53 5243 3818
+          <p class="font-body text-sm text-neutral-600 dark:text-neutral-400">Estás desde tu teléfono: toca para añadir a Viviana directamente a tu agenda, sin códigos.</p>
+          <a href="./assets/viviana-sosa-jaen.vcf" download="viviana-sosa-jaen.vcf"
+            class="inline-flex min-h-[52px] items-center justify-center gap-3 bg-brand-gold px-6 py-4 text-center font-body text-[11px] uppercase tracking-[0.28em] text-brand-black shadow-sm transition duration-200 hover:shadow-md hover:bg-brand-gold-dark hover:text-brand-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="h-5 w-5 shrink-0" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 20.25c0-2.3 1.9-4.5 7.5-4.5 2.4 0 4.2.4 5.4 1.1M18.75 8.25v5.25m2.625-2.625h-5.25" />
+            </svg>
+            Añadir a mis contactos
           </a>
-          <a href="https://wa.me/5352433818?text=Hola%20Viviana%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20sesi%C3%B3n%20de%20fotograf%C3%ADa." target="_blank" rel="noopener noreferrer"
-            class="inline-flex min-h-[52px] items-center justify-center border border-neutral-300 px-6 py-4 text-center font-body text-[11px] uppercase tracking-[0.28em] text-brand-black transition duration-200 hover:border-brand-gold hover:text-brand-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:border-neutral-600 dark:text-brand-white dark:hover:border-brand-gold dark:hover:text-brand-gold dark:focus-visible:ring-offset-brand-black">
-            Escribir por WhatsApp
-            <span class="sr-only">(se abre en una nueva pestaña)</span>
-          </a>
+          <p class="text-center font-body text-xs uppercase tracking-[0.28em] text-neutral-500 dark:text-neutral-400">
+            <span class="block">Viviana Sosa Jaén</span>
+            <span class="mt-1 block">+53 5243 3818</span>
+          </p>
         </div>
       </section>
 
@@ -357,7 +360,7 @@
         <div>
           <img src="./assets/Logo.svg" alt="Viviana Sosa Jaén — Logotipo" width="1024" height="968" class="h-16 w-auto md:h-20 mx-auto mb-6" />
           <p class="mt-4 text-sm text-gray-600 dark:text-gray-300">
-            Matanzas, Cuba<br />+53 5243 3818
+            <a href="https://www.google.com/maps/dir/?api=1&destination=23.031056,-81.531361" target="_blank" rel="noopener noreferrer" class="transition-colors duration-200 hover:text-brand-gold-dark dark:hover:text-brand-gold">Matanzas, Cuba<span class="sr-only"> (ver la ubicación del estudio en Google Maps, se abre en una nueva pestaña)</span></a><br />+53 5243 3818
           </p>
           <div class="flex mx-auto">
             <div class="mx-auto space-x-6 flex mt-8 text-gray-600 dark:text-gray-300">
