@@ -3,7 +3,7 @@
     {
       "identifier": "urn:air:vivianasosajaen.pages.dev:resources:llms-txt",
       "displayName": "Viviana Sosa Jaén — llms.txt",
-      "type": "text/markdown",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://vivianasosajaen.pages.dev/llms.txt",
       "representativeQueries": [
         "¿Qué servicios de fotografía ofrece Viviana Sosa Jaén en Matanzas?",
@@ -12,6 +12,20 @@
       "capabilities": [
         "PhotographyPortfolio",
         "BookingInformation"
+      ]
+    },
+    {
+      "identifier": "urn:air:vivianasosajaen.pages.dev:tools:reservar-guiada",
+      "displayName": "Reserva guiada de sesiones",
+      "type": "application/agent-card+json",
+      "url": "https://vivianasosajaen.pages.dev/reservar",
+      "representativeQueries": [
+        "Quiero reservar una sesión de fotos de boda en Matanzas",
+        "¿Qué ofertas de quinceañera hay disponibles?"
+      ],
+      "capabilities": [
+        "PhotographyBooking",
+        "WhatsAppHandoff"
       ]
     }
   ]

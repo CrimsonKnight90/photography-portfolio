@@ -17,6 +17,10 @@
 - [Sobre Viviana Sosa Jaén](https://vivianasosajaen.pages.dev/about_me): Trayectoria, enfoque fotográfico y preguntas frecuentes.
 - [Contacto](https://vivianasosajaen.pages.dev/contact): Formulario de contacto y código QR con la vCard de Viviana Sosa Jaén.
 
+## Reservas
+
+- [Reserva guiada de sesiones](https://vivianasosajaen.pages.dev/reservar): Formulario paso a paso para elegir sesión, oferta y opciones adicionales, con resumen descargable en PDF y envío por WhatsApp. Es una página transaccional (noindex).
+
 ## Contacto directo
 
 - Teléfono y WhatsApp: +53 5243 3818

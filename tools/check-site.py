@@ -23,7 +23,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 DIST = "dist"
-PAGES = ["index.html", "about_me.html", "servicios.html", "contact.html",
+PAGES = ["index.html", "about_me.html", "servicios.html", "contact.html", "reservar.html",
          "fotografia-quinceaneras-matanzas.html", "fotografia-bodas-matanzas.html",
          "fotografia-maternidad-matanzas.html", "fotografia-familiar-matanzas.html",
          "retratos-profesionales-matanzas.html"]
@@ -61,25 +61,28 @@ def local_refs(html):
 def check_page(name):
     path = os.path.join(DIST, name)
     html = io.open(path, encoding="utf-8").read()
+    # HTML estático sin <script>: las plantillas JS del wizard de reservar.html
+    # contienen '<h1 id=...>' e ids como texto; no son HTML renderizado.
+    static = re.sub(r"<script\b[^>]*>[\s\S]*?</script>", "", html)
 
     for ref in sorted(local_refs(html)):
         checked["assets"] += 1
         if not os.path.exists(os.path.join(DIST, ref)):
             err(name, "falta el archivo %s" % ref)
 
-    ids = re.findall(r'\bid="([^"]+)"', html)
+    ids = re.findall(r'\bid="([^"]+)"', static)
     dups = sorted({i for i in ids if ids.count(i) > 1})
     if dups:
         err(name, "ids duplicados: %s" % ", ".join(dups))
 
-    imgs = re.findall(r"<img\b[\s\S]*?>", html)
+    imgs = re.findall(r"<img\b[\s\S]*?>", static)
     checked["imgs"] += len(imgs)
     for tag in imgs:
         if not re.search(r'\balt="[^"]+"', tag):
             err(name, "img sin alt: %s" % tag[:70].replace("\n", " "))
 
     # imgs de galería: deben llevar width/height
-    for m in re.finditer(r'<a href="[^"]+" data-fancybox="gallery"[\s\S]*?<img\b[\s\S]*?>', html):
+    for m in re.finditer(r'<a href="[^"]+" data-fancybox="gallery"[\s\S]*?<img\b[\s\S]*?>', static):
         tag = m.group(0)
         if not (re.search(r"\bwidth=\"\d+\"", tag) and re.search(r"\bheight=\"\d+\"", tag)):
             err(name, "foto de galería sin width/height: %s" % re.search(r'src="([^"]+)"', tag).group(1))
@@ -92,7 +95,7 @@ def check_page(name):
         except Exception as e:
             err(name, "JSON-LD %d inválido: %s" % (i, e))
 
-    h1 = len(re.findall(r"<h1\b", html))
+    h1 = len(re.findall(r"<h1\b", static))
     if h1 != 1:
         err(name, "%d <h1> (debe haber exactamente 1)" % h1)
 
@@ -120,12 +123,12 @@ def check_page(name):
     m = re.search(r">\s*(\d+)\s+Fotograf", html)
     if m:
         declared = int(m.group(1))
-        real = len(re.findall(r'<a [^>]*data-fancybox="gallery"', html))
+        real = len(re.findall(r'<a [^>]*data-fancybox="gallery"', static))
         if declared != real:
             err(name, "el contador dice %d pero hay %d fotos en la galería" % (declared, real))
 
     # variantes de cada foto de galería
-    for m in re.finditer(r'<a href="\./assets/([^"]+)" data-fancybox="gallery"', html):
+    for m in re.finditer(r'<a href="\./assets/([^"]+)" data-fancybox="gallery"', static):
         src = m.group(1)
         stem = os.path.splitext(src)[0]
         for size in (400, 800):
