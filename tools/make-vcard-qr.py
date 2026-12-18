@@ -23,7 +23,7 @@ import qrcode
 from qrcode.constants import ERROR_CORRECT_M
 
 NAME = "Viviana Sosa Jaén"
-PHONE = "+5352433818"
+PHONE = "+5352727450"
 WEB = "https://vivianasosajaen.pages.dev"
 
 DARK = "#0A0A0A"

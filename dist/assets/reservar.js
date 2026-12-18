@@ -1,5 +1,5 @@
   // ---------- Datos de la vista previa (propuesta propia, sin precios de la referencia) ----------
-  const WA_NUMBER = "5352433818";
+  const WA_NUMBER = "5352727450";
   const SESIONES = {
     familia:    { label:"Niños y familia",
                   intro:"Una sesión para guardar la risa, los abrazos y esa conexión que solo existe en familia.\n\n**Incluye:**\n✓ Sesión en estudio o exterior\n✓ Fotografías digitales editadas\n✓ Participación de mamá, papá y hermanitos\n✓ Posibilidad de fotos junto a los abuelos\n\n**Precio especial:** a consultar\n\nReserva tu turno con un depósito y asegura tu fecha.\nCupos limitados por temporada." },
@@ -23,26 +23,26 @@
   const INFANTIL = ["familia", "madres-hijas", "ninos", "anitos"];
   for (const k of Object.keys(SESIONES)) delete SESIONES[k];
   SESIONES.boda = { label: "Bodas", intro: "**Ofertas de Bodas**\n\n**Oferta 1 — $120 USD**\n✓ 10 fotos digitales\n✓ 1 ampliación 12x18″\n✓ Maquillaje y peinado profesional incluidos\n✓ Estudio · 2 cambios de vestuario (1 del estudio y 1 del cliente)\n\n**Oferta 2 — $190 USD**\n✓ Álbum personalizado 8x10″ con 15 fotos\n✓ 1 ampliación 12x18″\n✓ Maquillaje y peinado profesional incluidos\n✓ Estudio y exteriores · 2 cambios de vestuario\n✓ Video del making off de la sesión de regalo\n\n**Oferta 3 — $250 USD**\n✓ Photobook 8x10″ con 20 fotos\n✓ 1 ampliación 12x18″\n✓ Maquillaje y peinado profesional incluidos\n✓ Estudio y exteriores · 2 cambios de vestuario\n✓ Video del making off de la sesión de regalo\n\nLa cita se agenda con $30 USD (ver aspectos a conocer)." };
-  SESIONES.quinceanera = { label: "Quinceañeras", intro: "**Ofertas de Quinceañeras**\n\n**Oferta 1 — $90 USD** · 15 fotos digitales · ampliación 12x18″ de regalo\n**Oferta 2 — $180 USD** · Álbum 8x10″ de 20 fotos · ampliación de regalo\n**Oferta 3 — $290 USD** · Photobook 8x12″ de 20 fotos + revista 8x12″ · ampliación 20x24″\n**Golden Exclusive — $380 USD** · Photobook 12x16″ de 25 fotos con caja · revista · lienzo 32x42″\n\nTodas incluyen maquillaje y peinado profesional y locación en estudio o exteriores." };
+  SESIONES.quinceanera = { label: "Quinceañeras", intro: "**Ofertas de Quinceañeras**\n\n**Oferta 1 — $90 USD**\n✓ 15 fotos digitales\n✓ Ampliación 12x18″ de regalo\n✓ Maquillaje y peinado profesional\n✓ 3 vestuarios: 1 traje y 2 cambios en tendencia\n✓ Locación: estudio o exteriores\n\n**Oferta 2 — $180 USD**\n✓ Álbum 8x10″ de 20 fotos\n✓ Ampliación 12x18″ de regalo\n✓ Maquillaje y peinado profesional\n✓ 4 vestuarios: 2 trajes y 2 cambios en tendencia\n✓ Locación: estudio o exteriores\n\n**Oferta 3 — $290 USD**\n✓ Photobook 8x12″ de 20 fotos\n✓ Revista 8x12″ con 10 fotos\n✓ Ampliación 20x24″ de regalo\n✓ Maquillaje y peinado profesional asistido\n✓ 6 vestuarios: 3 trajes y 3 cambios en tendencia\n✓ Locación: estudio y exteriores\n\n**Golden Exclusive — $380 USD**\n✓ Photobook 12x16″ de 25 fotos con caja de protección\n✓ Revista 8x12″ con 15 fotos\n✓ Lienzo enmarcado de 32x42″\n✓ Maquillaje y peinado profesional asistido\n✓ 8 vestuarios: 3 trajes, 3 cambios en tendencia y 2 artísticos\n✓ Regalo Sorpresa\n✓ Locación: estudio y exteriores" };
   SESIONES.maternidad = { label: "Embarazadas", intro: "**Ofertas para embarazadas**\n\n**Oferta 1 — $25 USD** · 5 fotos digitales en estudio · 1 vestuario · maquillaje y peinado\n**Oferta 2 — $35 USD** · 10 fotos digitales · 2 vestuarios · ampliación 12x18″ de regalo\n**Oferta 3 — $55 USD** · 15 fotos impresas 6x8″ · 3 vestuarios · ampliación de regalo\n\nLos bebés de 2 a 11 meses comparten estas mismas ofertas. Para recién nacidos, elige «Newborn»." };
   SESIONES.newborn = { label: "Newborn (recién nacidos)", intro: "**Ofertas Newborn**\n\n**Oferta 1 — $25 USD** · 5 fotos digitales en estudio · solo el bebé · ampliación de regalo\n**Oferta 2 — $45 USD** · 10 fotos impresas 6x8″ con los padres · vestuario para mamá incluido\n**Oferta 3 — $70 USD** · Photobook 8x12″ de 20 fotos con los padres · vestuario para mamá incluido" };
   SESIONES.familia = { label: "Familiares", intro: "**Ofertas Familiares** (hasta 4 personas)\n\n**Digitales — $30 USD** · 5 fotos digitales · 1 vestuario · maquillaje y peinado para mamá y niña grande · ampliación 12x18″ de regalo · estudio\n**Impresas — $50 USD** · 10 fotos impresas 6x8″ · 2 vestuarios · escenografía · ampliación de regalo · estudio o exteriores\n\nTambién hay ofertas de Niños solos, Madres e hijas y Para añitos." };
   SESIONES["madres-hijas"] = { label: "Madres e hijas", intro: "**Ofertas Madres e hijas**\n\n**Digitales — $45 USD** · 10 fotos digitales · 2 vestuarios exclusivos · maquillaje y peinado para madre e hija · ampliación de regalo\n**Impresas — $65 USD** · 15 fotos impresas 6x8″ · 3 vestuarios exclusivos y accesorios · ampliación de regalo" };
   SESIONES.ninos = { label: "Niños solos", intro: "**Ofertas Niños solos**\n\n**Digitales — $25 USD** · 10 fotos digitales · 1 vestuario · escenografía · ampliación 12x18″ de regalo\n**Impresas — $40 USD** · 15 fotos impresas 6x8″ · 3 vestuarios (1 del estudio) · escenografía · ampliación de regalo" };
   SESIONES.anitos = { label: "Cumpleaños infantiles (Para añitos)", intro: "**Ofertas Para añitos**\n\n**Oferta 1 — $60 USD** · 15 fotos digitales · ampliación 12x18″ de regalo\n**Oferta 2 — $100 USD** · Álbum personalizado 6x8″ con 20 fotos · ampliación de regalo\n**Oferta 3 — $150 USD** · Photobook 8x12″ de 20 fotos · ampliación 20x24″ de regalo\n\nMaquillaje y peinado para mamá incluidos. Locación estudio o exteriores." };
-  SESIONES.quinceanero = { label: "Quinceañeros · Ofertas Boys", intro: "**Ofertas Boys para quinceañeros**\n\n**Premium — $60 USD** · 10 fotos digitales · asesoramiento de poses\n**Royal — $130 USD** · Álbum con 10 fotos impresas 8x10″ · asesoramiento de poses\n**Diamante — $190 USD** · Photobook 8x10″ con 20 fotos · asesoramiento de poses\n\nAmpliación 12x18″ de regalo en todas las ofertas." };
+  SESIONES.quinceanero = { label: "Quinceañeros · Ofertas Boys", intro: "**Ofertas Boys para quinceañeros**\n\n**PREMIUM — $60 USD**\n✓ 10 fotos digitales de estudio o exteriores\n✓ Asesoramiento de poses\n✓ 2 cambios de ropa del cliente\n✓ Ampliación 12x18 de regalo\n\n**ROYAL — $130 USD**\n✓ Álbum personalizado con 10 fotos impresas 8x10 (pueden ser estudio y exteriores)\n✓ Asesoramiento de poses\n✓ 4 cambios de ropa del cliente\n✓ Ampliación 12x18 con cuadro\n\n**DIAMANTE — $190 USD**\n✓ Photobook 8x10 con 20 fotos\n✓ Asesoramiento de poses\n✓ 4 cambios de ropa\n✓ Estudio y exteriores\n✓ Ampliación 12x18 con cuadro" };
 
   const OFERTAS_POR_TIPO = {
     boda: [
-      { name: "Oferta 1", precio: "$120 USD", detail: "10 fotos digitales · ampliación 12x18″ · maquillaje y peinado · estudio · 2 cambios de vestuario" },
-      { name: "Oferta 2", precio: "$190 USD", detail: "Álbum 8x10″ con 15 fotos · ampliación · maquillaje y peinado · estudio y exteriores · video making off" },
-      { name: "Oferta 3", precio: "$250 USD", detail: "Photobook 8x10″ con 20 fotos · ampliación · maquillaje y peinado · estudio y exteriores · video making off" }
+      { name: "Oferta 1", precio: "$120 USD", detail: "10 fotos digitales · 1 ampliación 12x18″ · maquillaje y peinado profesional incluidos · estudio · 2 cambios de vestuario: 1 del estudio y 1 del cliente" },
+      { name: "Oferta 2", precio: "$190 USD", detail: "Álbum personalizado 8x10″ con 15 fotos · 1 ampliación 12x18″ · maquillaje y peinado profesional incluidos · estudio y exteriores · 2 cambios de vestuario: 1 del estudio y 1 del cliente · video del making off de la sesión de regalo" },
+      { name: "Oferta 3", precio: "$250 USD", detail: "Photobook 8x10″ con 20 fotos · 1 ampliación 12x18″ · maquillaje y peinado profesional incluidos · estudio y exteriores · 2 cambios de vestuario: 1 del estudio y 1 del cliente · video del making off de la sesión de regalo" }
     ],
     quinceanera: [
-      { name: "Oferta 1", precio: "$90 USD", detail: "15 fotos digitales · ampliación 12x18″ · 3 vestuarios · estudio o exteriores" },
-      { name: "Oferta 2", precio: "$180 USD", detail: "Álbum 8x10″ de 20 fotos · ampliación · 4 vestuarios · estudio o exteriores" },
-      { name: "Oferta 3", precio: "$290 USD", detail: "Photobook 8x12″ de 20 fotos + revista · ampliación 20x24″ · 6 vestuarios" },
-      { name: "Golden Exclusive", precio: "$380 USD", detail: "Photobook 12x16″ de 25 fotos con caja · revista · lienzo 32x42″ · 8 vestuarios · regalo sorpresa" }
+      { name: "Oferta 1", precio: "$90 USD", detail: "15 fotos digitales · ampliación 12x18″ de regalo · maquillaje y peinado profesional · 3 vestuarios: 1 traje y 2 cambios en tendencia · locación: estudio o exteriores" },
+      { name: "Oferta 2", precio: "$180 USD", detail: "Álbum 8x10″ de 20 fotos · ampliación 12x18″ de regalo · maquillaje y peinado profesional · 4 vestuarios: 2 trajes y 2 cambios en tendencia · locación: estudio o exteriores" },
+      { name: "Oferta 3", precio: "$290 USD", detail: "Photobook 8x12″ de 20 fotos · revista 8x12″ con 10 fotos · ampliación 20x24″ de regalo · maquillaje y peinado profesional asistido · 6 vestuarios: 3 trajes y 3 cambios en tendencia · locación: estudio y exteriores" },
+      { name: "Golden Exclusive", precio: "$380 USD", detail: "Photobook 12x16″ de 25 fotos con caja de protección · revista 8x12″ con 15 fotos · lienzo enmarcado de 32x42″ · maquillaje y peinado profesional asistido · 8 vestuarios: 3 trajes, 3 cambios en tendencia y 2 artísticos · regalo sorpresa · locación: estudio y exteriores" }
     ],
     maternidad: [
       { name: "Oferta 1", precio: "$25 USD", detail: "5 fotos digitales en estudio · 1 vestuario · maquillaje y peinado profesional" },
@@ -72,9 +72,9 @@
       { name: "Añitos · Oferta 3", precio: "$150 USD", detail: "Photobook 8x12″ de 20 fotos · maquillaje y peinado para mamá · ampliación 20x24″" }
     ],
     quinceanero: [
-      { name: "Premium", precio: "$60 USD", detail: "10 fotos digitales · asesoramiento de poses · 2 cambios de ropa · ampliación de regalo" },
-      { name: "Royal", precio: "$130 USD", detail: "Álbum con 10 fotos impresas 8x10″ · asesoramiento de poses · 4 cambios de ropa" },
-      { name: "Diamante", precio: "$190 USD", detail: "Photobook 8x10″ con 20 fotos · asesoramiento de poses · 4 cambios de ropa · estudio y exteriores" }
+      { name: "PREMIUM", precio: "$60 USD", detail: "10 fotos digitales de estudio o exteriores · asesoramiento de poses · 2 cambios de ropa del cliente · ampliación 12x18 de regalo" },
+      { name: "ROYAL", precio: "$130 USD", detail: "Álbum personalizado con 10 fotos impresas 8x10 (pueden ser estudio y exteriores) · asesoramiento de poses · 4 cambios de ropa del cliente · ampliación 12x18 con cuadro" },
+      { name: "DIAMANTE", precio: "$190 USD", detail: "Photobook 8x10 con 20 fotos · asesoramiento de poses · 4 cambios de ropa · estudio y exteriores · ampliación 12x18 con cuadro" }
     ]
   };
 
@@ -140,8 +140,11 @@
     const pos = visibleSteps().findIndex(s => s.id === "resumen");
     if (pos > -1) idx = pos;
   } else if (answers.oferta){
-    const pos = visibleSteps().findIndex(s => s.id === "extras");
-    if (pos > -1) idx = pos;
+    const posExtras = visibleSteps().findIndex(s => s.id === "extras");
+    const posDonde = visibleSteps().findIndex(s => s.id === "donde");
+    // Sin paso de extras (p. ej. bodas), se entra directamente en «donde» con la oferta ya marcada.
+    const destino = posExtras > -1 ? posExtras : posDonde;
+    if (destino > -1) idx = destino;
   }
 
   function buildSteps(){
@@ -304,7 +307,12 @@
 
   function ofertaConPrecio(){
     const o = (OFERTAS_POR_TIPO[answers.tipo] || []).find(x => x.name === answers.oferta);
-    return o ? `${o.name} (${o.precio})` : answers.oferta;
+    if (!o) return answers.oferta;
+    // Bodas y quinceañeras: detalle completo de beneficios en resumen/PDF/WhatsApp.
+    if (answers.tipo === "boda" || answers.tipo === "quinceanera" || answers.tipo === "quinceanero") {
+      return `${o.name} (${o.precio}): ${o.detail}`;
+    }
+    return `${o.name} (${o.precio})`;
   }
 
   function summaryRows(){
@@ -330,7 +338,7 @@
     return `<div class="summary"><ul>` +
       summaryRows().map(([k,v]) => `<li><strong>${esc(k)}:</strong> ${esc(v)}</li>`).join("") +
       `</ul></div>
-      <p class="fine">En este diseño, <strong>no se guarda nada en un servidor</strong>: al pulsar el botón, tu resumen viaja en el mensaje de WhatsApp hacia el teléfono de Viviana (+53 5243 3818). Así no necesitas cuenta de Typeform ni pagar suscripciones.</p>
+      <p class="fine">En este diseño, <strong>no se guarda nada en un servidor</strong>: al pulsar el botón, tu resumen viaja en el mensaje de WhatsApp hacia el teléfono de Viviana (+53 52727450). Así no necesitas cuenta de Typeform ni pagar suscripciones.</p>
       <p id="pdf-status" class="sr-only" role="status" aria-live="polite"></p>
       <div class="actions" style="margin-top:22px">
         <a class="btn-primary" id="wa-send" target="_blank" rel="noopener noreferrer" href="#">Enviar por WhatsApp <span aria-hidden="true">→</span></a>
@@ -410,7 +418,7 @@
     doc.setDrawColor(...DORADO); doc.setLineWidth(0.5);
     doc.line(18, 269, 192, 269);
     doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(...GRIS);
-    doc.text(clean("Viviana Sosa Jaén Fotografía · +53 5243 3818 · vivianasosajaen.pages.dev"), 105, 276, { align: "center" });
+    doc.text(clean("Viviana Sosa Jaén Fotografía · +53 52727450 · vivianasosajaen.pages.dev"), 105, 276, { align: "center" });
     doc.setFont("times", "italic"); doc.setFontSize(10); doc.setTextColor(...DORADO_OSC);
     doc.text(clean("Donde la luz crea recuerdos que duran para siempre"), 105, 284, { align: "center" });
     doc.save("solicitud-viviana-sosa-jaen.pdf");

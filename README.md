@@ -4,7 +4,7 @@ Sitio web oficial del portafolio fotográfico de **Viviana Sosa Jaén** (Matanza
 
 - **Sitio publicado:** https://vivianasosajaen.pages.dev
 - **Dominio canónico:** `https://vivianasosajaen.pages.dev` (lo usan los `canonical`, `og:url`, JSON-LD y sitemaps)
-- **WhatsApp:** +53 5243 3818 → `https://wa.me/5352433818`
+- **WhatsApp:** +53 52727450 → `https://wa.me/5352727450`
 - **Idioma:** español (`<html lang="es">`)
 
 ---
@@ -112,7 +112,7 @@ Enlaces internos siempre con la URL sin extensión (`/servicios`, `/contact`, `/
 
 Navegación principal (idéntica en las 9 páginas): **PORTAFOLIO** `/` · **SOBRE MÍ** `/about_me` · **SERVICIOS** `/servicios` · **CONTACTO** `/contact`. En una página hija, su enlace del menú **no** lleva `aria-current="page"` (solo la página exacta lo lleva).
 
-El formulario de contacto no envía correos: un script de `contact.html` toma `nombre`, `asunto` y `mensaje`, arma un texto y abre `wa.me/5352433818` en una pestaña nueva.
+El formulario de contacto no envía correos: un script de `contact.html` toma `nombre`, `asunto` y `mensaje`, arma un texto y abre `wa.me/5352727450` en una pestaña nueva.
 
 ---
 
@@ -428,7 +428,7 @@ El sitio usa una arquitectura de silo: **portada → servicios → landing temá
 5. Añade JSON-LD: `Service` (con `areaServed`), `BreadcrumbList` y, si hay preguntas frecuentes visibles, `FAQPage` con las respuestas idénticas.
 6. Migas de pan visibles (`Inicio / Servicios / …`) y enlaces de vuelta a `/servicios` y `/contact`.
 7. Galería: idealmente 5 fotos con variantes `-400w` / `-800w`, `srcset`, `sizes`, `alt` y `data-fancybox="gallery"` (requiere Fancybox en el `<head>` y el script de `Fancybox.bind` antes de `</body>`).
-8. CTA final a WhatsApp (`wa.me/5352433818?text=…`) con mensaje precargado y urlencoded, `target="_blank"`, `rel="noopener noreferrer"` y la nota `sr-only` de pestaña nueva.
+8. CTA final a WhatsApp (`wa.me/5352727450?text=…`) con mensaje precargado y urlencoded, `target="_blank"`, `rel="noopener noreferrer"` y la nota `sr-only` de pestaña nueva.
 9. Añade la URL a `dist/sitemap.xml` (con `<lastmod>`, `changefreq` y `priority` 0.9) y las imágenes a `dist/sitemap-images.xml`.
 10. Enlázala desde `/servicios` con el enlace inline «Ver galería completa →» bajo el botón de WhatsApp de su sección (patrón ya usado para quinceañeras, bodas, maternidad y retratos editoriales).
 11. Ejecuta `npm run build:css`, `python tools/check-site.py` y una revisión de accesibilidad con axe (0 violaciones en claro y oscuro).
