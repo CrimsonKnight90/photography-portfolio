@@ -396,7 +396,7 @@
     summaryRows().forEach((r, i) => {
       const k = clean(r[0]), v = clean(r[1]);
       doc.setFont("helvetica", "normal"); doc.setFontSize(10);
-      const lineas = doc.splitTextToSize(v, 110);
+      const lineas = doc.splitTextToSize(v, 105); // ancho útil: 210 − margen der. 18 − x valor 87;
       const filaH = 8 + (lineas.length - 1) * 5;
       if (y + filaH > 258) { doc.addPage(); y = 18; }
       if (i % 2 === 0) { doc.setFillColor(251, 245, 234); doc.rect(18, y - 5.5, 174, filaH, "F"); }
