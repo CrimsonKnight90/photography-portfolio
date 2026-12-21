@@ -158,26 +158,26 @@ a[data-fancybox="gallery"] img {
   --vsf-cta-gold-hover-ink: #FFFFFF;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --vsf-page: #0A0A0A;
-    --vsf-card-bg: #141413;
-    --vsf-card-line: #3A3326;
-    --vsf-ink: #FAFAF8;
-    --vsf-muted: #C9C1B0;
-    --vsf-gold-dark: #E3CFA3;
-    --vsf-gold-deep: #8A6A2F;
-    --vsf-gold-light: #E3CFA3;
-    --vsf-glass: rgba(10, 10, 10, 0.45);
-    --vsf-chip-bg: #1A1917;
-    --vsf-cta-line-border: #FAFAF8;
-    --vsf-cta-line-ink: #FAFAF8;
-    --vsf-cta-line-hover-bg: #C5A059;
-    --vsf-cta-line-hover-border: #C5A059;
-    --vsf-cta-line-hover-ink: #0A0A0A;
-    --vsf-cta-gold-hover-bg: #8A6A2F;
-    --vsf-cta-gold-hover-ink: #FFFFFF;
-  }
+/* Oscuro gobernado por la clase .dark (toggle manual); el FOUC la fija antes
+ * de pintar siguiendo localStorage o la preferencia del sistema. */
+html.dark {
+  --vsf-page: #0A0A0A;
+  --vsf-card-bg: #141413;
+  --vsf-card-line: #3A3326;
+  --vsf-ink: #FAFAF8;
+  --vsf-muted: #C9C1B0;
+  --vsf-gold-dark: #E3CFA3;
+  --vsf-gold-deep: #8A6A2F;
+  --vsf-gold-light: #E3CFA3;
+  --vsf-glass: rgba(10, 10, 10, 0.45);
+  --vsf-chip-bg: #1A1917;
+  --vsf-cta-line-border: #FAFAF8;
+  --vsf-cta-line-ink: #FAFAF8;
+  --vsf-cta-line-hover-bg: #C5A059;
+  --vsf-cta-line-hover-border: #C5A059;
+  --vsf-cta-line-hover-ink: #0A0A0A;
+  --vsf-cta-gold-hover-bg: #8A6A2F;
+  --vsf-cta-gold-hover-ink: #FFFFFF;
 }
 
 .vsf-ofertas {
@@ -570,4 +570,285 @@ a[data-fancybox="gallery"] img {
   font-weight: 500;
   font-display: swap;
   src: url(assets/inter-500-normal.woff2) format('woff2');
+}
+
+/* === Toggle switch (adaptado de Uiverse.io por Galahhad) ===
+ * --toggle-size es la base tipográfica del sistema em de la referencia:
+ * con 12px la pastilla mide 67,5 × 30px y el sol/luna ≈ 25,5px (tamaño de cabecera). */
+.theme-switch {
+  --toggle-size: 12px;
+  --container-width: 5.625em;
+  --container-height: 2.5em;
+  --container-radius: 6.25em;
+  --container-light-bg: #3D7EAE;
+  --container-night-bg: #0A0A0A;
+  --circle-container-diameter: 3.375em;
+  --sun-moon-diameter: 2.125em;
+  --sun-bg: #C5A059;
+  --moon-bg: #E9E1CC;
+  --spot-color: #C4B998;
+  --circle-container-offset: calc((var(--circle-container-diameter) - var(--container-height)) / 2 * -1);
+  --stars-color: #E3CFA3;
+  --clouds-color: #F3FDFF;
+  --back-clouds-color: #AACADF;
+  --transition: .5s cubic-bezier(0, -0.02, 0.4, 1.25);
+  --circle-transition: .3s cubic-bezier(0, -0.02, 0.35, 1.17);
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Sin el <label> a propósito: un margin:0 sin capas anularía las utilidades
+ * de Tailwind (ml-*, mt-*) que lo posicionan en cada sitio del header. */
+.theme-switch *,
+.theme-switch *::before,
+.theme-switch *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-size: var(--toggle-size);
+}
+
+.theme-switch__container {
+  width: var(--container-width);
+  height: var(--container-height);
+  background-color: var(--container-light-bg);
+  border-radius: var(--container-radius);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0em -0.062em 0.062em rgba(0, 0, 0, 0.25), 0em 0.062em 0.125em rgba(255, 255, 255, 0.94);
+  transition: var(--transition);
+  position: relative;
+}
+
+.theme-switch__container::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  box-shadow: 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset, 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset;
+  border-radius: var(--container-radius);
+}
+
+/* Checkbox visually-hidden (nunca display:none: debe ser enfocable con Tab). */
+.theme-switch__checkbox {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.theme-switch__checkbox:focus-visible + .theme-switch__container {
+  outline: 2px solid var(--vsf-gold-dark);
+  outline-offset: 2px;
+}
+
+.theme-switch__circle-container {
+  width: var(--circle-container-diameter);
+  height: var(--circle-container-diameter);
+  background-color: rgba(255, 255, 255, 0.1);
+  position: absolute;
+  left: var(--circle-container-offset);
+  top: var(--circle-container-offset);
+  border-radius: var(--container-radius);
+  box-shadow: inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), 0 0 0 0.625em rgba(255, 255, 255, 0.1), 0 0 0 1.25em rgba(255, 255, 255, 0.1);
+  display: flex;
+  transition: var(--circle-transition);
+  pointer-events: none;
+}
+
+.theme-switch__sun-moon-container {
+  pointer-events: auto;
+  position: relative;
+  z-index: 2;
+  width: var(--sun-moon-diameter);
+  height: var(--sun-moon-diameter);
+  margin: auto;
+  border-radius: var(--container-radius);
+  background-color: var(--sun-bg);
+  box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #a1872a inset;
+  filter: drop-shadow(0.062em 0.125em 0.125em rgba(0, 0, 0, 0.25)) drop-shadow(0em 0.062em 0.125em rgba(0, 0, 0, 0.25));
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.theme-switch__moon {
+  transform: translateX(100%);
+  width: 100%;
+  height: 100%;
+  background-color: var(--moon-bg);
+  border-radius: inherit;
+  box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #969696 inset;
+  transition: var(--transition);
+  position: relative;
+}
+
+.theme-switch__spot {
+  position: absolute;
+  top: 0.75em;
+  left: 0.312em;
+  width: 0.75em;
+  height: 0.75em;
+  border-radius: var(--container-radius);
+  background-color: var(--spot-color);
+  box-shadow: 0em 0.0312em 0.062em rgba(0, 0, 0, 0.25) inset;
+}
+
+.theme-switch__spot:nth-of-type(2) {
+  width: 0.375em;
+  height: 0.375em;
+  top: 0.937em;
+  left: 1.375em;
+}
+
+.theme-switch__spot:nth-last-of-type(3) {
+  width: 0.25em;
+  height: 0.25em;
+  top: 0.312em;
+  left: 0.812em;
+}
+
+.theme-switch__clouds {
+  width: 1.25em;
+  height: 1.25em;
+  background-color: var(--clouds-color);
+  border-radius: var(--container-radius);
+  position: absolute;
+  bottom: -0.625em;
+  left: 0.312em;
+  box-shadow: 0.937em 0.312em var(--clouds-color), -0.312em -0.312em var(--back-clouds-color), 1.437em 0.375em var(--clouds-color), 0.5em -0.125em var(--back-clouds-color), 2.187em 0 var(--clouds-color), 1.25em -0.062em var(--back-clouds-color), 2.937em 0.312em var(--clouds-color), 2em -0.312em var(--back-clouds-color), 3.625em -0.062em var(--clouds-color), 2.625em 0em var(--back-clouds-color), 4.5em -0.312em var(--clouds-color), 3.375em -0.437em var(--back-clouds-color), 4.625em -1.75em 0 0.437em var(--clouds-color), 4em -0.625em var(--back-clouds-color), 4.125em -2.125em 0 0.437em var(--back-clouds-color);
+  transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
+}
+
+.theme-switch__stars-container {
+  position: absolute;
+  color: var(--stars-color);
+  top: -100%;
+  left: 0.312em;
+  width: 2.75em;
+  height: auto;
+  transition: var(--transition);
+}
+
+/* Estados (:checked = tema oscuro) */
+.theme-switch__checkbox:checked + .theme-switch__container {
+  background-color: var(--container-night-bg);
+}
+
+.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__circle-container {
+  left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter));
+}
+
+/* El desplazamiento en hover de la referencia se engancha al label
+ * (el checkbox invisible cubre la pastilla y es quien recibe el puntero). */
+.theme-switch:hover .theme-switch__circle-container {
+  left: calc(var(--circle-container-offset) + 0.187em);
+}
+
+.theme-switch:hover .theme-switch__checkbox:checked + .theme-switch__container .theme-switch__circle-container {
+  left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter) - 0.187em);
+}
+
+.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__moon {
+  transform: translate(0);
+}
+
+.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__clouds {
+  bottom: -4.062em;
+}
+
+.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__stars-container {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* === Esquema de color según el tema activo === */
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* === Transición circular de tema (View Transitions API) ===
+ * Acotado a html.theme-transitioning: no afecta a la navegación automática
+ * (@view-transition { navigation: auto; } del inicio de este archivo), que
+ * sigue haciendo su crossfade entre páginas. */
+:root.theme-transitioning::view-transition-old(root),
+:root.theme-transitioning::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root.theme-transitioning::view-transition-old(root) {
+  z-index: 1;
+}
+
+:root.theme-transitioning::view-transition-new(root) {
+  z-index: 9999;
+}
+
+:root.theme-transitioning.shrinking::view-transition-old(root) {
+  z-index: 9999;
+}
+
+:root.theme-transitioning.shrinking::view-transition-new(root) {
+  z-index: 1;
+}
+
+/* Congela las transiciones secundarias mientras dura el círculo,
+ * excepto las del propio switch (su animación interna debe verse). */
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: none !important;
+}
+
+html.theme-transitioning .theme-switch__circle-container {
+  transition: var(--circle-transition) !important;
+}
+
+html.theme-transitioning .theme-switch__container,
+html.theme-transitioning .theme-switch__sun-moon-container,
+html.theme-transitioning .theme-switch__moon,
+html.theme-transitioning .theme-switch__clouds,
+html.theme-transitioning .theme-switch__stars-container {
+  transition: var(--transition) !important;
+}
+
+/* Contracción (oscuro → claro): el snapshot viejo tapa el toggle hasta el
+ * final del círculo (750ms), así que la morph luna→sol se retrasa hasta que
+ * la transición termina y se ve entera sobre la página ya clara. */
+html.theme-transitioning.shrinking .theme-switch__circle-container,
+html.theme-transitioning.shrinking .theme-switch__container,
+html.theme-transitioning.shrinking .theme-switch__sun-moon-container,
+html.theme-transitioning.shrinking .theme-switch__moon,
+html.theme-transitioning.shrinking .theme-switch__clouds,
+html.theme-transitioning.shrinking .theme-switch__stars-container {
+  transition-delay: 750ms !important;
+}
+
+/* === Movimiento reducido: sin animación del switch ni circular === */
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch__container,
+  .theme-switch__circle-container,
+  .theme-switch__sun-moon-container,
+  .theme-switch__moon,
+  .theme-switch__clouds,
+  .theme-switch__stars-container {
+    transition: none !important;
+  }
+
+  :root.theme-transitioning::view-transition-old(root),
+  :root.theme-transitioning::view-transition-new(root) {
+    animation: none !important;
+  }
 }

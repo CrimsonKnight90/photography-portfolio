@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: 'class',
   content: [
     "./*.html",           // Para el index.html en la raíz
     "./dist/**/*.html",   // Para about_me.html y contact.html en dist/
