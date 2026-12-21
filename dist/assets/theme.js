@@ -7,6 +7,10 @@
   var STORAGE_KEY = 'viviana-theme';
   var root = document.documentElement;
   var busy = false;
+  /* Posicion de scroll capturada justo antes de activar el switch (el foco
+   * sobre el checkbox recortado dispara un scrollIntoView suave por el
+   * scroll-behavior del <html> que mueve la pagina durante la transicion). */
+  var savedScroll = null;
 
   function isDark() {
     return root.classList.contains('dark');
@@ -48,10 +52,18 @@
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
 
-  function animateTheme(cb, toDark) {
+  function restoreScroll(pos) {
+    if (pos) window.scrollTo({ left: pos.x, top: pos.y, behavior: 'instant' });
+  }
+
+  function animateTheme(cb, toDark, restorePos) {
     /* La clase va ANTES de medir: getBoundingClientRect() fuerza un recalc
      * que dispararía las transiciones del switch sin el retraso de la
      * contracción aplicado (ver CSS .shrinking). */
+    /* Cancela el scroll suave del foco antes del snapshot de la View
+     * Transition: la pagina queda en su sitio durante todo el circulo. */
+    restoreScroll(restorePos);
+
     busy = true;
     root.classList.add('theme-transitioning');
     if (!toDark) root.classList.add('shrinking');
@@ -70,6 +82,14 @@
     });
 
     transition.ready.then(function () {
+      /* Snapshot sin desplazamientos residuales: transform none forzado
+       * via WAAPI en los tres pseudo-elementos antes del circulo. */
+      ['::view-transition-image-pair(root)', '::view-transition-old(root)', '::view-transition-new(root)'].forEach(function (pseudo) {
+        try {
+          root.animate({ transform: 'none' }, { duration: 750, pseudoElement: pseudo });
+        } catch (e) {}
+      });
+
       var clipPath = [
         'circle(0px at ' + x + 'px ' + y + 'px)',
         'circle(' + endRadius + 'px at ' + x + 'px ' + y + 'px)'
@@ -86,6 +106,7 @@
     }).catch(function () {});
 
     transition.finished.catch(function () {}).finally(function () {
+      restoreScroll(restorePos);
       root.classList.remove('theme-transitioning', 'shrinking');
       busy = false;
       syncToggles(isDark());
@@ -101,26 +122,44 @@
     var list = document.querySelectorAll('.theme-switch__checkbox');
     for (var i = 0; i < list.length; i++) {
       (function (cb) {
+        /* Capturar la posicion antes del foco/scroll que provoca el clic.
+         * En el <label> (no en el checkbox): el clic cae en la pastilla,
+         * hermana del checkbox visually-hidden de 1px, y el evento
+         * burbujea hasta el label antes de que el checkbox reciba el foco. */
+        var labelEl = cb.closest('.theme-switch');
+        if (labelEl) {
+          labelEl.addEventListener('pointerdown', function () {
+            savedScroll = { x: window.scrollX, y: window.scrollY };
+          });
+        }
+
         cb.addEventListener('change', function () {
+          var restorePos = savedScroll;
+          savedScroll = null;
           if (busy) {
             /* Durante la View Transition manda el estado visual previo
              * a la contracción/expansión en curso. */
             var visual = !isDark();
             cb.checked = visual;
             cb.setAttribute('aria-checked', visual ? 'true' : 'false');
+            restoreScroll(restorePos);
             return;
           }
           var toDark = cb.checked;
           if (prefersReducedMotion() || !document.startViewTransition) {
             applyTheme(toDark);
+            restoreScroll(restorePos);
             return;
           }
-          animateTheme(cb, toDark);
+          animateTheme(cb, toDark, restorePos);
         });
 
         /* Espacio ya alterna el checkbox de forma nativa; Enter se suma
          * porque un switch debe poder activarse también con Enter. */
         cb.addEventListener('keydown', function (event) {
+          if (event.key === ' ' || event.key === 'Enter') {
+            savedScroll = { x: window.scrollX, y: window.scrollY };
+          }
           if (event.key === 'Enter') {
             event.preventDefault();
             cb.click();

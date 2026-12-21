@@ -782,9 +782,11 @@ html.dark {
  * Acotado a html.theme-transitioning: no afecta a la navegación automática
  * (@view-transition { navigation: auto; } del inicio de este archivo), que
  * sigue haciendo su crossfade entre páginas. */
+:root.theme-transitioning::view-transition-image-pair(root),
 :root.theme-transitioning::view-transition-old(root),
 :root.theme-transitioning::view-transition-new(root) {
-  animation: none;
+  transform: none !important;
+  animation: none !important;
   mix-blend-mode: normal;
 }
 
@@ -847,8 +849,10 @@ html.theme-transitioning.shrinking .theme-switch__stars-container {
     transition: none !important;
   }
 
+  :root.theme-transitioning::view-transition-image-pair(root),
   :root.theme-transitioning::view-transition-old(root),
   :root.theme-transitioning::view-transition-new(root) {
+    transform: none !important;
     animation: none !important;
   }
 }
