@@ -769,76 +769,86 @@ html.dark {
   transform: translateY(-50%);
 }
 
-/* === Esquema de color según el tema activo === */
+/* === Esquema de color según el tema activo ===
+ * El fondo viaja DENTRO de html (y por tanto dentro de ambos snapshots de la
+ * View Transition): si sólo viviera en el body, se propagaría al canvas del
+ * UA, que no queda congelado y repintaría de negro antes del círculo. */
 html {
   color-scheme: light;
+  background-color: var(--vsf-page);
 }
 
 html.dark {
   color-scheme: dark;
 }
 
-/* === Transición circular de tema (View Transitions API) ===
- * Acotado a html.theme-transitioning: no afecta a la navegación automática
- * (@view-transition { navigation: auto; } del inicio de este archivo), que
- * sigue haciendo su crossfade entre páginas. */
-:root.theme-transitioning::view-transition-image-pair(root),
-:root.theme-transitioning::view-transition-old(root),
-:root.theme-transitioning::view-transition-new(root) {
-  transform: none !important;
-  animation: none !important;
-  mix-blend-mode: normal;
+/* === Revelado Radial de tema ============================================
+   La animación se declara aquí, no en JS: el navegador la adjunta al crear
+   el pseudo-árbol, así el primer frame ya nace con el círculo cerrado.
+   Registrarla desde JS (ready.then + root.animate) reintroduce un frame
+   con el snapshot nuevo entero: ese era el flash.
+   --vt-x / --vt-y / --vt-r las fija theme.js antes de startViewTransition. */
+:root.theme-transitioning {
+  --vt-duration: 620ms;
+  --vt-ease: cubic-bezier(.22, .61, .21, 1);
 }
-
+:root.theme-transitioning::view-transition-group(root) {
+  animation: none;
+}
+:root.theme-transitioning::view-transition-image-pair(root) {
+  isolation: auto;
+}
 :root.theme-transitioning::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
   z-index: 1;
 }
-
 :root.theme-transitioning::view-transition-new(root) {
-  z-index: 9999;
+  mix-blend-mode: normal;
+  z-index: 2;
+  animation: vt-reveal var(--vt-duration) var(--vt-ease) both;
+}
+/* El ramp de opacidad en el primer tercio suaviza el borde del círculo:
+   el tema nuevo emerge en vez de recortarse con un canto duro. */
+@keyframes vt-reveal {
+  from {
+    clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%));
+    opacity: 0;
+  }
+  35% { opacity: 1; }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%));
+    opacity: 1;
+  }
 }
 
-:root.theme-transitioning.shrinking::view-transition-old(root) {
-  z-index: 9999;
+/* Degradación sin View Transitions: fundido progresivo de color real,
+   no un salto. Se aplica sólo durante el cambio y se retira al terminar. */
+:root.theme-fading,
+:root.theme-fading *,
+:root.theme-fading *::before,
+:root.theme-fading *::after {
+  transition: background-color 380ms ease, color 380ms ease,
+              border-color 380ms ease, fill 380ms ease,
+              stroke 380ms ease, box-shadow 380ms ease !important;
 }
 
-:root.theme-transitioning.shrinking::view-transition-new(root) {
-  z-index: 1;
+@media (prefers-reduced-motion: reduce) {
+  :root.theme-transitioning::view-transition-old(root),
+  :root.theme-transitioning::view-transition-new(root) {
+    animation: none;
+  }
+  :root.theme-fading,
+  :root.theme-fading *,
+  :root.theme-fading *::before,
+  :root.theme-fading *::after {
+    transition: none !important;
+  }
 }
 
-/* Congela las transiciones secundarias mientras dura el círculo,
- * excepto las del propio switch (su animación interna debe verse). */
-html.theme-transitioning *,
-html.theme-transitioning *::before,
-html.theme-transitioning *::after {
-  transition: none !important;
-}
-
-html.theme-transitioning .theme-switch__circle-container {
-  transition: var(--circle-transition) !important;
-}
-
-html.theme-transitioning .theme-switch__container,
-html.theme-transitioning .theme-switch__sun-moon-container,
-html.theme-transitioning .theme-switch__moon,
-html.theme-transitioning .theme-switch__clouds,
-html.theme-transitioning .theme-switch__stars-container {
-  transition: var(--transition) !important;
-}
-
-/* Contracción (oscuro → claro): el snapshot viejo tapa el toggle hasta el
- * final del círculo (750ms), así que la morph luna→sol se retrasa hasta que
- * la transición termina y se ve entera sobre la página ya clara. */
-html.theme-transitioning.shrinking .theme-switch__circle-container,
-html.theme-transitioning.shrinking .theme-switch__container,
-html.theme-transitioning.shrinking .theme-switch__sun-moon-container,
-html.theme-transitioning.shrinking .theme-switch__moon,
-html.theme-transitioning.shrinking .theme-switch__clouds,
-html.theme-transitioning.shrinking .theme-switch__stars-container {
-  transition-delay: 750ms !important;
-}
-
-/* === Movimiento reducido: sin animación del switch ni circular === */
+/* === Movimiento reducido: sin animación del switch ===
+ * (El revelado radial y el fundido tienen su propia anulación de
+ * movimiento reducido en el bloque "Revelado Radial de tema".) */
 @media (prefers-reduced-motion: reduce) {
   .theme-switch__container,
   .theme-switch__circle-container,
@@ -847,12 +857,5 @@ html.theme-transitioning.shrinking .theme-switch__stars-container {
   .theme-switch__clouds,
   .theme-switch__stars-container {
     transition: none !important;
-  }
-
-  :root.theme-transitioning::view-transition-image-pair(root),
-  :root.theme-transitioning::view-transition-old(root),
-  :root.theme-transitioning::view-transition-new(root) {
-    transform: none !important;
-    animation: none !important;
   }
 }

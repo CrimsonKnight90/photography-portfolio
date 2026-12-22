@@ -1,12 +1,29 @@
 /* Toggle de tema claro/oscuro: persistencia, sincronizacion de los 3
- * switches por pagina y animacion circular con View Transitions API.
+ * switches por pagina y "Revelado Radial" con View Transitions API.
  * El FOUC inline del <head> ya fijo la clase .dark inicial; este script
- * solo sincroniza el estado y escucha los cambios. */
+ * solo sincroniza el estado y escucha los cambios.
+ *
+ * La animacion del circulo NO se registra desde JS: vive en el stylesheet
+ * (@keyframes vt-reveal sobre ::view-transition-new(root), acotada a
+ * .theme-transitioning). El navegador la adjunta en el mismo instante en
+ * que crea el pseudo-arbol, asi el primer frame ya nace con el circulo
+ * cerrado. Cualquier root.animate() dentro de transition.ready.then()
+ * reabre una carrera con el primer frame compuesto — un frame con el
+ * snapshot nuevo entero es justo el flash que se persigue eliminar. */
 (function () {
   'use strict';
   var STORAGE_KEY = 'viviana-theme';
   var root = document.documentElement;
-  var busy = false;
+  var VT_DURATION = 620; /* sincronizado con --vt-duration del CSS (input.css) */
+
+  /* Transicion activa (patron "settle"): referencia + tema objetivo. Un
+   * booleano no basta como guarda porque entre startViewTransition() y la
+   * ejecucion del callback el DOM aun muestra el tema viejo; con la
+   * referencia se puede asentar la previa (skipTransition + applyTheme de
+   * su objetivo) y arrancar la nueva desde un estado real y estable. */
+  var activeTransition = null;
+  var activeTarget = null;
+
   /* Posicion de scroll capturada justo antes de activar el switch (el foco
    * sobre el checkbox recortado dispara un scrollIntoView suave por el
    * scroll-behavior del <html> que mueve la pagina durante la transicion). */
@@ -56,20 +73,51 @@
     if (pos) window.scrollTo({ left: pos.x, top: pos.y, behavior: 'instant' });
   }
 
+  /* Las custom properties del origen se limpian SIEMPRE al terminar (o al
+   * asentarse) para no dejar --vt-* huerfanas en <html>. */
+  function clearVTVars() {
+    root.style.removeProperty('--vt-x');
+    root.style.removeProperty('--vt-y');
+    root.style.removeProperty('--vt-r');
+  }
+
+  /* Asienta la transicion en curso antes de iniciar otra: la salta y fuerza
+   * el DOM a su objetivo, de modo que el snapshot viejo siempre se capture
+   * desde un estado real ya aplicado (origen del flash intermitente).
+   * No persiste: el objetivo de esta transicion es el del toggle que la
+   * origino, y ese toggle ya persistira su propio destino. */
+  function settleActive() {
+    if (!activeTransition) return;
+    try { activeTransition.skipTransition(); } catch (e) {}
+    if (activeTarget !== null) applyTheme(activeTarget, false);
+    activeTransition = null;
+    activeTarget = null;
+    root.classList.remove('theme-transitioning');
+    clearVTVars();
+  }
+
+  /* Degradacion sin View Transitions: .theme-fading (CSS) aplica un fundido
+   * de color progresivo de ~380ms a todo el arbol en vez de un salto. Se
+   * retira a los 420ms (margen sobre los 380ms de la transicion). */
+  function fadeTheme(toDark, restorePos) {
+    root.classList.add('theme-fading');
+    applyTheme(toDark);
+    restoreScroll(restorePos);
+    window.setTimeout(function () {
+      root.classList.remove('theme-fading');
+    }, 420);
+  }
+
   function animateTheme(cb, toDark, restorePos) {
-    /* La clase va ANTES de medir: getBoundingClientRect() fuerza un recalc
-     * que dispararía las transiciones del switch sin el retraso de la
-     * contracción aplicado (ver CSS .shrinking). */
-    /* Cancela el scroll suave del foco antes del snapshot de la View
-     * Transition: la pagina queda en su sitio durante todo el circulo. */
+    /* El scroll suavizado que provoca el foco se cancela ANTES de capturar:
+     * la pagina queda en su sitio durante todo el revelado. */
     restoreScroll(restorePos);
 
-    busy = true;
-    root.classList.add('theme-transitioning');
-    if (!toDark) root.classList.add('shrinking');
-
+    /* Origen del circulo: centro del switch activado. El radio final es la
+     * distancia a la esquina mas lejana del viewport. */
     var label = cb.closest('.theme-switch');
-    var rect = label ? label.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 };
+    var rect = label ? label.getBoundingClientRect()
+                     : { left: 0, top: 0, width: 0, height: 0 };
     var x = rect.left + rect.width / 2;
     var y = rect.top + rect.height / 2;
     var endRadius = Math.hypot(
@@ -77,41 +125,45 @@
       Math.max(y, window.innerHeight - y)
     );
 
-    var transition = document.startViewTransition(function () {
-      applyTheme(toDark);
-    });
+    /* Origen y radio viajan al CSS ANTES de capturar: las custom properties
+     * se heredan al pseudo-arbol y la animacion nace ya con sus valores. */
+    root.style.setProperty('--vt-x', x + 'px');
+    root.style.setProperty('--vt-y', y + 'px');
+    root.style.setProperty('--vt-r', endRadius + 'px');
+    root.classList.add('theme-transitioning');
 
-    transition.ready.then(function () {
-      /* Snapshot sin desplazamientos residuales: transform none forzado
-       * via WAAPI en los tres pseudo-elementos antes del circulo. */
-      ['::view-transition-image-pair(root)', '::view-transition-old(root)', '::view-transition-new(root)'].forEach(function (pseudo) {
-        try {
-          root.animate({ transform: 'none' }, { duration: 750, pseudoElement: pseudo });
-        } catch (e) {}
+    var transition;
+    try {
+      /* La mutacion del tema ocurre SOLO dentro del callback: es el unico
+       * punto en que el navegador captura los snapshots viejo/nuevo. */
+      transition = document.startViewTransition(function () {
+        applyTheme(toDark);
       });
+    } catch (e) {
+      /* Sin captura posible: se retira el revelado y se degrada al fundido. */
+      root.classList.remove('theme-transitioning');
+      clearVTVars();
+      fadeTheme(toDark, restorePos);
+      return;
+    }
+    activeTransition = transition;
+    activeTarget = toDark;
 
-      var clipPath = [
-        'circle(0px at ' + x + 'px ' + y + 'px)',
-        'circle(' + endRadius + 'px at ' + x + 'px ' + y + 'px)'
-      ];
-      root.animate(
-        { clipPath: toDark ? clipPath : clipPath.slice().reverse() },
-        {
-          duration: 750,
-          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-          fill: toDark ? 'none' : 'forwards',
-          pseudoElement: toDark ? '::view-transition-new(root)' : '::view-transition-old(root)'
-        }
-      );
-    }).catch(function () {});
-
-    transition.finished.catch(function () {}).finally(function () {
+    /* Sin registro de animaciones desde JS: el CSS ya las adjunto
+     * (vt-reveal con fill 'both' sobre ::view-transition-new(root)). */
+    var cleanup = function () {
+      if (activeTransition !== transition) return; /* hay una mas nueva: manda ella */
+      activeTransition = null;
+      activeTarget = null;
       restoreScroll(restorePos);
-      root.classList.remove('theme-transitioning', 'shrinking');
-      busy = false;
+      root.classList.remove('theme-transitioning');
+      clearVTVars();
       syncToggles(isDark());
       updateMeta(isDark());
-    });
+    };
+    /* finished RECHAZA al saltar la transicion: se manejan ambos caminos
+     * explicitamente; un .finally sin catch produiria unhandled rejection. */
+    transition.finished.then(cleanup, cleanup);
   }
 
   function init() {
@@ -136,19 +188,30 @@
         cb.addEventListener('change', function () {
           var restorePos = savedScroll;
           savedScroll = null;
-          if (busy) {
-            /* Durante la View Transition manda el estado visual previo
-             * a la contracción/expansión en curso. */
-            var visual = !isDark();
-            cb.checked = visual;
-            cb.setAttribute('aria-checked', visual ? 'true' : 'false');
+          /* La intencion del usuario se lee ANTES de asentar: el settle
+           * aplica el objetivo previo y su syncToggles() reescribe este
+           * mismo checkbox; leido despues, el clic quedaria enmascarado. */
+          var toDark = cb.checked;
+
+          settleActive(); /* el estado queda asentado antes de decidir */
+
+          if (toDark === isDark()) {
+            /* No hay cambio real: solo se resincronizan los 3 switches y
+             * se devuelve el scroll por si el foco lo movio. */
+            syncToggles(toDark);
             restoreScroll(restorePos);
             return;
           }
-          var toDark = cb.checked;
-          if (prefersReducedMotion() || !document.startViewTransition) {
-            applyTheme(toDark);
-            restoreScroll(restorePos);
+          if (prefersReducedMotion() || typeof document.startViewTransition !== 'function') {
+            if (prefersReducedMotion()) {
+              /* Movimiento reducido: cambio instantaneo, sin circulo y sin
+               * fundido. */
+              applyTheme(toDark);
+              restoreScroll(restorePos);
+            } else {
+              /* Sin soporte de View Transitions: fundido de color de ~380ms. */
+              fadeTheme(toDark, restorePos);
+            }
             return;
           }
           animateTheme(cb, toDark, restorePos);
@@ -168,11 +231,10 @@
       })(list[i]);
     }
 
-    /* Sincronización entre pestañas (sin persistir de nuevo). */
+    /* Sincronización entre pestañas (sin persistir de nuevo). La guarda es
+     * !activeTransition: nunca se pisa un revelado en curso. */
     window.addEventListener('storage', function (e) {
-      if (e.key === STORAGE_KEY && !busy) {
-        applyTheme(e.newValue === 'dark', false);
-      }
+      if (e.key === STORAGE_KEY && !activeTransition) applyTheme(e.newValue === 'dark', false);
     });
 
     /* Cambio de preferencia del sistema, solo si el usuario no eligió
@@ -181,7 +243,7 @@
       var mq = window.matchMedia('(prefers-color-scheme: dark)');
       if (mq.addEventListener) {
         mq.addEventListener('change', function (e) {
-          if (!busy && !storedTheme()) applyTheme(e.matches, false);
+          if (!activeTransition && !storedTheme()) applyTheme(e.matches, false);
         });
       }
     }
