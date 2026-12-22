@@ -4,6 +4,23 @@
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  /* --- Header con fundido: fondo y borde al hacer scroll --- */
+  const siteHead = document.querySelector('.site-head');
+  if (siteHead) {
+    let headTicking = false;
+    const updateHead = () => {
+      siteHead.classList.toggle('scrolled', window.scrollY > 8);
+      headTicking = false;
+    };
+    const onHeadScroll = () => {
+      if (headTicking) return;
+      headTicking = true;
+      window.requestAnimationFrame(updateHead);
+    };
+    window.addEventListener('scroll', onHeadScroll, { passive: true });
+    updateHead();
+  }
+
   /* --- Aparición suave de los bloques con data-reveal --- */
   const revealItems = document.querySelectorAll('[data-reveal]');
 

@@ -47,9 +47,10 @@
   }
 
   function syncToggles(dark) {
-    var list = document.querySelectorAll('.theme-switch__checkbox');
+    /* Los .tgl son <button role="switch">: su estado visible es
+     * aria-checked (no tienen propiedad .checked como el checkbox viejo). */
+    var list = document.querySelectorAll('.tgl');
     for (var i = 0; i < list.length; i++) {
-      list[i].checked = !!dark;
       list[i].setAttribute('aria-checked', dark ? 'true' : 'false');
     }
   }
@@ -108,16 +109,14 @@
     }, 420);
   }
 
-  function animateTheme(cb, toDark, restorePos) {
+  function animateTheme(btn, toDark, restorePos) {
     /* El scroll suavizado que provoca el foco se cancela ANTES de capturar:
      * la pagina queda en su sitio durante todo el revelado. */
     restoreScroll(restorePos);
 
-    /* Origen del circulo: centro del switch activado. El radio final es la
-     * distancia a la esquina mas lejana del viewport. */
-    var label = cb.closest('.theme-switch');
-    var rect = label ? label.getBoundingClientRect()
-                     : { left: 0, top: 0, width: 0, height: 0 };
+    /* Origen del circulo: centro del boton .tgl pulsado. El radio final es
+     * la distancia a la esquina mas lejana del viewport. */
+    var rect = btn.getBoundingClientRect();
     var x = rect.left + rect.width / 2;
     var y = rect.top + rect.height / 2;
     var endRadius = Math.hypot(
@@ -155,7 +154,12 @@
       if (activeTransition !== transition) return; /* hay una mas nueva: manda ella */
       activeTransition = null;
       activeTarget = null;
-      restoreScroll(restorePos);
+      /* NO se restaura el scroll aqui: si la persona se desplazo durante
+       * el revelado, ese desplazamiento es suyo y debe conservarse. La
+       * restauracion del inicio (antes de startViewTransition) ya garantiza
+       * que el snapshot y el circulo nazcan desde la posicion correcta; el
+       * boton .tgl es visible y recibir el foco no provoca scrollIntoView
+       * (el residuo era del checkbox visually-hidden del switch viejo). */
       root.classList.remove('theme-transitioning');
       clearVTVars();
       syncToggles(isDark());
@@ -171,34 +175,32 @@
     syncToggles(dark);
     updateMeta(dark);
 
-    var list = document.querySelectorAll('.theme-switch__checkbox');
+    var list = document.querySelectorAll('.tgl');
     for (var i = 0; i < list.length; i++) {
-      (function (cb) {
-        /* Capturar la posicion antes del foco/scroll que provoca el clic.
-         * En el <label> (no en el checkbox): el clic cae en la pastilla,
-         * hermana del checkbox visually-hidden de 1px, y el evento
-         * burbujea hasta el label antes de que el checkbox reciba el foco. */
-        var labelEl = cb.closest('.theme-switch');
-        if (labelEl) {
-          labelEl.addEventListener('pointerdown', function () {
-            savedScroll = { x: window.scrollX, y: window.scrollY };
-          });
-        }
+      (function (btn) {
+        /* Capturar la posicion antes del foco/scroll que provoca el clic:
+         * el boton recibe el foco al pulsarlo y el scroll-behavior suave
+         * del <html> podria mover la pagina durante la transicion. */
+        btn.addEventListener('pointerdown', function () {
+          savedScroll = { x: window.scrollX, y: window.scrollY };
+        });
 
-        cb.addEventListener('change', function () {
+        btn.addEventListener('click', function () {
           var restorePos = savedScroll;
           savedScroll = null;
           /* La intencion del usuario se lee ANTES de asentar: el settle
-           * aplica el objetivo previo y su syncToggles() reescribe este
-           * mismo checkbox; leido despues, el clic quedaria enmascarado. */
-          var toDark = cb.checked;
+           * puede aplicar el objetivo de la transicion previa y cambiar
+           * isDark(); leido despues, el clic quedaria enmascarado. El
+           * role="switch" alterna respecto al tema realmente aplicado
+           * (la fuente de verdad es la clase .dark del <html>). */
+          var toDark = !isDark();
 
           settleActive(); /* el estado queda asentado antes de decidir */
 
           if (toDark === isDark()) {
-            /* No hay cambio real: solo se resincronizan los 3 switches y
+            /* No hay cambio real: solo se resincronizan los 3 botones y
              * se devuelve el scroll por si el foco lo movio. */
-            syncToggles(toDark);
+            syncToggles(isDark());
             restoreScroll(restorePos);
             return;
           }
@@ -214,20 +216,12 @@
             }
             return;
           }
-          animateTheme(cb, toDark, restorePos);
+          animateTheme(btn, toDark, restorePos);
         });
 
-        /* Espacio ya alterna el checkbox de forma nativa; Enter se suma
-         * porque un switch debe poder activarse también con Enter. */
-        cb.addEventListener('keydown', function (event) {
-          if (event.key === ' ' || event.key === 'Enter') {
-            savedScroll = { x: window.scrollX, y: window.scrollY };
-          }
-          if (event.key === 'Enter') {
-            event.preventDefault();
-            cb.click();
-          }
-        });
+        /* Enter y Space activan un <button> de forma nativa (disparan
+         * click): el handler manual que exigia el checkbox viejo ya no
+         * hace falta y se evita cualquier doble disparo. */
       })(list[i]);
     }
 
