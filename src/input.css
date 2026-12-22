@@ -988,3 +988,223 @@ html {
 @keyframes cue-drop {
   to { top: 110%; }
 }
+
+/* === Tokens extendidos (port de project-3) === */
+:root {
+  --fr-gold-deep: #8A6A2F;
+  --fr-gold-hi: #A9762B;
+  --fr-cream: #2b2b28;
+  --fr-ease: cubic-bezier(.22, .61, .2, 1);
+}
+
+html.dark {
+  --fr-gold-deep: #8A6A2F;
+  --fr-gold-hi: #E3CFA3;
+  --fr-cream: #FAFAF8;
+}
+
+/* === Acento dorado claro: el de "genuino" en project-3 ===
+ * Sustituye a brand-gold-dark/brand-gold en etiquetas y acentos de texto
+ * (#A9762B en claro, #E3CFA3 en oscuro) por preferencia del cliente. */
+.text-accent-hi {
+  color: var(--fr-gold-hi);
+}
+
+/* La última palabra de los titulares (y de los pull-quotes display) va en
+ * cursiva + acento, la lógica de project-3: "genuino.", "mar y ciudad.",
+ * "conversación.". */
+h1 em,
+h2 em,
+p.font-display em {
+  font-style: italic;
+  color: var(--fr-gold-hi);
+}
+
+/* === Cifras y cita del estudio (port de project-3 → sobre mí) === */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 2.4rem 0;
+  border-top: 1px solid var(--fr-line);
+  border-bottom: 1px solid var(--fr-line);
+  padding: 1.5rem 0;
+}
+
+.stat b {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  font-weight: 400;
+  color: var(--fr-gold-hi);
+  display: block;
+  line-height: 1;
+}
+
+.stat span {
+  font-size: .68rem;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--fr-dim);
+}
+
+blockquote {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  color: var(--fr-champ);
+  line-height: 1.4;
+  border-left: 2px solid var(--fr-gold-deep);
+  padding-left: 1.4rem;
+  margin: 2.2rem 0;
+}
+
+/* === Botón y cifras del hero (port de project-3) === */
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.6rem;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 2.2rem;
+  color: var(--fr-dim);
+  font-size: .78rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.hero-meta b {
+  display: block;
+  color: var(--fr-gold);
+  font-weight: 500;
+  font-size: .9rem;
+  letter-spacing: .2em;
+}
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .85rem 1.7rem;
+  border: 1px solid var(--fr-line2);
+  color: var(--fr-champ);
+  font-size: .8rem;
+  font-weight: 500;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  overflow: hidden;
+  transition: border-color .3s, color .3s, background .3s;
+  isolation: isolate;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 247, 230, .28) 50%, transparent 58%);
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  transition: background-position .8s var(--fr-ease);
+}
+
+.btn:hover {
+  border-color: var(--fr-gold-hi);
+  color: var(--fr-cream);
+}
+
+.btn:hover::after {
+  background-position: -60% 0;
+}
+
+.btn-solid {
+  background: linear-gradient(135deg, var(--fr-gold-deep), var(--fr-gold-hi));
+  color: #171208;
+  border-color: transparent;
+  font-weight: 500;
+}
+
+.btn-solid:hover {
+  color: #0e0c09;
+  filter: brightness(1.07);
+}
+
+/* === Fondo oscuro con iluminaciones (aurora del logo-animado) ===
+ * Capa fija (::before position:fixed) con los gradientes radiales del
+ * logo-animado, solo en tema oscuro. Se usa un elemento real en vez de
+ * background-attachment:fixed porque iOS/WebKit no soporta la attachment
+ * fija: con ella la aurora se estiraba con el documento y saltaba al
+ * cerrar las View Transitions (sobre todo cerca del tope de la página).
+ * isolation:isolate en el body mantiene el ::before (z-index:-1) por
+ * encima del fondo oscuro del body y por debajo del contenido. html
+ * conserva su fondo opaco para los snapshots de las View Transitions.
+ * Las alfas equivalen a los .55 de opacidad de las capas originales. */
+html.dark body {
+  isolation: isolate;
+}
+
+html.dark body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(38% 30% at 18% 22%, rgba(176, 133, 78, .09), transparent 70%),
+    radial-gradient(30% 26% at 82% 12%, rgba(238, 194, 124, .055), transparent 70%),
+    radial-gradient(36% 34% at 68% 82%, rgba(138, 106, 59, .07), transparent 70%),
+    radial-gradient(30% 30% at 84% 62%, rgba(49, 64, 90, .12), transparent 70%),
+    radial-gradient(26% 24% at 10% 78%, rgba(143, 160, 181, .045), transparent 70%);
+}
+
+/* === Skeleton de imágenes (premium): base cálida + barrido dorado ===
+ * Mientras la foto carga, su contenedor muestra la base crema/oscuro con
+ * un destello dorado diagonal; al terminar, la foto se desvanece encima y
+ * el barrido se apaga. Solo con JS activo (html.js): sin JS la foto se
+ * ve siempre. El width/height del <img> ya reservan el espacio (sin CLS). */
+.img-skeleton {
+  position: relative;
+  background: var(--fr-pane);
+}
+
+html.js .img-skeleton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(197, 160, 89, .14) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: sk-sweep 1.7s ease-in-out infinite;
+}
+
+html.js .img-skeleton img {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity .55s ease;
+}
+
+html.js .img-skeleton.img-ready img {
+  opacity: 1;
+}
+
+html.js .img-skeleton.img-ready::before {
+  animation: none;
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+
+@keyframes sk-sweep {
+  from { background-position: 160% 0; }
+  to { background-position: -60% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .img-skeleton::before {
+    animation: none;
+  }
+}

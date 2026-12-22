@@ -194,7 +194,7 @@
             <img src="./assets/Logo.svg" alt="Viviana Sosa Jaén — Logotipo" width="1024" height="968" class="h-10 w-auto md:h-12" />
             <span class="hidden md:inline-flex flex-col leading-tight">
               <span class="font-display text-base md:text-lg text-brand-black dark:text-brand-white">Viviana Sosa Jaén</span>
-              <span class="font-body text-[10px] uppercase tracking-[0.3em] text-brand-gold-dark dark:text-brand-gold">Fotógrafa</span>
+              <span class="font-body text-[10px] uppercase tracking-[0.3em] text-accent-hi">Fotógrafa</span>
             </span>
           </a>
         </div>
@@ -280,14 +280,14 @@
   </header>
   <!-- Menú móvil a pantalla completa -->
   <div id="menu" x-show="open" x-cloak role="dialog" aria-modal="true" aria-label="Menú principal"
-    class="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-y-auto bg-brand-white/95 backdrop-blur-md dark:bg-brand-black/95 md:hidden"
+    class="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-y-auto bg-brand-white/95 backdrop-blur-md dark:bg-brand-black/95 overscroll-contain md:hidden"
     x-transition:enter="transition duration-500 ease-out"
     x-transition:enter-start="opacity-0"
     x-transition:enter-end="opacity-100"
     x-transition:leave="transition duration-300 ease-in"
     x-transition:leave-start="opacity-100"
     x-transition:leave-end="opacity-0"
-    x-init="$watch('open', (value) => { if (value) { document.body.classList.add('overflow-hidden'); $nextTick(() => $refs.closeButton.focus()) } else { document.body.classList.remove('overflow-hidden'); if (window.innerWidth < 768) $refs.menuButton.focus() } })">
+    x-init="$watch('open', (value) => { if (value) { document.body.classList.add('overflow-hidden'); document.documentElement.classList.add('overflow-hidden'); $nextTick(() => $refs.closeButton.focus()) } else { document.body.classList.remove('overflow-hidden'); document.documentElement.classList.remove('overflow-hidden'); if (window.innerWidth < 768) $refs.menuButton.focus() } })">
     <a href="/" @click="open = false"
       class="absolute left-5 top-3 inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
       <img src="./assets/Logo.svg" alt="Viviana Sosa Jaén — Logotipo" width="1024" height="968" class="h-10 w-auto" />
@@ -331,7 +331,7 @@
 
     </ul>
     <div class="mt-10 flex flex-col items-center gap-2 px-6 text-center">
-      <p class="font-display text-xl italic text-brand-gold-dark dark:text-brand-gold">Viviana Sosa Jaén</p>
+      <p class="font-display text-xl italic text-accent-hi">Viviana Sosa Jaén</p>
       <a href="tel:+5352727450" @click="open = false"
         class="font-body text-[11px] uppercase tracking-[0.28em] text-neutral-500 transition-colors duration-200 hover:text-brand-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:text-neutral-400 dark:hover:text-brand-gold dark:focus-visible:ring-offset-brand-black">
         +53&nbsp;5272&nbsp;7450
@@ -367,17 +367,17 @@
         <li aria-hidden="true" class="text-neutral-300 dark:text-neutral-700">/</li>
         <li><a href="/servicios" class="transition-colors duration-200 hover:text-brand-gold-dark dark:hover:text-brand-gold">Servicios</a></li>
         <li aria-hidden="true" class="text-neutral-300 dark:text-neutral-700">/</li>
-        <li><span aria-current="page" class="text-brand-gold-dark dark:text-brand-gold">Quinceañeras</span></li>
+        <li><span aria-current="page" class="text-accent-hi">Quinceañeras</span></li>
       </ol>
     </nav>
 
     <!-- Intro -->
     <div class="pt-8 pb-10 md:pb-14">
-      <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+      <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">
         Sesiones de quinceañera
       </p>
       <h1 class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-6xl">
-        Fotografía de Quinceañeras en Matanzas
+        Fotografía de Quinceañeras en <em>Matanzas</em>
       </h1>
       <p data-reveal class="mt-6 max-w-[58ch] font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
         Cumplir quince años marca un antes y un después. Es el momento en que una niña se despide de su infancia y empieza a descubrir a la mujer que será. Mi trabajo es acompañarte en ese umbral con imágenes que conserven la emoción, la luz y la promesa de todo lo que viene.
@@ -386,8 +386,8 @@
 
     <div class="mb-10 h-px w-14 bg-brand-gold"></div>
 
-    <section aria-labelledby="ofertas-quinceanera" class="vsf-ofertas">
-          <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">Ofertas especiales</p>
+    <section data-reveal aria-labelledby="ofertas-quinceanera" class="vsf-ofertas">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">Ofertas especiales</p>
           <h2 data-reveal id="ofertas-quinceanera" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">Cuatro maneras de celebrar sus quince</h2>
           <p data-reveal class="mt-5 max-w-[58ch] font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">Sus quince años merecen imágenes elegantes y atemporales. Elige una oferta y completa el formulario guiado para reservar tu fecha.</p>
           <p class="mt-8"><a class="vsf-btn" href="/reservar?tipo=quinceanera&origen=Subp%C3%A1gina%20de%20Quincea%C3%B1eras"><span class="star" aria-hidden="true">✦</span><span>Ver ofertas de quinceañera</span><span class="star" aria-hidden="true">✦</span></a></p>
@@ -446,8 +446,8 @@
 
     <div class="mb-10 h-px w-14 bg-brand-gold"></div>
 
-    <section id="ofertas-boys" aria-labelledby="ofertas-boys-title" class="vsf-ofertas">
-      <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">Quinceañeros</p>
+    <section data-reveal id="ofertas-boys" aria-labelledby="ofertas-boys-title" class="vsf-ofertas">
+      <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">Quinceañeros</p>
       <h2 data-reveal id="ofertas-boys-title" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">Ofertas Boys</h2>
       <p data-reveal class="mt-5 max-w-[58ch] font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">También hay ofertas pensadas para los quinceañeros: estudio o exteriores, asesoramiento de poses y cambios de ropa.</p>
           <div class="vsf-grid">
@@ -494,9 +494,9 @@
 
     <div class="space-y-16 md:space-y-24">
       <!-- La magia de los quince -->
-      <section aria-labelledby="quince-magia" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
+      <section data-reveal aria-labelledby="quince-magia" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
         <div class="md:col-span-4">
-          <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">
             01 — La magia de los quince
           </p>
           <h2 data-reveal id="quince-magia" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
@@ -513,9 +513,9 @@
       </section>
 
       <!-- Sets temáticos -->
-      <section aria-labelledby="quince-sets" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
+      <section data-reveal aria-labelledby="quince-sets" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
         <div class="md:col-span-4">
-          <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">
             02 — Sets temáticos
           </p>
           <h2 data-reveal id="quince-sets" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
@@ -536,9 +536,9 @@
       </section>
 
       <!-- De niña a mujer -->
-      <section aria-labelledby="quince-cambio" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
+      <section data-reveal aria-labelledby="quince-cambio" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
         <div class="md:col-span-4">
-          <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">
             03 — El cambio
           </p>
           <h2 data-reveal id="quince-cambio" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
@@ -555,9 +555,9 @@
       </section>
 
       <!-- Matanzas y Varadero -->
-      <section aria-labelledby="quince-locaciones" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
+      <section data-reveal aria-labelledby="quince-locaciones" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
         <div class="md:col-span-4">
-          <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">
             04 — Locaciones
           </p>
           <h2 data-reveal id="quince-locaciones" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
@@ -575,7 +575,7 @@
     </div>
 
     <!-- Gallery -->
-    <section aria-labelledby="galeria-quinceaneras" class="mt-16 border-t border-brand-gold pt-10 md:mt-24 md:pt-14">
+    <section data-reveal aria-labelledby="galeria-quinceaneras" class="mt-16 border-t border-brand-gold pt-10 md:mt-24 md:pt-14">
       <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
         <h2 data-reveal id="galeria-quinceaneras" class="font-display text-3xl font-light tracking-tight md:text-4xl">
           Quinceañeras en imágenes
@@ -586,7 +586,7 @@
       </div>
       <div class="columns-1 gap-4 sm:columns-2 lg:columns-3">
         <a data-reveal href="./assets/retrato-quinceanera-vestido-lila-corona-estudio.webp" data-fancybox="gallery"
-          class="photo-frame mb-4 block break-inside-avoid overflow-hidden">
+          class="img-skeleton photo-frame mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/retrato-quinceanera-vestido-lila-corona-estudio.jpg"
             srcset="./assets/retrato-quinceanera-vestido-lila-corona-estudio.webp 1333w, ./assets/retrato-quinceanera-vestido-lila-corona-estudio-1200w.webp 1200w, ./assets/retrato-quinceanera-vestido-lila-corona-estudio-800w.webp 800w, ./assets/retrato-quinceanera-vestido-lila-corona-estudio-400w.webp 400w"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato de una joven con vestido lila brillante y corona de diamantes, posando con las manos cerca del rostro en un estudio con fondo floral." width="1333" height="2000"
@@ -594,7 +594,7 @@
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
         <a data-reveal href="./assets/fotografia-quinceanera-tematica-alicia-pais-maravillas.webp" data-fancybox="gallery"
-          class="photo-frame mb-4 block break-inside-avoid overflow-hidden">
+          class="img-skeleton photo-frame mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/fotografia-quinceanera-tematica-alicia-pais-maravillas.jpg"
             srcset="./assets/fotografia-quinceanera-tematica-alicia-pais-maravillas.webp 1333w, ./assets/fotografia-quinceanera-tematica-alicia-pais-maravillas-1200w.webp 1200w, ./assets/fotografia-quinceanera-tematica-alicia-pais-maravillas-800w.webp 800w, ./assets/fotografia-quinceanera-tematica-alicia-pais-maravillas-400w.webp 400w"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Quinceañera con vestido azul celeste brillante posando en un set fotográfico inspirado en Alicia en el País de las Maravillas, con relojes y letreros." width="1333" height="2000"
@@ -602,7 +602,7 @@
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
         <a data-reveal href="./assets/retrato-quinceanera-vestido-rojo-corona-estudio.webp" data-fancybox="gallery"
-          class="photo-frame mb-4 block break-inside-avoid overflow-hidden">
+          class="img-skeleton photo-frame mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/retrato-quinceanera-vestido-rojo-corona-estudio.jpg"
             srcset="./assets/retrato-quinceanera-vestido-rojo-corona-estudio.webp 1333w, ./assets/retrato-quinceanera-vestido-rojo-corona-estudio-1200w.webp 1200w, ./assets/retrato-quinceanera-vestido-rojo-corona-estudio-800w.webp 800w, ./assets/retrato-quinceanera-vestido-rojo-corona-estudio-400w.webp 400w"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato de estudio de una joven con un elegante vestido rojo y una corona dorada, posando con la mirada baja." width="1333" height="2000"
@@ -610,7 +610,7 @@
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
         <a data-reveal href="./assets/retrato-quinceanera-vestido-melocoton-pedreria-corona.webp" data-fancybox="gallery"
-          class="photo-frame mb-4 block break-inside-avoid overflow-hidden">
+          class="img-skeleton photo-frame mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/retrato-quinceanera-vestido-melocoton-pedreria-corona.jpg"
             srcset="./assets/retrato-quinceanera-vestido-melocoton-pedreria-corona.webp 1333w, ./assets/retrato-quinceanera-vestido-melocoton-pedreria-corona-1200w.webp 1200w, ./assets/retrato-quinceanera-vestido-melocoton-pedreria-corona-800w.webp 800w, ./assets/retrato-quinceanera-vestido-melocoton-pedreria-corona-400w.webp 400w"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato de quinceañera con un vestido color durazno lleno de pedrería y una corona, con los ojos cerrados y tocando su cabello." width="1333" height="2000"
@@ -618,7 +618,7 @@
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
         <a data-reveal href="./assets/fotografia-quinceanera-vestido-azul-tela-al-viento.webp" data-fancybox="gallery"
-          class="photo-frame mb-4 block break-inside-avoid overflow-hidden">
+          class="img-skeleton photo-frame mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/fotografia-quinceanera-vestido-azul-tela-al-viento.jpg"
             srcset="./assets/fotografia-quinceanera-vestido-azul-tela-al-viento.webp 1333w, ./assets/fotografia-quinceanera-vestido-azul-tela-al-viento-1200w.webp 1200w, ./assets/fotografia-quinceanera-vestido-azul-tela-al-viento-800w.webp 800w, ./assets/fotografia-quinceanera-vestido-azul-tela-al-viento-400w.webp 400w"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Joven quinceañera con vestido azul cielo y corona de flores, con una larga tela de su vestido ondeando en el aire." width="1333" height="2000"
@@ -626,7 +626,7 @@
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
         <a data-reveal href="./assets/retrato-quinceanera-vestido-rojo-corona-sonrisa.webp" data-fancybox="gallery"
-          class="photo-frame mb-4 block break-inside-avoid overflow-hidden">
+          class="img-skeleton photo-frame mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/retrato-quinceanera-vestido-rojo-corona-sonrisa.jpg"
             srcset="./assets/retrato-quinceanera-vestido-rojo-corona-sonrisa.webp 1333w, ./assets/retrato-quinceanera-vestido-rojo-corona-sonrisa-1200w.webp 1200w, ./assets/retrato-quinceanera-vestido-rojo-corona-sonrisa-800w.webp 800w, ./assets/retrato-quinceanera-vestido-rojo-corona-sonrisa-400w.webp 400w"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato de una quinceañera sonriente con un vestido rojo de terciopelo y una corona dorada sobre un fondo gris oscuro." width="1333" height="2000"
@@ -634,7 +634,7 @@
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
         <a data-reveal href="./assets/fotografia-quinceanera-acostada-vestido-lila-flores.webp" data-fancybox="gallery"
-          class="photo-frame mb-4 block break-inside-avoid overflow-hidden">
+          class="img-skeleton photo-frame mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/fotografia-quinceanera-acostada-vestido-lila-flores.jpg"
             srcset="./assets/fotografia-quinceanera-acostada-vestido-lila-flores.webp 2000w, ./assets/fotografia-quinceanera-acostada-vestido-lila-flores-1600w.webp 1600w, ./assets/fotografia-quinceanera-acostada-vestido-lila-flores-1200w.webp 1200w, ./assets/fotografia-quinceanera-acostada-vestido-lila-flores-800w.webp 800w, ./assets/fotografia-quinceanera-acostada-vestido-lila-flores-400w.webp 400w"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Joven quinceañera acostada sobre tela lila, con vestido lila y rodeada de flores y mariposas artificiales." width="2000" height="1333"
@@ -642,7 +642,7 @@
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
         <a data-reveal href="./assets/retrato-quinceanera-vestido-rojo-biblioteca-antigua.webp" data-fancybox="gallery"
-          class="photo-frame mb-4 block break-inside-avoid overflow-hidden">
+          class="img-skeleton photo-frame mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/retrato-quinceanera-vestido-rojo-biblioteca-antigua.jpg"
             srcset="./assets/retrato-quinceanera-vestido-rojo-biblioteca-antigua.webp 1333w, ./assets/retrato-quinceanera-vestido-rojo-biblioteca-antigua-1200w.webp 1200w, ./assets/retrato-quinceanera-vestido-rojo-biblioteca-antigua-800w.webp 800w, ./assets/retrato-quinceanera-vestido-rojo-biblioteca-antigua-400w.webp 400w"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Quinceañera con vestido rojo brillante y gran corona de plata, posando frente a una estantería de libros antiguos y un reloj." width="1333" height="2000"
@@ -650,7 +650,7 @@
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
         <a data-reveal href="./assets/retrato-quinceanera-vestido-negro-volantes-corona-estudio.webp" data-fancybox="gallery"
-          class="photo-frame mb-4 block break-inside-avoid overflow-hidden">
+          class="img-skeleton photo-frame mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/retrato-quinceanera-vestido-negro-volantes-corona-estudio.jpg"
             srcset="./assets/retrato-quinceanera-vestido-negro-volantes-corona-estudio.webp 1333w, ./assets/retrato-quinceanera-vestido-negro-volantes-corona-estudio-1200w.webp 1200w, ./assets/retrato-quinceanera-vestido-negro-volantes-corona-estudio-800w.webp 800w, ./assets/retrato-quinceanera-vestido-negro-volantes-corona-estudio-400w.webp 400w"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Joven quinceañera con un espectacular vestido negro de pedrería y volantes de tul, usando corona y posando descalza en un estudio con paneles blancos." width="1333" height="2000"
@@ -661,10 +661,10 @@
     </section>
 
     <!-- FAQ -->
-    <section aria-labelledby="faq-title" class="mt-16 border-t border-brand-gold pt-10 md:mt-24 md:pt-14">
+    <section data-reveal aria-labelledby="faq-title" class="mt-16 border-t border-brand-gold pt-10 md:mt-24 md:pt-14">
       <div class="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-10 xl:gap-20">
         <div class="md:col-span-4">
-          <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">
             05 — Preguntas frecuentes
           </p>
           <h2 data-reveal id="faq-title" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
@@ -686,7 +686,7 @@
                   class="group flex w-full items-center justify-between gap-6 py-5 text-left font-body text-base text-neutral-900 transition-colors duration-200 hover:text-brand-gold-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:text-neutral-100 dark:hover:text-brand-gold dark:focus-visible:ring-offset-brand-black md:text-lg"
                 >
                   <span>¿A qué edad se suele hacer la sesión de quinceañera?</span>
-                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-brand-gold-dark dark:text-brand-gold">
+                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-accent-hi">
                     <span class="absolute left-1/2 top-1/2 h-px w-4 -translate-x-1/2 -translate-y-1/2 bg-current"></span>
                     <span
                       class="absolute left-1/2 top-1/2 h-4 w-px -translate-x-1/2 -translate-y-1/2 bg-current transition-transform duration-300 motion-reduce:transition-none"
@@ -721,7 +721,7 @@
                   class="group flex w-full items-center justify-between gap-6 py-5 text-left font-body text-base text-neutral-900 transition-colors duration-200 hover:text-brand-gold-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:text-neutral-100 dark:hover:text-brand-gold dark:focus-visible:ring-offset-brand-black md:text-lg"
                 >
                   <span>¿Puedo llevar varios vestidos a la sesión?</span>
-                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-brand-gold-dark dark:text-brand-gold">
+                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-accent-hi">
                     <span class="absolute left-1/2 top-1/2 h-px w-4 -translate-x-1/2 -translate-y-1/2 bg-current"></span>
                     <span
                       class="absolute left-1/2 top-1/2 h-4 w-px -translate-x-1/2 -translate-y-1/2 bg-current transition-transform duration-300 motion-reduce:transition-none"
@@ -756,7 +756,7 @@
                   class="group flex w-full items-center justify-between gap-6 py-5 text-left font-body text-base text-neutral-900 transition-colors duration-200 hover:text-brand-gold-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:text-neutral-100 dark:hover:text-brand-gold dark:focus-visible:ring-offset-brand-black md:text-lg"
                 >
                   <span>¿Hacen sesiones temáticas?</span>
-                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-brand-gold-dark dark:text-brand-gold">
+                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-accent-hi">
                     <span class="absolute left-1/2 top-1/2 h-px w-4 -translate-x-1/2 -translate-y-1/2 bg-current"></span>
                     <span
                       class="absolute left-1/2 top-1/2 h-4 w-px -translate-x-1/2 -translate-y-1/2 bg-current transition-transform duration-300 motion-reduce:transition-none"
@@ -785,8 +785,8 @@
     </section>
 
     <!-- CTA -->
-    <section aria-labelledby="cta-quinceaneras" class="mt-16 border-t border-brand-gold pt-12 text-center md:mt-24 md:pt-16">
-      <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+    <section data-reveal aria-labelledby="cta-quinceaneras" class="mt-16 border-t border-brand-gold pt-12 text-center md:mt-24 md:pt-16">
+      <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">
         Reserva tu fecha
       </p>
       <h2 data-reveal id="cta-quinceaneras" class="mx-auto mt-4 max-w-[24ch] font-display text-3xl font-light tracking-tight text-balance md:text-5xl">

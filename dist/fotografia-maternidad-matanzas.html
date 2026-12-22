@@ -194,7 +194,7 @@
             <img src="./assets/Logo.svg" alt="Viviana Sosa Jaén — Logotipo" width="1024" height="968" class="h-10 w-auto md:h-12" />
             <span class="hidden md:inline-flex flex-col leading-tight">
               <span class="font-display text-base md:text-lg text-brand-black dark:text-brand-white">Viviana Sosa Jaén</span>
-              <span class="font-body text-[10px] uppercase tracking-[0.3em] text-brand-gold-dark dark:text-brand-gold">Fotógrafa</span>
+              <span class="font-body text-[10px] uppercase tracking-[0.3em] text-accent-hi">Fotógrafa</span>
             </span>
           </a>
         </div>
@@ -280,14 +280,14 @@
   </header>
   <!-- Menú móvil a pantalla completa -->
   <div id="menu" x-show="open" x-cloak role="dialog" aria-modal="true" aria-label="Menú principal"
-    class="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-y-auto bg-brand-white/95 backdrop-blur-md dark:bg-brand-black/95 md:hidden"
+    class="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-y-auto bg-brand-white/95 backdrop-blur-md dark:bg-brand-black/95 overscroll-contain md:hidden"
     x-transition:enter="transition duration-500 ease-out"
     x-transition:enter-start="opacity-0"
     x-transition:enter-end="opacity-100"
     x-transition:leave="transition duration-300 ease-in"
     x-transition:leave-start="opacity-100"
     x-transition:leave-end="opacity-0"
-    x-init="$watch('open', (value) => { if (value) { document.body.classList.add('overflow-hidden'); $nextTick(() => $refs.closeButton.focus()) } else { document.body.classList.remove('overflow-hidden'); if (window.innerWidth < 768) $refs.menuButton.focus() } })">
+    x-init="$watch('open', (value) => { if (value) { document.body.classList.add('overflow-hidden'); document.documentElement.classList.add('overflow-hidden'); $nextTick(() => $refs.closeButton.focus()) } else { document.body.classList.remove('overflow-hidden'); document.documentElement.classList.remove('overflow-hidden'); if (window.innerWidth < 768) $refs.menuButton.focus() } })">
     <a href="/" @click="open = false"
       class="absolute left-5 top-3 inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
       <img src="./assets/Logo.svg" alt="Viviana Sosa Jaén — Logotipo" width="1024" height="968" class="h-10 w-auto" />
@@ -331,7 +331,7 @@
 
     </ul>
     <div class="mt-10 flex flex-col items-center gap-2 px-6 text-center">
-      <p class="font-display text-xl italic text-brand-gold-dark dark:text-brand-gold">Viviana Sosa Jaén</p>
+      <p class="font-display text-xl italic text-accent-hi">Viviana Sosa Jaén</p>
       <a href="tel:+5352727450" @click="open = false"
         class="font-body text-[11px] uppercase tracking-[0.28em] text-neutral-500 transition-colors duration-200 hover:text-brand-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:text-neutral-400 dark:hover:text-brand-gold dark:focus-visible:ring-offset-brand-black">
         +53&nbsp;5272&nbsp;7450
@@ -367,17 +367,17 @@
         <li aria-hidden="true" class="text-neutral-300 dark:text-neutral-700">/</li>
         <li><a href="/servicios" class="transition-colors duration-200 hover:text-brand-gold-dark dark:hover:text-brand-gold">Servicios</a></li>
         <li aria-hidden="true" class="text-neutral-300 dark:text-neutral-700">/</li>
-        <li><span aria-current="page" class="text-brand-gold-dark dark:text-brand-gold">Maternidad</span></li>
+        <li><span aria-current="page" class="text-accent-hi">Maternidad</span></li>
       </ol>
     </nav>
 
     <!-- Intro -->
     <div class="pt-8 pb-10 md:pb-14">
-      <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+      <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">
         Sesiones de maternidad
       </p>
       <h1 class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-6xl">
-        Fotografía de Maternidad en Matanzas
+        Fotografía de Maternidad en <em>Matanzas</em>
       </h1>
       <p data-reveal class="mt-6 max-w-[58ch] font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
         La dulce espera tiene un tiempo propio. El cuerpo cambia, la casa se llena de pequeñas cosas y el futuro empieza a ocupar espacio en la conversación. Una sesión de maternidad es la oportunidad de mirar ese momento de frente, con calma, y guardarlo tal como se sintió.
@@ -386,8 +386,8 @@
 
     <div class="mb-10 h-px w-14 bg-brand-gold"></div>
 
-    <section aria-labelledby="ofertas-maternidad" class="vsf-ofertas">
-          <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">Ofertas especiales</p>
+    <section data-reveal aria-labelledby="ofertas-maternidad" class="vsf-ofertas">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">Ofertas especiales</p>
           <h2 data-reveal id="ofertas-maternidad" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">Tres maneras de celebrar la espera</h2>
           <p data-reveal class="mt-5 max-w-[58ch] font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">Un recuerdo íntimo de esta etapa tan especial, con luz natural y un ritmo sin prisa. Elige una oferta y completa el formulario guiado.</p>
           <p class="mt-8"><a class="vsf-btn" href="/reservar?tipo=maternidad&origen=Subp%C3%A1gina%20de%20Maternidad"><span class="star" aria-hidden="true">✦</span><span>Ver ofertas de embarazadas</span><span class="star" aria-hidden="true">✦</span></a></p>
@@ -437,9 +437,9 @@
 
     <div class="space-y-16 md:space-y-24">
       <!-- Conexión prenatal -->
-      <section aria-labelledby="maternidad-conexion" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
+      <section data-reveal aria-labelledby="maternidad-conexion" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
         <div class="md:col-span-4">
-          <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">
             01 — La conexión
           </p>
           <h2 data-reveal id="maternidad-conexion" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
@@ -457,9 +457,9 @@
       </section>
 
       <!-- Luz natural -->
-      <section aria-labelledby="maternidad-luz" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
+      <section data-reveal aria-labelledby="maternidad-luz" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
         <div class="md:col-span-4">
-          <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">
             02 — La luz
           </p>
           <h2 data-reveal id="maternidad-luz" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
@@ -477,9 +477,9 @@
       </section>
 
       <!-- Estudio o exteriores -->
-      <section aria-labelledby="maternidad-locaciones" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
+      <section data-reveal aria-labelledby="maternidad-locaciones" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
         <div class="md:col-span-4">
-          <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">
             03 — Locaciones
           </p>
           <h2 data-reveal id="maternidad-locaciones" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
@@ -501,9 +501,9 @@
       </section>
 
       <!-- Recuerdo -->
-      <section aria-labelledby="maternidad-recuerdo" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
+      <section data-reveal aria-labelledby="maternidad-recuerdo" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
         <div class="md:col-span-4">
-          <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">
             04 — El recuerdo
           </p>
           <h2 data-reveal id="maternidad-recuerdo" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
@@ -521,7 +521,7 @@
     </div>
 
     <!-- Gallery -->
-    <section aria-labelledby="galeria-maternidad" class="mt-16 border-t border-brand-gold pt-10 md:mt-24 md:pt-14">
+    <section data-reveal aria-labelledby="galeria-maternidad" class="mt-16 border-t border-brand-gold pt-10 md:mt-24 md:pt-14">
       <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
         <h2 data-reveal id="galeria-maternidad" class="font-display text-3xl font-light tracking-tight md:text-4xl">
           Maternidad en imágenes
@@ -532,7 +532,7 @@
       </div>
       <div class="columns-1 gap-4 sm:columns-2 lg:columns-3">
         <a data-reveal href="./assets/retrato-maternidad-mujer-vestido-verde-menta-estudio.webp" data-fancybox="gallery"
-          class="photo-frame mb-4 block break-inside-avoid overflow-hidden">
+          class="img-skeleton photo-frame mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/retrato-maternidad-mujer-vestido-verde-menta-estudio.jpg"
             srcset="./assets/retrato-maternidad-mujer-vestido-verde-menta-estudio.webp 1500w, ./assets/retrato-maternidad-mujer-vestido-verde-menta-estudio-1200w.webp 1200w, ./assets/retrato-maternidad-mujer-vestido-verde-menta-estudio-800w.webp 800w, ./assets/retrato-maternidad-mujer-vestido-verde-menta-estudio-400w.webp 400w"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato individual de una mujer embarazada con un elegante vestido verde menta, mirando hacia abajo con una mano en su vientre." width="1500" height="2000"
@@ -540,7 +540,7 @@
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
         <a data-reveal href="./assets/sesion-maternidad-pareja-vestido-verde-menta-estudio.webp" data-fancybox="gallery"
-          class="photo-frame mb-4 block break-inside-avoid overflow-hidden">
+          class="img-skeleton photo-frame mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/sesion-maternidad-pareja-vestido-verde-menta-estudio.jpg"
             srcset="./assets/sesion-maternidad-pareja-vestido-verde-menta-estudio.webp 1333w, ./assets/sesion-maternidad-pareja-vestido-verde-menta-estudio-1200w.webp 1200w, ./assets/sesion-maternidad-pareja-vestido-verde-menta-estudio-800w.webp 800w, ./assets/sesion-maternidad-pareja-vestido-verde-menta-estudio-400w.webp 400w"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Fotografía de estudio de una pareja en su sesión de maternidad; la mujer lleva un vestido verde menta y el hombre una camisa blanca, ambos tocando el vientre." width="1333" height="2000"
@@ -548,7 +548,7 @@
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
         <a data-reveal href="./assets/sesion-maternidad-vestido-azul-volumen-estudio.webp" data-fancybox="gallery"
-          class="photo-frame mb-4 block break-inside-avoid overflow-hidden">
+          class="img-skeleton photo-frame mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/sesion-maternidad-vestido-azul-volumen-estudio.jpg"
             srcset="./assets/sesion-maternidad-vestido-azul-volumen-estudio.webp 1333w, ./assets/sesion-maternidad-vestido-azul-volumen-estudio-1200w.webp 1200w, ./assets/sesion-maternidad-vestido-azul-volumen-estudio-800w.webp 800w, ./assets/sesion-maternidad-vestido-azul-volumen-estudio-400w.webp 400w"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Mujer embarazada de perfil con un vestido azul claro de tul con volantes que se extiende dramáticamente por el suelo." width="1333" height="2000"
@@ -556,7 +556,7 @@
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
         <a data-reveal href="./assets/detalle-maternidad-pancita-rosas-zapatitos-bebe.webp" data-fancybox="gallery"
-          class="photo-frame mb-4 block break-inside-avoid overflow-hidden">
+          class="img-skeleton photo-frame mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/detalle-maternidad-pancita-rosas-zapatitos-bebe.jpg"
             srcset="./assets/detalle-maternidad-pancita-rosas-zapatitos-bebe.webp 1333w, ./assets/detalle-maternidad-pancita-rosas-zapatitos-bebe-1200w.webp 1200w, ./assets/detalle-maternidad-pancita-rosas-zapatitos-bebe-800w.webp 800w, ./assets/detalle-maternidad-pancita-rosas-zapatitos-bebe-400w.webp 400w"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Primer plano de una pancita de embarazo con zapatitos de bebé rosas, un ramo de rosas rojas y pantalones de mezclilla abiertos." width="1333" height="2000"
@@ -564,7 +564,7 @@
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
         <a data-reveal href="./assets/sesion-maternidad-pareja-blanco-negro-minimalista.webp" data-fancybox="gallery"
-          class="photo-frame mb-4 block break-inside-avoid overflow-hidden">
+          class="img-skeleton photo-frame mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/sesion-maternidad-pareja-blanco-negro-minimalista.jpg"
             srcset="./assets/sesion-maternidad-pareja-blanco-negro-minimalista.webp 1333w, ./assets/sesion-maternidad-pareja-blanco-negro-minimalista-1200w.webp 1200w, ./assets/sesion-maternidad-pareja-blanco-negro-minimalista-800w.webp 800w, ./assets/sesion-maternidad-pareja-blanco-negro-minimalista-400w.webp 400w"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Fotografía en blanco y negro de una pareja embarazada, ambos con ropa negra y descalzos, sonriendo sobre un fondo blanco." width="1333" height="2000"
@@ -575,10 +575,10 @@
     </section>
 
     <!-- FAQ -->
-    <section aria-labelledby="faq-title" class="mt-16 border-t border-brand-gold pt-10 md:mt-24 md:pt-14">
+    <section data-reveal aria-labelledby="faq-title" class="mt-16 border-t border-brand-gold pt-10 md:mt-24 md:pt-14">
       <div class="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-10 xl:gap-20">
         <div class="md:col-span-4">
-          <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">
             05 — Preguntas frecuentes
           </p>
           <h2 data-reveal id="faq-title" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
@@ -600,7 +600,7 @@
                   class="group flex w-full items-center justify-between gap-6 py-5 text-left font-body text-base text-neutral-900 transition-colors duration-200 hover:text-brand-gold-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:text-neutral-100 dark:hover:text-brand-gold dark:focus-visible:ring-offset-brand-black md:text-lg"
                 >
                   <span>¿Cuál es el mejor momento para una sesión de maternidad?</span>
-                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-brand-gold-dark dark:text-brand-gold">
+                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-accent-hi">
                     <span class="absolute left-1/2 top-1/2 h-px w-4 -translate-x-1/2 -translate-y-1/2 bg-current"></span>
                     <span
                       class="absolute left-1/2 top-1/2 h-4 w-px -translate-x-1/2 -translate-y-1/2 bg-current transition-transform duration-300 motion-reduce:transition-none"
@@ -635,7 +635,7 @@
                   class="group flex w-full items-center justify-between gap-6 py-5 text-left font-body text-base text-neutral-900 transition-colors duration-200 hover:text-brand-gold-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:text-neutral-100 dark:hover:text-brand-gold dark:focus-visible:ring-offset-brand-black md:text-lg"
                 >
                   <span>¿La sesión puede ser en estudio o al aire libre?</span>
-                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-brand-gold-dark dark:text-brand-gold">
+                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-accent-hi">
                     <span class="absolute left-1/2 top-1/2 h-px w-4 -translate-x-1/2 -translate-y-1/2 bg-current"></span>
                     <span
                       class="absolute left-1/2 top-1/2 h-4 w-px -translate-x-1/2 -translate-y-1/2 bg-current transition-transform duration-300 motion-reduce:transition-none"
@@ -670,7 +670,7 @@
                   class="group flex w-full items-center justify-between gap-6 py-5 text-left font-body text-base text-neutral-900 transition-colors duration-200 hover:text-brand-gold-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:text-neutral-100 dark:hover:text-brand-gold dark:focus-visible:ring-offset-brand-black md:text-lg"
                 >
                   <span>¿Pueden salir mi pareja y mis otros hijos?</span>
-                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-brand-gold-dark dark:text-brand-gold">
+                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-accent-hi">
                     <span class="absolute left-1/2 top-1/2 h-px w-4 -translate-x-1/2 -translate-y-1/2 bg-current"></span>
                     <span
                       class="absolute left-1/2 top-1/2 h-4 w-px -translate-x-1/2 -translate-y-1/2 bg-current transition-transform duration-300 motion-reduce:transition-none"
@@ -699,8 +699,8 @@
     </section>
 
     <!-- CTA -->
-    <section aria-labelledby="cta-maternidad" class="mt-16 border-t border-brand-gold pt-12 text-center md:mt-24 md:pt-16">
-      <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+    <section data-reveal aria-labelledby="cta-maternidad" class="mt-16 border-t border-brand-gold pt-12 text-center md:mt-24 md:pt-16">
+      <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">
         Reserva tu fecha
       </p>
       <h2 data-reveal id="cta-maternidad" class="mx-auto mt-4 max-w-[24ch] font-display text-3xl font-light tracking-tight text-balance md:text-5xl">

@@ -194,7 +194,7 @@
             <img src="./assets/Logo.svg" alt="Viviana Sosa Jaén — Logotipo" width="1024" height="968" class="h-10 w-auto md:h-12" />
             <span class="hidden md:inline-flex flex-col leading-tight">
               <span class="font-display text-base md:text-lg text-brand-black dark:text-brand-white">Viviana Sosa Jaén</span>
-              <span class="font-body text-[10px] uppercase tracking-[0.3em] text-brand-gold-dark dark:text-brand-gold">Fotógrafa</span>
+              <span class="font-body text-[10px] uppercase tracking-[0.3em] text-accent-hi">Fotógrafa</span>
             </span>
           </a>
         </div>
@@ -280,14 +280,14 @@
   </header>
   <!-- Menú móvil a pantalla completa -->
   <div id="menu" x-show="open" x-cloak role="dialog" aria-modal="true" aria-label="Menú principal"
-    class="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-y-auto bg-brand-white/95 backdrop-blur-md dark:bg-brand-black/95 md:hidden"
+    class="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-y-auto bg-brand-white/95 backdrop-blur-md dark:bg-brand-black/95 overscroll-contain md:hidden"
     x-transition:enter="transition duration-500 ease-out"
     x-transition:enter-start="opacity-0"
     x-transition:enter-end="opacity-100"
     x-transition:leave="transition duration-300 ease-in"
     x-transition:leave-start="opacity-100"
     x-transition:leave-end="opacity-0"
-    x-init="$watch('open', (value) => { if (value) { document.body.classList.add('overflow-hidden'); $nextTick(() => $refs.closeButton.focus()) } else { document.body.classList.remove('overflow-hidden'); if (window.innerWidth < 768) $refs.menuButton.focus() } })">
+    x-init="$watch('open', (value) => { if (value) { document.body.classList.add('overflow-hidden'); document.documentElement.classList.add('overflow-hidden'); $nextTick(() => $refs.closeButton.focus()) } else { document.body.classList.remove('overflow-hidden'); document.documentElement.classList.remove('overflow-hidden'); if (window.innerWidth < 768) $refs.menuButton.focus() } })">
     <a href="/" @click="open = false"
       class="absolute left-5 top-3 inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
       <img src="./assets/Logo.svg" alt="Viviana Sosa Jaén — Logotipo" width="1024" height="968" class="h-10 w-auto" />
@@ -331,7 +331,7 @@
 
     </ul>
     <div class="mt-10 flex flex-col items-center gap-2 px-6 text-center">
-      <p class="font-display text-xl italic text-brand-gold-dark dark:text-brand-gold">Viviana Sosa Jaén</p>
+      <p class="font-display text-xl italic text-accent-hi">Viviana Sosa Jaén</p>
       <a href="tel:+5352727450" @click="open = false"
         class="font-body text-[11px] uppercase tracking-[0.28em] text-neutral-500 transition-colors duration-200 hover:text-brand-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:text-neutral-400 dark:hover:text-brand-gold dark:focus-visible:ring-offset-brand-black">
         +53&nbsp;5272&nbsp;7450
@@ -367,17 +367,17 @@
         <li aria-hidden="true" class="text-neutral-300 dark:text-neutral-700">/</li>
         <li><a href="/servicios" class="transition-colors duration-200 hover:text-brand-gold-dark dark:hover:text-brand-gold">Servicios</a></li>
         <li aria-hidden="true" class="text-neutral-300 dark:text-neutral-700">/</li>
-        <li><span aria-current="page" class="text-brand-gold-dark dark:text-brand-gold">Bodas</span></li>
+        <li><span aria-current="page" class="text-accent-hi">Bodas</span></li>
       </ol>
     </nav>
 
     <!-- Intro -->
     <div class="pt-8 pb-10 md:pb-14">
-      <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+      <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">
         Cobertura de bodas
       </p>
       <h1 class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-6xl">
-        Fotografía de Bodas en Matanzas
+        Fotografía de Bodas en <em>Matanzas</em>
       </h1>
       <p data-reveal class="mt-6 max-w-[58ch] font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">
         Hay un instante, justo antes de que empiece la ceremonia, en el que todo se detiene: el vestido está listo, las manos tiemblan un poco y alguien respira hondo. Ahí empieza la boda que voy a contarte. No busco que actúes para la cámara, sino que olvides que está ahí y que el día se viva como merece.
@@ -386,8 +386,8 @@
 
     <div class="mb-10 h-px w-14 bg-brand-gold"></div>
 
-    <section aria-labelledby="ofertas-boda" class="vsf-ofertas">
-          <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">Ofertas especiales</p>
+    <section data-reveal aria-labelledby="ofertas-boda" class="vsf-ofertas">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">Ofertas especiales</p>
           <h2 data-reveal id="ofertas-boda" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">Tres maneras de contar tu día</h2>
           <p data-reveal class="mt-5 max-w-[58ch] font-body text-[17px] leading-8 text-pretty text-neutral-600 dark:text-neutral-300">Cada cobertura puede ajustarse a lo que imaginas. Elige una oferta y completa el formulario guiado para reservar tu fecha.</p>
           <p class="mt-8"><a class="vsf-btn" href="/reservar?tipo=boda&origen=Subp%C3%A1gina%20de%20Bodas"><span class="star" aria-hidden="true">✦</span><span>Ver ofertas de boda</span><span class="star" aria-hidden="true">✦</span></a></p>
@@ -437,9 +437,9 @@
 
     <div class="space-y-16 md:space-y-24">
       <!-- Emoción natural -->
-      <section aria-labelledby="boda-emocion" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
+      <section data-reveal aria-labelledby="boda-emocion" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
         <div class="md:col-span-4">
-          <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">
             01 — La emoción primero
           </p>
           <h2 data-reveal id="boda-emocion" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
@@ -457,9 +457,9 @@
       </section>
 
       <!-- Varadero -->
-      <section aria-labelledby="boda-varadero" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
+      <section data-reveal aria-labelledby="boda-varadero" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
         <div class="md:col-span-4">
-          <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">
             02 — La luz del mar
           </p>
           <h2 data-reveal id="boda-varadero" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
@@ -477,9 +477,9 @@
       </section>
 
       <!-- Salones -->
-      <section aria-labelledby="boda-salones" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
+      <section data-reveal aria-labelledby="boda-salones" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
         <div class="md:col-span-4">
-          <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">
             03 — Matanzas
           </p>
           <h2 data-reveal id="boda-salones" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
@@ -501,9 +501,9 @@
       </section>
 
       <!-- Entrega -->
-      <section aria-labelledby="boda-entrega" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
+      <section data-reveal aria-labelledby="boda-entrega" class="grid grid-cols-1 gap-8 border-t border-neutral-200 pt-10 dark:border-neutral-800 md:grid-cols-12 md:gap-10 xl:gap-20 md:pt-14">
         <div class="md:col-span-4">
-          <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">
             04 — La entrega
           </p>
           <h2 data-reveal id="boda-entrega" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
@@ -521,7 +521,7 @@
     </div>
 
     <!-- Gallery -->
-    <section aria-labelledby="galeria-bodas" class="mt-16 border-t border-brand-gold pt-10 md:mt-24 md:pt-14">
+    <section data-reveal aria-labelledby="galeria-bodas" class="mt-16 border-t border-brand-gold pt-10 md:mt-24 md:pt-14">
       <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
         <h2 data-reveal id="galeria-bodas" class="font-display text-3xl font-light tracking-tight md:text-4xl">
           Bodas en imágenes
@@ -532,7 +532,7 @@
       </div>
       <div class="columns-1 gap-4 sm:columns-2 lg:columns-3">
         <a data-reveal href="./assets/boda-playa-abrazo-romantico-novios-cielo-azul.webp" data-fancybox="gallery"
-          class="photo-frame mb-4 block break-inside-avoid overflow-hidden">
+          class="img-skeleton photo-frame mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/boda-playa-abrazo-romantico-novios-cielo-azul.jpg"
             srcset="./assets/boda-playa-abrazo-romantico-novios-cielo-azul.webp 1374w, ./assets/boda-playa-abrazo-romantico-novios-cielo-azul-1200w.webp 1200w, ./assets/boda-playa-abrazo-romantico-novios-cielo-azul-800w.webp 800w, ./assets/boda-playa-abrazo-romantico-novios-cielo-azul-400w.webp 400w"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Fotografía de una pareja de novios abrazados en la playa, con la novia apoyando su cabeza en el pecho del novio bajo un cielo azul." width="1374" height="2000"
@@ -540,7 +540,7 @@
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
         <a data-reveal href="./assets/fotografia-boda-playa-novios-velo-viento.webp" data-fancybox="gallery"
-          class="photo-frame mb-4 block break-inside-avoid overflow-hidden">
+          class="img-skeleton photo-frame mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/fotografia-boda-playa-novios-velo-viento.jpg"
             srcset="./assets/fotografia-boda-playa-novios-velo-viento.webp 1374w, ./assets/fotografia-boda-playa-novios-velo-viento-1200w.webp 1200w, ./assets/fotografia-boda-playa-novios-velo-viento-800w.webp 800w, ./assets/fotografia-boda-playa-novios-velo-viento-400w.webp 400w"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Fotografía de boda de una pareja abrazada en la playa, con un largo velo blanco ondeando al viento bajo un cielo azul despejado." width="1374" height="2000"
@@ -548,7 +548,7 @@
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
         <a data-reveal href="./assets/retrato-novia-vestido-encaje-luz-natural-columna.webp" data-fancybox="gallery"
-          class="photo-frame mb-4 block break-inside-avoid overflow-hidden">
+          class="img-skeleton photo-frame mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/retrato-novia-vestido-encaje-luz-natural-columna.jpg"
             srcset="./assets/retrato-novia-vestido-encaje-luz-natural-columna.webp 1440w, ./assets/retrato-novia-vestido-encaje-luz-natural-columna-1200w.webp 1200w, ./assets/retrato-novia-vestido-encaje-luz-natural-columna-800w.webp 800w, ./assets/retrato-novia-vestido-encaje-luz-natural-columna-400w.webp 400w"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato de una novia sonriente con vestido de encaje y velo, apoyada en una columna de piedra con luz solar cálida." width="1440" height="1800"
@@ -556,7 +556,7 @@
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
         <a data-reveal href="./assets/sesion-pareja-vintage-sillon-rojo-madera-oscura.webp" data-fancybox="gallery"
-          class="photo-frame mb-4 block break-inside-avoid overflow-hidden">
+          class="img-skeleton photo-frame mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/sesion-pareja-vintage-sillon-rojo-madera-oscura.jpg"
             srcset="./assets/sesion-pareja-vintage-sillon-rojo-madera-oscura.webp 1440w, ./assets/sesion-pareja-vintage-sillon-rojo-madera-oscura-1200w.webp 1200w, ./assets/sesion-pareja-vintage-sillon-rojo-madera-oscura-800w.webp 800w, ./assets/sesion-pareja-vintage-sillon-rojo-madera-oscura-400w.webp 400w"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Fotografía de una pareja elegante en un entorno clásico; ella sentada en un sillón rojo con vestido blanco y él de pie con tirantes y pajarita." width="1440" height="1800"
@@ -564,7 +564,7 @@
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
         <a data-reveal href="./assets/retrato-elegante-mujer-vestido-blanco-piano.webp" data-fancybox="gallery"
-          class="photo-frame mb-4 block break-inside-avoid overflow-hidden">
+          class="img-skeleton photo-frame mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/retrato-elegante-mujer-vestido-blanco-piano.jpg"
             srcset="./assets/retrato-elegante-mujer-vestido-blanco-piano.webp 1451w, ./assets/retrato-elegante-mujer-vestido-blanco-piano-1200w.webp 1200w, ./assets/retrato-elegante-mujer-vestido-blanco-piano-800w.webp 800w, ./assets/retrato-elegante-mujer-vestido-blanco-piano-400w.webp 400w"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Retrato elegante de una joven con vestido blanco de satén y joyas, apoyada en un piano de madera con iluminación cálida." width="1451" height="2000"
@@ -572,7 +572,7 @@
             class="block w-full transition duration-200 ease-out hover:scale-[1.03] motion-reduce:transform-none" />
         </a>
         <a data-reveal href="./assets/sesion-pareja-novios-vestido-saten-tirantes-clasico.webp" data-fancybox="gallery"
-          class="photo-frame mb-4 block break-inside-avoid overflow-hidden">
+          class="img-skeleton photo-frame mb-4 block break-inside-avoid overflow-hidden">
           <img src="./assets/sesion-pareja-novios-vestido-saten-tirantes-clasico.jpg"
             srcset="./assets/sesion-pareja-novios-vestido-saten-tirantes-clasico.webp 1451w, ./assets/sesion-pareja-novios-vestido-saten-tirantes-clasico-1200w.webp 1200w, ./assets/sesion-pareja-novios-vestido-saten-tirantes-clasico-800w.webp 800w, ./assets/sesion-pareja-novios-vestido-saten-tirantes-clasico-400w.webp 400w"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt="Pareja elegante en un entorno de madera; ella con un vestido blanco de satén con abertura y él sentado con tirantes, pajarita y zapatos marrones." width="1451" height="2000"
@@ -583,10 +583,10 @@
     </section>
 
     <!-- FAQ -->
-    <section aria-labelledby="faq-title" class="mt-16 border-t border-brand-gold pt-10 md:mt-24 md:pt-14">
+    <section data-reveal aria-labelledby="faq-title" class="mt-16 border-t border-brand-gold pt-10 md:mt-24 md:pt-14">
       <div class="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-10 xl:gap-20">
         <div class="md:col-span-4">
-          <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">
             05 — Preguntas frecuentes
           </p>
           <h2 data-reveal id="faq-title" class="mt-4 font-display text-4xl font-light tracking-tight text-balance md:text-5xl">
@@ -608,7 +608,7 @@
                   class="group flex w-full items-center justify-between gap-6 py-5 text-left font-body text-base text-neutral-900 transition-colors duration-200 hover:text-brand-gold-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:text-neutral-100 dark:hover:text-brand-gold dark:focus-visible:ring-offset-brand-black md:text-lg"
                 >
                   <span>¿Cómo es tu estilo al fotografiar una boda?</span>
-                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-brand-gold-dark dark:text-brand-gold">
+                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-accent-hi">
                     <span class="absolute left-1/2 top-1/2 h-px w-4 -translate-x-1/2 -translate-y-1/2 bg-current"></span>
                     <span
                       class="absolute left-1/2 top-1/2 h-4 w-px -translate-x-1/2 -translate-y-1/2 bg-current transition-transform duration-300 motion-reduce:transition-none"
@@ -643,7 +643,7 @@
                   class="group flex w-full items-center justify-between gap-6 py-5 text-left font-body text-base text-neutral-900 transition-colors duration-200 hover:text-brand-gold-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:text-neutral-100 dark:hover:text-brand-gold dark:focus-visible:ring-offset-brand-black md:text-lg"
                 >
                   <span>¿Realizas bodas en la playa de Varadero?</span>
-                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-brand-gold-dark dark:text-brand-gold">
+                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-accent-hi">
                     <span class="absolute left-1/2 top-1/2 h-px w-4 -translate-x-1/2 -translate-y-1/2 bg-current"></span>
                     <span
                       class="absolute left-1/2 top-1/2 h-4 w-px -translate-x-1/2 -translate-y-1/2 bg-current transition-transform duration-300 motion-reduce:transition-none"
@@ -678,7 +678,7 @@
                   class="group flex w-full items-center justify-between gap-6 py-5 text-left font-body text-base text-neutral-900 transition-colors duration-200 hover:text-brand-gold-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:text-neutral-100 dark:hover:text-brand-gold dark:focus-visible:ring-offset-brand-black md:text-lg"
                 >
                   <span>¿Con cuánta antelación conviene reservar la fecha?</span>
-                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-brand-gold-dark dark:text-brand-gold">
+                  <span aria-hidden="true" class="relative h-4 w-4 shrink-0 text-accent-hi">
                     <span class="absolute left-1/2 top-1/2 h-px w-4 -translate-x-1/2 -translate-y-1/2 bg-current"></span>
                     <span
                       class="absolute left-1/2 top-1/2 h-4 w-px -translate-x-1/2 -translate-y-1/2 bg-current transition-transform duration-300 motion-reduce:transition-none"
@@ -707,8 +707,8 @@
     </section>
 
     <!-- CTA -->
-    <section aria-labelledby="cta-bodas" class="mt-16 border-t border-brand-gold pt-12 text-center md:mt-24 md:pt-16">
-      <p class="text-[11px] uppercase tracking-[0.35em] text-brand-gold-dark dark:text-brand-gold">
+    <section data-reveal aria-labelledby="cta-bodas" class="mt-16 border-t border-brand-gold pt-12 text-center md:mt-24 md:pt-16">
+      <p class="text-[11px] uppercase tracking-[0.35em] text-accent-hi">
         Reserva tu fecha
       </p>
       <h2 data-reveal id="cta-bodas" class="mx-auto mt-4 max-w-[24ch] font-display text-3xl font-light tracking-tight text-balance md:text-5xl">

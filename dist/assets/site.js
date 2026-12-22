@@ -71,6 +71,20 @@
     });
   }
 
+  /* --- Skeleton de imágenes: al terminar de cargar la foto (o si falla),
+   * se marca .img-ready y el CSS desvanece la foto sobre la base cálida
+   * con su barrido dorado. Las que ya están en caché se marcan al instante. */
+  document.querySelectorAll('.img-skeleton').forEach((el) => {
+    const img = el.querySelector('img');
+    if (!img) return;
+    const ready = () => el.classList.add('img-ready');
+    if (img.complete && img.naturalWidth) ready();
+    else {
+      img.addEventListener('load', ready, { once: true });
+      img.addEventListener('error', ready, { once: true });
+    }
+  });
+
   /* --- Botón volver arriba --- */
   const button = document.getElementById('back-to-top');
   if (!button) return;
