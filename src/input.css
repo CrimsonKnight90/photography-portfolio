@@ -682,16 +682,19 @@ html.dark {
   transition: background-color .35s ease, border-color .35s ease, backdrop-filter .35s ease;
 }
 
+/* Colores del header al hacer scroll: idénticos al index de
+ * photography-portfolio-3 (crema cálido en claro, negro cálido en oscuro,
+ * con el borde --line de cada tema) — no el blanco/frío anterior. */
 .site-head.scrolled {
-  background: rgb(250 250 248 / .9);
+  background: rgb(250 244 232 / .85);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   backdrop-filter: blur(14px) saturate(1.2);
-  border-bottom-color: rgb(197 160 89 / .22);
+  border-bottom-color: #e7e1d3;
 }
 
 html.dark .site-head.scrolled {
-  background: rgb(10 10 10 / .9);
-  border-bottom-color: rgb(197 160 89 / .22);
+  background: rgb(14 12 9 / .82);
+  border-bottom-color: rgb(197 160 89 / .16);
 }
 
 /* === Scrollbar acorde al estilo (dorado sobre transparente) === */
