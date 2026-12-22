@@ -446,7 +446,7 @@
           <a class="btn-primary" id="wa-again" target="_blank" rel="noopener noreferrer" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMessage())}">Abrir WhatsApp de nuevo</a>
           <button type="button" class="btn-back" id="success-pdf">Descargar copia en PDF</button>
         </div>
-        <p style="margin-top:18px"><a href="/servicios" style="color:var(--gold-dark);font-weight:600">Volver a la página de servicios</a></p>
+        <p style="margin-top:18px"><a href="/servicios" class="link-gold">Volver a la página de servicios</a></p>
       </div>`;
     const b = document.getElementById("success-pdf");
     if (b) b.addEventListener("click", () => onPdfClick(b));
