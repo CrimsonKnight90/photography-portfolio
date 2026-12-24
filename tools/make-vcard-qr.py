@@ -3,7 +3,7 @@
 """
 Genera el código QR de la vCard de Viviana Sosa Jaén.
 
-- Contenido: vCard 3.0 con nombre, teléfono y web.
+- Contenido: vCard 3.0 con nombre, teléfono, organización, dirección, geo y horario.
 - Corrección de errores: M (15 %).
 - Módulos #0A0A0A sobre fondo blanco #FFFFFF.
 - Zona de silencio de 4 módulos (blanca).
@@ -36,7 +36,11 @@ VCARD = "\r\n".join([
     "VERSION:3.0",
     f"FN:{NAME}",
     "N:Sosa Jaén;Viviana;;;",
+    "ORG:Estudio Áurea",
     f"TEL;TYPE=CELL:{PHONE}",
+    "ADR;TYPE=WORK:;;Calle 161 entre 176 y 180\\, Reparto Iglesias;Matanzas;Matanzas;41100;Cuba",
+    "GEO:23.031004;-81.531497",
+    "NOTE:Horario de atención: lunes a viernes\\, 8:00 AM - 5:00 PM",
     f"URL:{WEB}",
     "END:VCARD",
     "",
@@ -108,7 +112,7 @@ def build_svg(matrix: list[list[bool]], size: int, logo: str, logo_ratio: float)
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" '
         f'viewBox="0 0 {modules} {modules}" shape-rendering="crispEdges">\n'
         f"  <title>Código QR para guardar el contacto de {NAME}</title>\n"
-        f"  <desc>vCard con nombre, teléfono y sitio web. Zona de silencio de {BORDER} módulos.</desc>\n"
+        f"  <desc>vCard con nombre, teléfono, organización, dirección y sitio web. Zona de silencio de {BORDER} módulos.</desc>\n"
         f'  <rect width="{modules}" height="{modules}" fill="{LIGHT}"/>\n'
         f'  <path d="{path_data(matrix)}" fill="{DARK}"/>\n'
         f'  <rect x="{x0}" y="{y0}" width="{side}" height="{side}" rx="{side * 0.12:.2f}" fill="{LIGHT}"/>\n'
