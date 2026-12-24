@@ -209,7 +209,7 @@
   <!-- Navbar -->
   <header class="site-head sticky top-0 z-50 flex py-3 -mx-5 px-5 md:-mx-20 md:px-20">
     <!-- Navbar -->
-    <nav id="nav" @keydown.escape.window="if (open && window.innerWidth < 1024) { open = false; $refs.menuButton.focus() }" @resize.window="if (open && window.innerWidth >= 1024) open = false" aria-label="Navegación principal" class="w-full">
+    <nav id="nav" @keydown.escape.window="if (open && window.innerWidth < 768) { open = false; $refs.menuButton.focus() }" @resize.window="if (open && window.innerWidth >= 768) open = false" aria-label="Navegación principal" class="w-full">
       <div class="container mx-auto flex flex-wrap items-center md:flex-no-wrap">
         <div class="mr-4 md:mr-8">
           <a href="/" class="inline-flex items-center gap-3">
@@ -220,7 +220,7 @@
             </span>
           </a>
         </div>
-        <div class="ml-auto flex items-center gap-3 lg:hidden">
+        <div class="ml-auto flex items-center gap-3 md:hidden">
           <button class="tgl" type="button" role="switch" aria-checked="false" aria-label="Tema oscuro">
   <svg viewBox="0 0 40 40" aria-hidden="true">
     <circle class="ring" cx="20" cy="20" r="18.5"/>
@@ -252,27 +252,27 @@
             </span>
           </button>
         </div>
-        <div id="menu-desktop" class="hidden w-auto flex-grow items-center lg:flex">
-          <ul id="ulMenu" class="ml-auto flex flex-row items-center space-x-4">
+        <div id="menu-desktop" class="hidden w-auto flex-grow items-center md:flex">
+          <ul id="ulMenu" class="ml-auto flex flex-row items-center space-x-5">
             <li class="group transition duration-300">
-              <a href="#portafolio" aria-current="true" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm lg:tracking-[0.18em] tap-highlight-transparent">PORTAFOLIO
+              <a href="#portafolio" aria-current="page" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm">PORTAFOLIO
                 <span class="hidden md:block h-0.5 bg-brand-gold"></span>
               </a>
             </li>
             <li class="group transition duration-300">
-              <a href="/about_me" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm lg:tracking-[0.18em] tap-highlight-transparent">SOBRE MÍ
+              <a href="/about_me" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm">SOBRE MÍ
                 <span
                   class="hidden md:block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-brand-gold"></span>
               </a>
             </li>
             <li class="group transition duration-300">
-              <a href="/servicios" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm lg:tracking-[0.18em] tap-highlight-transparent">SERVICIOS
+              <a href="/servicios" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm">SERVICIOS
                 <span
                   class="hidden md:block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-brand-gold"></span>
               </a>
             </li>
             <li class="group transition duration-300">
-              <a href="/contact" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm lg:tracking-[0.18em] tap-highlight-transparent">CONTACTO
+              <a href="/contact" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm">CONTACTO
                 <span
                   class="hidden md:block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-brand-gold"></span>
               </a>
@@ -299,14 +299,14 @@
   </header>
   <!-- Menú móvil a pantalla completa -->
   <div id="menu" x-show="open" x-cloak role="dialog" aria-modal="true" aria-label="Menú principal"
-    class="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-y-auto bg-brand-white/95 backdrop-blur-md dark:bg-brand-black/95 overscroll-contain lg:hidden"
+    class="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-y-auto bg-brand-white/95 backdrop-blur-md dark:bg-brand-black/95 overscroll-contain md:hidden"
     x-transition:enter="transition duration-500 ease-out"
     x-transition:enter-start="opacity-0"
     x-transition:enter-end="opacity-100"
     x-transition:leave="transition duration-300 ease-in"
     x-transition:leave-start="opacity-100"
     x-transition:leave-end="opacity-0"
-    x-init="$watch('open', (value) => { if (value) { document.body.classList.add('overflow-hidden'); document.documentElement.classList.add('overflow-hidden'); $nextTick(() => $refs.closeButton.focus()) } else { document.body.classList.remove('overflow-hidden'); document.documentElement.classList.remove('overflow-hidden'); if (window.innerWidth < 1024) $refs.menuButton.focus() } })">
+    x-init="$watch('open', (value) => { if (value) { document.body.classList.add('overflow-hidden'); document.documentElement.classList.add('overflow-hidden'); $nextTick(() => $refs.closeButton.focus()) } else { document.body.classList.remove('overflow-hidden'); document.documentElement.classList.remove('overflow-hidden'); if (window.innerWidth < 768) $refs.menuButton.focus() } })">
     <a href="/" @click="open = false"
       class="absolute left-5 top-3 inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white dark:focus-visible:ring-offset-brand-black">
       <img src="./assets/Logo.svg" alt="Viviana Sosa Jaén — Logotipo" width="1024" height="968" class="h-10 w-auto" />
@@ -321,24 +321,24 @@
     <ul class="flex flex-col items-center gap-1 px-6 text-center [&>li>a]:py-4 [&>li>a]:text-base">
 
               <li class="group transition duration-300">
-                <a @click="open = false" href="#portafolio" aria-current="true" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm lg:tracking-[0.18em] tap-highlight-transparent">PORTAFOLIO
+                <a @click="open = false" href="#portafolio" aria-current="page" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm">PORTAFOLIO
                   <span class="hidden md:block h-0.5 bg-brand-gold"></span>
                 </a>
               </li>
               <li class="group transition duration-300">
-                <a @click="open = false" href="/about_me" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm lg:tracking-[0.18em] tap-highlight-transparent">SOBRE MÍ
+                <a @click="open = false" href="/about_me" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm">SOBRE MÍ
                   <span
                     class="hidden md:block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-brand-gold"></span>
                 </a>
               </li>
               <li class="group transition duration-300">
-                <a @click="open = false" href="/servicios" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm lg:tracking-[0.18em] tap-highlight-transparent">SERVICIOS
+                <a @click="open = false" href="/servicios" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm">SERVICIOS
                   <span
                     class="hidden md:block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-brand-gold"></span>
                 </a>
               </li>
               <li class="group transition duration-300">
-                <a @click="open = false" href="/contact" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm lg:tracking-[0.18em] tap-highlight-transparent">CONTACTO
+                <a @click="open = false" href="/contact" class="block py-3 font-body text-xs uppercase tracking-[0.28em] text-brand-black transition-colors duration-200 hover:text-brand-gold-dark dark:text-brand-white dark:hover:text-brand-gold md:inline-block md:py-0 md:text-sm">CONTACTO
                   <span
                     class="hidden md:block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-brand-gold"></span>
                 </a>
