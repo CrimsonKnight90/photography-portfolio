@@ -156,8 +156,8 @@
       { id:"oferta", kind:"choice", title:"¿Qué oferta deseas?",
         hint:"Toca la opción que desees. Más adelante puedes aclarar tus dudas.",
         options:(OFERTAS_POR_TIPO[answers.tipo] || []).map(o => ({ value:o.name, label:`${o.name} — ${o.precio}`, sub:o.detail })) },
-      { id:"extras", kind:"choice", title:"Opciones adicionales a la oferta escogida",
-        hint:"Elige si deseas añadir alguna opción; si no, escoge «Estoy bien, gracias».",
+      { id:"extras", kind:"multi", title:"Opciones adicionales a la oferta escogida",
+        hint:"Puedes elegir una o varias opciones; si no deseas ninguna, escoge «Estoy bien, gracias» o continúa sin selección.",
         options:(EXTRAS_POR_TIPO[answers.tipo] || [
           { value:"Quiero consultar un extra por WhatsApp", label:"Quiero consultar un extra", sub:"Lo coordinamos por WhatsApp" },
           { value:"Estoy bien, gracias", label:"Estoy bien, gracias" }
@@ -208,7 +208,20 @@
     bar.style.width = Math.round(((idx + 1) / list.length) * 100) + "%";
 
     let body = "";
-    if (step.kind === "choice" || step.kind === "legal"){
+    if (step.kind === "multi"){
+      // Selección múltiple (extras): cada opción se activa/desactiva con un toque.
+      // role="checkbox" + aria-checked en vez de radiogroup, para que los lectores
+      // de pantalla anuncien el estado de cada opción por separado.
+      const sel = Array.isArray(answers[step.id]) ? answers[step.id] : [];
+      const letters = "ABCDEFGHIJ";
+      body += `<div role="group" aria-label="${esc(val(step.title))}"><ul class="options">` +
+        step.options.map((o,i) => `
+          <li><button type="button" class="opt" role="checkbox" aria-checked="${sel.includes(o.value)}"
+              data-value="${esc(o.value)}">
+            <span class="key" aria-hidden="true">${letters[i] || i + 1}</span>
+            <span>${esc(o.label)}${o.sub ? `<small>${esc(o.sub)}</small>` : ""}</span>
+          </button></li>`).join("") + `</ul></div>`;
+    } else if (step.kind === "choice" || step.kind === "legal"){
       if (step.kind === "legal") body += `<div class="statement">${esc(step.text)}</div>`;
       const letters = "ABCDEFGHIJ";
       body += `<div role="radiogroup" aria-label="${esc(val(step.title))}"><ul class="options">` +
@@ -254,6 +267,29 @@
     // Interacciones
     stage.querySelectorAll(".opt").forEach(btn => {
       btn.addEventListener("click", () => {
+        if (step.kind === "multi"){
+          // Extras: alterna la opción sin borrar las demás.
+          // «Estoy bien, gracias» es exclusiva: al elegirla se descartan las
+          // demás y si ya estaba sola, se desmarca (dejar el paso sin selección).
+          if (!Array.isArray(answers[step.id])) answers[step.id] = [];
+          const sel = answers[step.id];
+          const v = btn.dataset.value;
+          const NONE = "Estoy bien, gracias";
+          if (v === NONE){
+            answers[step.id] = (sel.length === 1 && sel[0] === NONE) ? [] : [NONE];
+          } else {
+            const pos = sel.indexOf(v);
+            if (pos > -1) sel.splice(pos, 1);
+            else {
+              const none = sel.indexOf(NONE);
+              if (none > -1) sel.splice(none, 1);
+              sel.push(v);
+            }
+          }
+          stage.querySelectorAll(".opt").forEach(b =>
+            b.setAttribute("aria-checked", answers[step.id].includes(b.dataset.value) ? "true" : "false"));
+          return;
+        }
         answers[step.id] = btn.dataset.value;
         stage.querySelectorAll(".opt").forEach(b => b.setAttribute("aria-checked", b === btn ? "true" : "false"));
       });
@@ -320,7 +356,10 @@
       ["Vengo desde", answers.origen],
       ["Tipo de sesión", SESIONES[answers.tipo]?.label],
       ["Oferta", ofertaConPrecio()],
-      ["Opción adicional", answers.extras],
+      // Extras (selección múltiple) → texto legible; «Estoy bien, gracias»
+      // significa "sin extras" y se descarta para que no aparezca en el
+      // resumen/WhatsApp/PDF.
+      ["Opciones adicionales", Array.isArray(answers.extras) ? answers.extras.filter(x => x !== "Estoy bien, gracias").join(" · ") : answers.extras],
       ["Dónde", answers.donde],
       ["Fecha deseada", answers.fecha],
       ["Nombre del niño/a", answers.nino],
