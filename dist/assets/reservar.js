@@ -297,36 +297,80 @@
     const nextBtn = document.getElementById("next");
     if (nextBtn) nextBtn.addEventListener("click", advance);
     const backBtn = document.getElementById("back");
-    if (backBtn) backBtn.addEventListener("click", () => { idx = Math.max(0, idx - 1); render(); focusStep(); });
+    if (backBtn) backBtn.addEventListener("click", () => {
+      if (stepping) return;
+      idx = Math.max(0, idx - 1);
+      changeStep();
+    });
     const salidaBtn = document.getElementById("salida-revisar");
     if (salidaBtn) salidaBtn.addEventListener("click", () => {
+      if (stepping) return;
       idx = Math.max(0, idx - 1);
-      render();
-      // Flujo de teclado: la primera opción recibe el foco (sin salto propio)
-      // y el formulario entero se trae a la vista con un solo scroll suave.
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const primera = document.querySelector(".opt");
-      if (primera) primera.focus({ preventScroll: true });
-      stage.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      // Flujo de teclado: tras el fundido, la primera opción recibe el foco
+      // (sin salto propio) y la posición se corrige solo hacia arriba.
+      changeStep(function(){
+        const primera = document.querySelector(".opt");
+        if (primera) primera.focus({ preventScroll: true });
+        scrollStageToStart();
+      });
     });
     const field = document.getElementById("field");
-    if (field && window.innerWidth > 700) field.focus();
+    // preventScroll: quien corrige la posición es scrollStageToStart (tras el
+    // fundido), así no hay un scroll suave del campo que choque con el ancla.
+    if (field && window.innerWidth > 700) field.focus({ preventScroll: true });
     if (isLast) wireSummary();
   }
 
-  // Tras cambiar de paso: enfocar el título (la pregunta cambia sin navegación
-  // de página y los lectores de pantalla deben anunciarla) y traer el formulario
-  // a la vista — el usuario suele haber bajado con el scroll hasta «Continuar»
-  // y se quedaría debajo de la siguiente pregunta, teniendo que subir a mano.
-  function focusStep(){
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // --- Transición suave entre pasos ---------------------------------------
+  // Secuencia pensada para que el cambio de posición NO se percima brusco:
+  //   (1) el paso actual se desvanece (~200 ms, subiendo levemente);
+  //   (2) se renderiza el nuevo paso y la posición se corrige en el instante en
+  //       que el contenido está transparente, así el salto de scroll queda
+  //       invisible; y (3) el nuevo paso entra con su fundido+ascenso (.fade).
+  // Con prefers-reduced-motion se omite el desvanecido y el scroll es instantáneo.
+  var STEP_OUT_MS = 200;
+  var stepping = false; // bloquea avances/dobles clics mientras hay una transición en curso
+
+  // Enfoca la pregunta para que los lectores de pantalla la anuncien (el cambio
+  // de paso no es una navegación de página). No arrebata el foco al campo de
+  // respuesta si render() ya lo tenía puesto (escritorio).
+  function focusQuestion(){
     const h = document.getElementById("q-title");
-    // Si render() ya puso el foco en el campo de respuesta (escritorio), no se
-    // lo quita; el scroll sí se hace para que la cabecera sticky no tape nada.
     if (h && !(document.activeElement && document.activeElement.id === "field")) {
       h.focus({ preventScroll: true });
     }
-    stage.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  // Corrige la posición SOLO hacia arriba y de forma instantánea ("instant"
+  // anula el scroll-behavior:smooth del <html>): si el usuario no había bajado,
+  // no se mueve nada (evita un empujón hacia abajo); si estaba abajo, el salto
+  // ocurre dentro de changeStep() con el contenido invisible. El 96 refleja el
+  // scroll-margin-top de la cabecera sticky para que la pregunta no quede tapada.
+  function scrollStageToStart(){
+    const anchor = stage.getBoundingClientRect().top + window.scrollY - 96;
+    if (window.scrollY > anchor) window.scrollTo({ top: Math.max(0, anchor), behavior: "instant" });
+  }
+
+  // Orquesta el cambio de paso con el fundido de salida. `afterRender` permite
+  // ajustar el foco tras renderizar (p. ej. la primera opción al volver).
+  function changeStep(afterRender){
+    if (stepping) return;
+    stepping = true;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wrap = stage.querySelector(".fade");
+    const commit = function(){
+      render();
+      if (typeof afterRender === "function") afterRender();
+      else { focusQuestion(); scrollStageToStart(); }
+      stepping = false;
+    };
+    if (reduce || !wrap){ commit(); return; }
+    // (1) Fundido de salida del paso actual.
+    wrap.classList.add("fade-out");
+    // (2)+(3) Al terminar se renderiza y se corrige la posición con el contenido
+    // aún transparente; el nuevo .fade entra solo. +20 ms de margen para que el
+    // keyframe de salida termine antes de sustituir el DOM.
+    window.setTimeout(commit, STEP_OUT_MS + 20);
   }
 
   function showError(msg){
@@ -337,6 +381,7 @@
   const EMAIL_RE = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
   function advance(){
+    if (stepping) return; // hay una transición en curso: no avanzar dos veces
     const list = visibleSteps();
     const step = list[idx];
 
@@ -357,8 +402,7 @@
     if (step.id === "tipo") steps = buildSteps();
 
     idx = Math.min(idx + 1, visibleSteps().length - 1);
-    render();
-    focusStep();
+    changeStep();
   }
 
   function ofertaConPrecio(){
