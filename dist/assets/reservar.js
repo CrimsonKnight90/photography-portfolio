@@ -297,17 +297,36 @@
     const nextBtn = document.getElementById("next");
     if (nextBtn) nextBtn.addEventListener("click", advance);
     const backBtn = document.getElementById("back");
-    if (backBtn) backBtn.addEventListener("click", () => { idx = Math.max(0, idx - 1); render(); });
+    if (backBtn) backBtn.addEventListener("click", () => { idx = Math.max(0, idx - 1); render(); focusStep(); });
     const salidaBtn = document.getElementById("salida-revisar");
     if (salidaBtn) salidaBtn.addEventListener("click", () => {
       idx = Math.max(0, idx - 1);
       render();
+      // Flujo de teclado: la primera opción recibe el foco (sin salto propio)
+      // y el formulario entero se trae a la vista con un solo scroll suave.
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const primera = document.querySelector(".opt");
-      if (primera) primera.focus();
+      if (primera) primera.focus({ preventScroll: true });
+      stage.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     });
     const field = document.getElementById("field");
     if (field && window.innerWidth > 700) field.focus();
     if (isLast) wireSummary();
+  }
+
+  // Tras cambiar de paso: enfocar el título (la pregunta cambia sin navegación
+  // de página y los lectores de pantalla deben anunciarla) y traer el formulario
+  // a la vista — el usuario suele haber bajado con el scroll hasta «Continuar»
+  // y se quedaría debajo de la siguiente pregunta, teniendo que subir a mano.
+  function focusStep(){
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const h = document.getElementById("q-title");
+    // Si render() ya puso el foco en el campo de respuesta (escritorio), no se
+    // lo quita; el scroll sí se hace para que la cabecera sticky no tape nada.
+    if (h && !(document.activeElement && document.activeElement.id === "field")) {
+      h.focus({ preventScroll: true });
+    }
+    stage.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   }
 
   function showError(msg){
@@ -339,6 +358,7 @@
 
     idx = Math.min(idx + 1, visibleSteps().length - 1);
     render();
+    focusStep();
   }
 
   function ofertaConPrecio(){
@@ -510,6 +530,9 @@
     if (e.target.tagName === "TEXTAREA") return;
     if (e.target.tagName === "A") return;
     if (e.target.id === "back") return;
+    // El título recibe el foco de forma programática tras cada paso (accesibilidad);
+    // su Enter no debe volver a avanzar o se saltaría la siguiente pregunta.
+    if (e.target.id === "q-title") return;
     const next = document.getElementById("next");
     if (!next) return;
     if (e.target.closest(".opt")) {
